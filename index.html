@@ -3,190 +3,485 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>EFTA00259587 Deciphered Archive — Orqanix System 1 + System 2</title>
+<title>EFTA00259587 — v6 STRICT_VERIFIED_ONLY Forensic Archive &amp; Audit Erratum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #faf8f4; --surface: #ffffff; --elevated: #f2efe8; --ink: #141413;
-    --fg: #151513; --fg2: #4d4b46; --muted: #7c7972;
-    --border: rgba(21,21,19,0.12); --border2: rgba(21,21,19,0.22);
-    --emerald: #0f6b53; --terra: #c84b28; --amber: #b45309;
+    --paper: #f7f5f0;
+    --surface: #ffffff;
+    --elevated: #efece4;
+    --ink: #1a1917;
+    --ink-2: #4a4742;
+    --muted: #78736a;
+    --crimson: #b3261e;
+    --crimson-soft: #fdf2f1;
+    --crimson-border: rgba(179, 38, 30, 0.28);
+    --border: rgba(26, 25, 23, 0.12);
+    --border-strong: rgba(26, 25, 23, 0.24);
+    --emerald: #0f6b53;
+    --emerald-soft: #eef7f4;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", -apple-system, sans-serif; line-height: 1.5; }
-  a { color: var(--emerald); text-decoration: none; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--crimson); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border2); padding-bottom: 12px; margin-bottom: 24px; font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--fg2); }
-  .dot { display:inline-block; width:9px; height:9px; background:var(--emerald); margin-right:8px; }
-  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
-  h1 em { font-style: italic; color: var(--emerald); }
-  .deck { font-size: 17px; color: var(--fg2); max-width: 820px; margin: 0 0 20px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid var(--border2); background: var(--surface); color: var(--fg); }
-  .btn.primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.9em;
+    background: var(--elevated);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 72px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-bottom: 1px solid var(--border-strong); padding-bottom: 12px; margin-bottom: 24px;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2);
+  }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: var(--crimson); margin-right: 8px; vertical-align: middle; }
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif; font-weight: 400;
+    font-size: clamp(34px, 5vw, 54px); line-height: 1.06; margin: 0 0 12px; letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; color: var(--crimson); }
+  .deck { font-size: 16.5px; color: var(--ink-2); max-width: 860px; margin: 0 0 20px; }
+
+  /* Erratum Banner */
+  .erratum {
+    background: var(--crimson-soft);
+    border: 1px solid var(--crimson-border);
+    border-left: 5px solid var(--crimson);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+  }
+  .erratum-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em; color: var(--crimson); margin-bottom: 8px;
+  }
+  .erratum p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); }
+  .erratum ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--ink-2); }
+  .erratum li { margin-bottom: 4px; }
+
+  /* CTA Row */
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 8px;
+    font-weight: 600; font-size: 13.5px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); transition: background 0.15s;
+  }
+  .btn:hover { background: var(--elevated); text-decoration: none; }
+  .btn.primary { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .btn.primary:hover { background: #931d17; }
   .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 28px; }
-  .kpi { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--emerald); border-radius: 10px; padding: 14px 16px; }
-  .kpi.terra { border-top-color: var(--terra); }
+  .btn.dark:hover { background: #2d2b28; }
+
+  /* KPI Grid */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--ink);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .kpi.crimson { border-top-color: var(--crimson); }
   .kpi .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-  .kpi .val { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; margin: 4px 0; }
-  .kpi .sub { font-size: 12.5px; color: var(--fg2); }
-  .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border2); padding-bottom: 12px; margin: 28px 0 18px; }
-  .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--fg2); }
-  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .search-bar { width: 100%; max-width: 440px; padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); font-size: 14px; margin-bottom: 16px; }
-  .panel-list { display: flex; flex-direction: column; gap: 16px; }
-  .panel-card { display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-  @media (max-width: 720px) { .panel-card { grid-template-columns: 1fr; } }
-  .p-thumb { background: #f3f2ee; border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; max-height: 440px; overflow: hidden; }
-  .p-thumb img { max-width: 100%; max-height: 420px; object-fit: contain; }
-  .p-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .rank { background: var(--ink); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
-  .chip { background: var(--elevated); font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 2px 7px; border-radius: 4px; color: var(--fg2); }
-  .badge-red { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
-  .frag-ul { padding-left: 18px; margin: 8px 0 10px; font-size: 14px; }
-  .frag-ul li { margin-bottom: 4px; }
-  .note { background: var(--bg); border-left: 3px solid var(--amber); padding: 8px 11px; font-size: 13px; color: var(--fg2); }
-  .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
-  .gal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: zoom-in; display: flex; flex-direction: column; }
-  .gal-card img { width: 100%; height: 280px; object-fit: contain; background: #f3f2ee; border-radius: 6px; padding: 4px; }
-  .gal-meta { margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 12px; display: flex; justify-content: space-between; }
-  .seam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0 22px; }
-  .seam-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
-  .seam-box img { width: 160px; height: 160px; object-fit: contain; border: 1px solid var(--border2); border-radius: 6px; margin: 8px auto; display: block; cursor: zoom-in; }
-  .hidden { display: none; }
+  .kpi .val { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; margin: 4px 0; color: var(--ink); }
+  .kpi.crimson .val { color: var(--crimson); }
+  .kpi .sub { font-size: 12.5px; color: var(--ink-2); }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+    padding: 14px 0; margin-bottom: 20px;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink-2); cursor: pointer;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 13px;
+  }
+  .pill:hover { background: var(--elevated); }
+  .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .search-wrap { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 380px; min-width: 220px; }
+  .search-bar {
+    width: 100%; padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); font-size: 13.5px; font-family: inherit;
+  }
+  .result-count { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+  /* Gallery Grid */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: 0 4px 14px rgba(26,25,23,0.06); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .code-badge {
+    font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700;
+    background: var(--ink); color: #fff; padding: 2px 8px; border-radius: 4px;
+  }
+  .chips { display: flex; gap: 5px; flex-wrap: wrap; }
+  .chip {
+    font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 2px 7px;
+    border-radius: 4px; background: var(--elevated); color: var(--ink-2);
+  }
+  .chip.text { background: var(--emerald-soft); color: var(--emerald); font-weight: 600; }
+  .chip.visual { background: #eef1f7; color: #2b4570; font-weight: 600; }
+  .chip.dual { background: var(--crimson-soft); color: var(--crimson); font-weight: 600; }
+  .img-box {
+    position: relative; background: #eeece6; border: 1px solid var(--border); border-radius: 8px;
+    height: 250px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: zoom-in; padding: 8px;
+  }
+  .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; image-rendering: auto; }
+  .face-tag {
+    position: absolute; top: 8px; left: 8px; font-family: "JetBrains Mono", monospace; font-size: 10.5px;
+    font-weight: 700; background: rgba(26,25,23,0.82); color: #fff; padding: 2px 6px; border-radius: 4px;
+  }
+  .face-btn {
+    position: absolute; bottom: 8px; right: 8px; font-family: "JetBrains Mono", monospace; font-size: 11px;
+    font-weight: 600; background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+    padding: 4px 9px; border-radius: 6px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .face-btn:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .card-title { font-weight: 700; font-size: 14.5px; color: var(--ink); margin: 0; }
+  .card-meta { font-size: 12.5px; color: var(--muted); font-family: "JetBrains Mono", monospace; }
+  .ocr-pre {
+    margin: 0; background: var(--paper); border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word; max-height: 112px; overflow-y: auto;
+  }
+  .qa-note { font-size: 12.5px; color: var(--ink-2); }
+
+  /* Audit Details / Collapsible */
+  details.audit-box {
+    margin-top: 32px; background: var(--surface); border: 1px solid var(--border-strong);
+    border-radius: 12px; padding: 16px 20px;
+  }
+  details.audit-box summary {
+    cursor: pointer; font-weight: 700; font-size: 15.5px; color: var(--ink);
+    font-family: "JetBrains Mono", monospace; list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details.audit-box summary::-webkit-details-marker { display: none; }
+  .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+  .audit-step { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13.5px; }
+  .audit-step strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; color: var(--crimson); margin-bottom: 6px; }
+  .seam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 16px; }
+  .seam-box { background: var(--paper); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; font-size: 12.5px; }
+  .seam-box img { width: 150px; height: 150px; object-fit: contain; border: 1px solid var(--border-strong); border-radius: 6px; margin: 8px auto; display: block; cursor: zoom-in; }
+
+  .footer-box {
+    margin-top: 28px; background: var(--ink); color: #e8e5de; border-radius: 10px;
+    padding: 16px 20px; font-size: 13px; line-height: 1.6;
+  }
+  .footer-box a { color: #f6b3ad; }
+
   /* Lightbox */
-  #lb { position: fixed; inset: 0; background: rgba(16,16,15,0.9); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+  #lb {
+    position: fixed; inset: 0; background: rgba(20, 19, 17, 0.92);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+  }
   #lb.open { display: flex; }
-  #lb img { max-width: 95vw; max-height: 92vh; object-fit: contain; background: #f3f2ee; border-radius: 6px; }
-  #lb-close { position: fixed; top: 18px; right: 24px; color: #fff; font-size: 28px; cursor: pointer; background: none; border: none; }
-  .disclaimer { background: var(--ink); color: #e8e5de; border-radius: 10px; padding: 16px 20px; font-size: 13.5px; margin-top: 28px; }
-  .disclaimer strong { color: #2eb88a; }
+  .lb-inner {
+    background: var(--surface); border-radius: 12px; max-width: 960px; width: 100%; max-height: 92vh;
+    overflow-y: auto; padding: 20px; position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px;
+  }
+  @media (max-width: 760px) { .lb-inner { grid-template-columns: 1fr; } }
+  .lb-img-wrap {
+    background: #eeece6; border: 1px solid var(--border); border-radius: 8px; padding: 16px;
+    display: flex; align-items: flex-start; justify-content: center; min-height: 340px; max-height: 78vh; overflow: auto; cursor: zoom-out;
+  }
+  .lb-img-wrap img {
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    max-width: none; height: auto; display: block; margin: auto;
+  }
+  .lb-img-wrap.fit-mode { align-items: center; cursor: zoom-in; }
+  .lb-img-wrap.fit-mode img { max-width: 100%; max-height: 72vh; width: auto !important; }
+  #lb-close {
+    position: absolute; top: 12px; right: 14px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px;
+    font-size: 18px; cursor: pointer; line-height: 1;
+  }
+  .lb-meta-row { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+  .empty { padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: 10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div><span class="dot"></span>ORQANIX · SYSTEM 1 + SYSTEM 2 FORENSIC ARCHIVE</div>
-    <div>DOJ EFTA00259587 · DEC 17, 2026</div>
+    <div><span class="dot"></span>ORQANIX · v6 STRICT_VERIFIED_ONLY FORENSIC ARCHIVE</div>
+    <div>DOJ EFTA00259587 · AUDIT ERRATUM &amp; REBUILD</div>
   </div>
 
-  <h1>Thinking Fast &amp; Slow<br/><em>on 9,975 Shredded Pieces</em></h1>
-  <p class="deck">Public deciphered archive of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence 1B104 / Item 25) reconstructed blind using <strong>Orqanix’s deterministic Rust 2D Geometry Engine + System 1 (zero-reasoning <code>gemini-decision-2</code> classifier: 2,823 vetoes, 61 locks, 3,014 uncertain) + System 2 (escalated 12-worker visual swarm: 884 locks, 732 vetoes)</strong> — zero external FBI reconstruction hints, DOJ-aligned victim privacy redactions.</p>
+  <h1>EFTA00259587 <em>v6 Verified Audit</em><br/>&amp; Certified Multi-Strip Archive</h1>
+  <p class="deck">Honest, zero-hallucination rebuild of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence <code>1B104</code> / <code>Item 25</code>, <code>9,975</code> physical shreds) using <strong>Rust <code>stage2_solver_v6.rs</code> + System 1 (<code>gemini-decision-2</code>) + System 2 (<code>gemini-4-hydrogen</code>) + Adversarial Lexical-Readability Audits</strong> — with <strong>0 unverified greedy attaches</strong>.</p>
+
+  <div class="erratum">
+    <div class="erratum-head">
+      <span>⚠ v6 Audit &amp; Erratum Notice</span>
+      <span>Retiring Earlier v3 94.77% Headline</span>
+    </div>
+    <p>We audited and retired our earlier v3 headline claim of <strong>94.77% (9,453 / 9,975 pieces)</strong> because it measured <em>greedy grid attachment</em> inside Rust, not verified true-neighbor accuracy. Deep visual QA exposed five concrete v1–v4 failure modes:</p>
+    <ol>
+      <li><strong>Renderer <code>ori &gt;= 2</code> bug:</strong> Rotated orientations swapped front and back faces during panel rendering.</li>
+      <li><strong><code>inset=3</code> edge cropping:</strong> Trimming 3 px off strip borders erased real ink and stroke continuations.</li>
+      <li><strong>7 px plastic-sleeve shadow poisoning:</strong> Scanner sleeve shadows poisoned Top–Bottom (<code>TB</code>) row matching.</li>
+      <li><strong>1 px-only matching &amp; clones:</strong> Missed inter-letter whitespace and cloned duplicate Amazon printouts.</li>
+      <li><strong>99.8% unaudited greedy merges:</strong> Chained unrelated documents into unreadable 64-piece jumbles (and quoted roster terms like <code>Plumber</code> / <code>1st Captain</code> came from single intact shreds, not multi-strip joins).</li>
+    </ol>
+  </div>
 
   <div class="cta-row">
-    <a class="btn primary" href="epstein-unshred-dossier-v3.pdf" target="_blank">Download 12-Page PDF Dossier</a>
-    <a class="btn dark" href="orqanix-epstein-unshred-carousel.pdf" target="_blank">Open 6-Slide Carousel PDF</a>
-    <a class="btn" href="assets/orqanix-epstein-unshred-infographic.png" target="_blank">Open 4:5 Retina Scorecard</a>
-    <a class="btn" href="https://github.com/AxWise-GmbH/efta00259587-unshredded" target="_blank">View GitHub Repo &amp; JSON Data</a>
-    <a class="btn" href="https://thijs.net/posts/epstein-files-unshredded" target="_blank">Compare: Thijs Simonian / GPT-6.3 Astra</a>
+    <a class="btn primary" href="data/v6_certified_final.json" target="_blank">View Canonical v6 JSON (48 Blocks)</a>
+    <a class="btn dark" href="epstein-unshred-dossier-v3.pdf" target="_blank">PDF Dossier (EN)</a>
+    <a class="btn" href="epstein-unshred-dossier-ru.pdf" target="_blank">PDF Dossier (RU)</a>
+    <a class="btn" href="orqanix-epstein-unshred-carousel.pdf" target="_blank">6-Slide Carousel PDF</a>
+    <a class="btn" href="assets/orqanix-epstein-unshred-infographic.png" target="_blank">Scorecard PNG</a>
+    <a class="btn" href="https://github.com/AxWise-GmbH/efta00259587-unshredded" target="_blank">GitHub Repo</a>
   </div>
 
   <div class="kpi-grid">
-    <div class="kpi"><div class="lbl">Pieces Placed (v3)</div><div class="val" style="color:var(--emerald)">94.77%</div><div class="sub">9,453 / 9,975 isolated (+5.1 pp vs Astra)</div></div>
-    <div class="kpi terra"><div class="lbl">S1+S2 Hard Vetoes</div><div class="val" style="color:var(--terra)">3,555</div><div class="sub">2,823 S1 (79.4%) + 732 S2 · 0 violations</div></div>
-    <div class="kpi"><div class="lbl">Seams Audited</div><div class="val">22,008</div><div class="sub">3,072 mutual + 18,936 panel · 0 timeouts</div></div>
-    <div class="kpi"><div class="lbl">Upright Purity (v4)</div><div class="val" style="color:var(--emerald)">91.63%</div><div class="sub">+692 upright chars · 0 broken locks</div></div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="top10">Top 10 Transcribed Panels</button>
-    <button class="tab" data-tab="gallery">Clean Gallery (Top 16)</button>
-    <button class="tab" data-tab="seams">S1→S2 Seam Proof</button>
-    <button class="tab" data-tab="v4">v4 Split Renders</button>
-  </div>
-
-  <div id="tab-top10">
-    <input id="q" class="search-bar" type="search" placeholder="Filter transcripts (e.g. Plumber, 4605 Tutu Park, Amazon, 2019, Virgin Islands)…" />
-    <div id="panel-list" class="panel-list"></div>
-  </div>
-
-  <div id="tab-gallery" class="hidden">
-    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Lowest-LR clean assemblies (<code>mean_lr_cost ≤ 16.0</code>, <code>0</code> duplicate pieces). Click any panel to zoom.</p>
-    <div id="gal-grid" class="gal-grid"></div>
-  </div>
-
-  <div id="tab-seams" class="hidden">
-    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Real 256×256 dual-sided (<code>FRONT | BACK</code>) seam crops scored by System 1 (<code>evaluate_decisions</code> on <code>gemini-decision-2</code>, 0 output tokens), escalating only <code>uncertain</code> cuts to System 2’s 12-worker visual reasoning swarm.</p>
-    <div class="seam-grid">
-      <div class="seam-box"><strong style="color:var(--emerald)">AUTO-ACCEPTED LOCK · noul 0.920</strong><img src="assets/seams/seam_accepted_j_lr_00009.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00009</code> · Stroke 0.92 · Align 0.93 · Edge 0.91<br/>61 direct S1 locks · 945 total with S2 (884)</div></div>
-      <div class="seam-box"><strong style="color:var(--amber)">ABSTAINED → SYSTEM 2 · noul 0.470</strong><img src="assets/seams/seam_uncertain_j_lr_00000.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00000</code> · Stroke 0.38 · Align 0.45 · Edge 0.58<br/>Escalated instead of guessing</div></div>
-      <div class="seam-box"><strong style="color:var(--terra)">HARD-VETOED BRIDGE · noul 0.113</strong><img src="assets/seams/seam_vetoed_j_lr_00913.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00913</code> · Stroke 0.11 · Align 0.09 (REJECT) · Edge 0.14<br/>2,823 direct S1 vetoes (79.4%) · 3,555 total with S2 (732)</div></div>
+    <div class="kpi">
+      <div class="lbl">Shreds Extracted</div>
+      <div class="val">9,975</div>
+      <div class="sub">400/400 180° symmetry self-tests (max_rot_err 0.000036)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Hard Vetoes Enforced</div>
+      <div class="val">2,954</div>
+      <div class="sub">11,816 D2 · S1 + S2 + adversarial lexical rejections</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Strict Verified Chains</div>
+      <div class="val">146</div>
+      <div class="sub">313 shreds · 167 seams · 2–4 strips · 0 greedy merges</div>
+    </div>
+    <div class="kpi crimson">
+      <div class="lbl">Certified Blocks</div>
+      <div class="val">48</div>
+      <div class="sub">27 Readable Text (61 shreds) + 21 Visual/Photo</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">TB Multi-Row Locks</div>
+      <div class="val">0</div>
+      <div class="sub">200 TB candidates → 124 S1 vetoes → 0 S2 locks</div>
     </div>
   </div>
 
-  <div id="tab-v4" class="hidden">
-    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Top 6 renders from the v4 per-strip white-margin &amp; mixed-orientation split pass (upright purity 90.45% → 91.63%, 0 broken accepted locks).</p>
-    <div id="v4-grid" class="gal-grid"></div>
+  <div class="controls">
+    <div class="pills" id="filter-pills">
+      <button class="pill active" data-filter="all">All Certified (48)</button>
+      <button class="pill" data-filter="text">Readable Text (27)</button>
+      <button class="pill" data-filter="visual">Visual &amp; Photos (21)</button>
+      <button class="pill" data-filter="three">3-Strip Blocks (10)</button>
+      <button class="pill" data-filter="dual">Dual-Sided (8)</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search-input" class="search-bar" type="search" placeholder="Search code (P009), OCR text, label, doc type..." />
+      <span class="result-count" id="result-count">48 / 48</span>
+    </div>
   </div>
 
-  <div class="disclaimer">
-    <strong>DOJ Victim Confidentiality &amp; Forensic Transparency:</strong> Source scans originate from public U.S. Department of Justice release <code>EFTA00259587.pdf</code>. Personal email handles and sensitive phone/account digit fragments have been redacted in both transcripts and public renders following DOJ and <code>thijs.net</code> privacy standards. Built with <a href="https://orqanix.com" style="color:#2eb88a">Orqanix</a> (AxWise GmbH).
+  <div class="gallery" id="gallery"></div>
+
+  <details class="audit-box">
+    <summary>
+      <span>v3 → v6 Algorithm Audit Funnel &amp; Legacy Reproducibility Links</span>
+      <span style="font-size:12px; color:var(--crimson)">Click to expand ↓</span>
+    </summary>
+    <div class="audit-grid">
+      <div class="audit-step">
+        <strong>1. Rust Multi-Scale Solver (stage2_solver_v6.rs)</strong>
+        Full-Row Baseline ZNCC + 4 px Band ZNCC/L1 + 1 px MGC + 2D row-demeaned anti-clone filter (<code>clone_corr</code>) + D2 chain-flip merging. Passed <code>400/400</code> 180° symmetry self-tests (<code>max_rot_err = 0.000036</code>); extracted <code>9,975</code> shreds.
+      </div>
+      <div class="audit-step">
+        <strong>2. System 1 (gemini-decision-2, 0 output tokens)</strong>
+        Audited 100% of <code>2,464</code> R1 LR seam crops (<code>1,331</code> hard vetoes, <code>125</code> raw auto-locks, <code>634</code> escalated to S2), <code>1,133</code> R2 chain-extension crops (<code>559</code> S1 vetoes), and <code>200</code> TB crops (<code>124</code> S1 vetoes).
+      </div>
+      <div class="audit-step">
+        <strong>3. System 2 (gemini-4-hydrogen) + Adversarial Audit</strong>
+        Double-audited all <code>125</code> R1 S1 auto-locks (<code>59</code> vetoes + <code>6</code> uncertain → <code>60</code> clean locks). Audited <code>634</code> escalated R1 seams (<code>134</code> locks, <code>500</code> vetoes). Audited <code>574</code> R2 extensions (<code>220</code> initial → <code>66</code> tainted/<code>w2_vetoes_37</code> dropped → <code>147</code> vetoed by adversarial lexical audit → <code>7</code> rock-solid locks). Audited <code>76</code> TB candidates → <code>0</code> locks.
+      </div>
+      <div class="audit-step">
+        <strong>4. STRICT_VERIFIED_ONLY Re-Solve &amp; Eye QA</strong>
+        Enforced <code>201</code> unique locked seams (<code>804</code> D2) and <code>2,954</code> unique hard vetoes (<code>11,816</code> D2) → <code>146</code> single-row chains (<code>313</code> shreds, <code>167</code> seams, <code>2–4</code> strips). Page-by-page eye QA dropped <code>98</code> chains → <strong><code>48</code> certified blocks</strong> (<code>106</code> shreds, <code>58</code> seams).
+      </div>
+    </div>
+
+    <div class="seam-grid">
+      <div class="seam-box"><strong style="color:var(--emerald)">S1 AUTO-LOCK · noul 0.920</strong><img src="assets/seams/seam_accepted_j_lr_00009.jpg" onclick="openRawLB(this.src, 'System 1 Accepted Seam j_lr_00009')" /><code>j_lr_00009</code> · Stroke 0.92 · Align 0.93 · Edge 0.91</div>
+      <div class="seam-box"><strong style="color:#92400e">ESCALATED TO S2 · noul 0.470</strong><img src="assets/seams/seam_uncertain_j_lr_00000.jpg" onclick="openRawLB(this.src, 'System 1 Uncertain Escalation j_lr_00000')" /><code>j_lr_00000</code> · Stroke 0.38 · Align 0.45 · Edge 0.58</div>
+      <div class="seam-box"><strong style="color:var(--crimson)">HARD-VETOED · noul 0.113</strong><img src="assets/seams/seam_vetoed_j_lr_00913.jpg" onclick="openRawLB(this.src, 'System 1 Hard Veto j_lr_00913')" /><code>j_lr_00913</code> · Stroke 0.11 · Align 0.09 (REJECT) · Edge 0.14</div>
+    </div>
+
+    <p style="margin-top:16px; font-size:13px; color:var(--ink-2);">
+      <strong>Historical v3/v4 Receipts (Reproducibility Only):</strong> Legacy <a href="data/transcripts_v3.json">transcripts_v3.json</a>, <a href="data/tier1_panels_v3.json">tier1_panels_v3.json</a>, <a href="data/gallery_top16.json">gallery_top16.json</a>, <a href="data/stage3_triage_summary.json">stage3_triage_summary.json</a>, <a href="data/stage4_split_report.json">stage4_split_report.json</a>, <a href="data/ocr_orientation_report.json">ocr_orientation_report.json</a>, and <a href="data/phase3_questions.json">phase3_questions.json</a> remain in <code>data/</code> and <code>panels/top10/</code> / <code>panels/gallery_top16/</code> as historical greedy-attachment artifacts.
+    </p>
+  </details>
+
+  <div class="footer-box">
+    <strong>Forensic Honesty &amp; Primary Sources:</strong> Source scans originate from public U.S. Department of Justice release <code>EFTA00259587.pdf</code> (FBI Evidence <code>1B104</code> / <code>Item 25</code>). Benchmark comparison: <a href="https://thijs.net/posts/epstein-files-unshredded" target="_blank">thijs.net/posts/epstein-files-unshredded</a>. Built with <a href="https://orqanix.com" target="_blank">Orqanix</a> (AxWise GmbH). Data receipt: <a href="data/v6_certified_final.json" target="_blank">v6_certified_final.json</a>.
   </div>
 </div>
 
-<div id="lb" onclick="if(event.target===this) closeLB()"><button id="lb-close" onclick="closeLB()">&times;</button><img id="lb-img" src="" /></div>
+<div id="lb" onclick="if(event.target===this) closeLB()">
+  <div class="lb-inner">
+    <button id="lb-close" onclick="closeLB()" aria-label="Close">&times;</button>
+    <div class="lb-img-wrap" id="lb-img-wrap" onclick="this.classList.toggle('fit-mode')" title="Click to toggle 3x crisp zoom / fit">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <div id="lb-info"></div>
+  </div>
+</div>
 
 <script>
-const TOP10 = [{"rank": 1, "pid": 37, "file": "text_01_p037_f.png", "size": 63, "grid": "7x15", "mean_lr_cost": 15.8, "upright_ocr_chars": 105, "document_type": "Mixed invoice / hardware packing slip & form fragments", "key_readable_fragments": ["Vertical printer/hardware label: \"EPSON WF 4720\" (Row 3, strip 4)", "Invoice/order form block: \"Item #\", \"2 ...\", \"[SHIPP]ED TO\", \"Out\", \"Sold\", \"[ST]ATE,\" (Row 5, left)", "Body paragraph fragment: \"...of / [n]ot p... / othe[r] / [se]rvic[e] / ... / the p...\" (Row 3, strip 3)", "Metadata labels: \"[Co]de:\", \"[N]umber:\" (Row 1, strip 1)", "Table/ledger values: \"00\", \"00\", \"00\", \"10\", \"AR\", \"LAR\", \"$95\" (Row 5)", "Vertical label: \"Wreckshop\" / \"Wrecksno...\" (Row 6, left)"], "visual_quality_notes": "Genuine upright invoice/Epson hardware fragments alongside inverted (180-deg) blue/orange logo strips bridged across low-texture white margins.", "redaction_applied": false, "public_image": "panels/top10/text_01_p037_f.jpg"}, {"rank": 2, "pid": 77, "file": "text_02_p077_f.png", "size": 38, "grid": "7x9", "mean_lr_cost": 15.82, "upright_ocr_chars": 111, "document_type": "Email correspondence (Yahoo header + travel text) & ruled Date form with continuous diagonal graphic", "key_readable_fragments": ["Email header/recipient block (Row 2, right 4 strips, PII redacted): \"[redacted]@ya[hoo].co...\", \"July\", \"Rich...\", \"[redacted] yah...\", greeting \"...all,\"", "Travel/correspondence body (Row 2, left 3 strips): \"...trav[el] to...\", \"...vel...\", \"...vary...\", \"...in th[e]...\", \"...ility\"", "Continuous 5-strip physical graphic seam: vertical \"Date\" column box + smooth diagonal grey banner across 5 consecutive strips (Row 4)", "Ruled catalog/subscription fragments (Row 5, inverted): \"Cata[log]\", \"...scri[ption]\"", "Pricing/hotel tail (Row 7, inverted): \"$4...\", \"[H]otel s...\""], "visual_quality_notes": "Strongest physical seam continuity in top 3 (5-strip diagonal grey band + Date box) plus coherent upright Yahoo email/July travel block; personal email handles redacted.", "redaction_applied": true, "public_image": "panels/top10/text_02_p077_f.jpg", "visual_redaction_bars": 1}, {"rank": 3, "pid": 65, "file": "text_03_p065_f.png", "size": 43, "grid": "7x12", "mean_lr_cost": 13.93, "upright_ocr_chars": 107, "document_type": "E-commerce product order / billing statement & schedule grid fragments", "key_readable_fragments": ["E-commerce order listing (Row 4, right 4 strips): \"...s Ced[ar]\", \"...4 c of...\", \"...oz...\", \"Sold: R...\" + blue hyperlink \"sell[er]\", \"Con[diti]on:\"", "Pricing & shipping fragments (Row 5, left): \"65\", \"for\", \"$16\", \"Shi[pping]\", \"Pr[ice]\"", "Billing/account line (Row 6): inverted \"Previous Bala[nce]\", upright bold \"$61\" / \"30\", blue underlined link \".pr...\"", "Timetable/calendar column (Row 3, left): repeating \"6 AM\" ruled rows with handwritten mark \"1\"; right: italic \"Fl...tered\"", "Top serif monogram/initial: large blue serif \"J\" (Row 1)", "Inverted receipt totals footer (Row 7): \"tax\", \"0.\", \"[To]tal\""], "visual_quality_notes": "Low-cost LR alignment (mean LR 13.93); recovers an online order/product receipt block and billing balance lines, with some inverted strips from adjacent clusters.", "redaction_applied": false, "public_image": "panels/top10/text_03_p065_f.jpg"}, {"rank": 4, "pid": 24, "file": "text_04_p024_f.png", "size": 71, "grid": "8x17", "mean_lr_cost": 15.61, "upright_ocr_chars": 82, "document_type": "Multi-document cluster: timestamped email/order header (2019), handwritten note fragment & orange banner", "key_readable_fragments": ["Document/email header (Row 4, right): \"1 of [N]\", \"...satra\", \"...co.\", \"2019\", \"@[redacted]\"", "Afternoon timestamp column (Row 5): \"4...\", \"PM\", \"PM\", blue hyperlink \"(se...\", \"RE.\"", "Numeric ID / tracking line & orange graphic (Row 6, right): \"178 874 61\" [redacted if phone/order ID], bold orange banner \"Sla...all\", \"2e 118\"", "Handwritten cursive fragment (Row 6, center strip): dark ink cursive strokes", "Inverted ruled numerical ledger (Row 8): \"34\", \"34\", \"26\", \"34\""], "visual_quality_notes": "Large 71-piece assembly containing distinct 2019 correspondence/order strips, PM schedule rows, orange logo continuity across 4 strips, and a handwritten strip.", "redaction_applied": true, "public_image": "panels/top10/text_04_p024_f.jpg", "visual_redaction_bars": 2}, {"rank": 5, "pid": 28, "file": "text_05_p028_f.png", "size": 67, "grid": "8x17", "mean_lr_cost": 13.39, "upright_ocr_chars": 76, "document_type": "Little St. James staff/trades roster (Plumber, Construction, Produce) & e-commerce checkout/totals printout", "key_readable_fragments": ["Vertical staff/trades table (Row 8, bottom): crisp vertical cells \"Plumber\", \"Construction\", \"PRODUCE\" with numeric columns (0.0) \u2014 parallels Thijs Simonian\"s \"Carpenter\" staff roster", "Order checkout & totals block (Row 6): \"Total\" (\"tatal\"), \"Shipping & Handling\" (\"ing &\"), \"$0\", \"Tax\" (\":ax\"), \"76\", \"01 00\"", "Web form with checkboxes (Row 5): two printed checkmarks \"[x]\", vertical column \"MA / MA / MA\", blue hyperlink \"Us...ice\"", "Shipping/promo header (Row 4): \"promoto\", \"...handling\" (\"...dli\"), quantities \"2 / 2 / 1,0...\"", "Yellow highlighter strip & handwritten circle mark (Row 7)"], "visual_quality_notes": "Lowest mean LR cost (13.39) in the top 10; combines a clear checkout totals block and web checkbox form with vertical trades/staff roster cells (Plumber / Construction).", "redaction_applied": false, "public_image": "panels/top10/text_05_p028_f.jpg"}, {"rank": 6, "pid": 89, "file": "text_06_p089_f.png", "size": 34, "grid": "5x12", "mean_lr_cost": 13.93, "upright_ocr_chars": 72, "document_type": "Printed Amazon/web order confirmation (URL query footer ?ie=UTF8 / orderID) & highlighted ledger", "key_readable_fragments": ["Browser printout URL parameters (Row 2-3): \"?ie=\", \"UTF[8]\", \"[orde]rID\", \"[o]rder...dt_b\" (characteristic Amazon order-detail browser printout footer)", "Header & date fragments (Row 1-2): bold \"Ju[ly/ne]\", \"Re[ceipt]\", inverted timestamp \"7/15, 9:1...\"", "Body & link fragments (Row 4): blue hyperlink \"pro...\", \"for\", \"Sub...\", \"0:4...\", navy serif \"y\"", "Repeating column & highlighted notes (Row 5): vertical list ending in \"-stiza / -tiza / -za\" + yellow-highlighted \"(.6...)\" and \"Peter / Pier\" / \"20\""], "visual_quality_notes": "Compact, high-coherence 34-piece cluster (mean LR 13.93) clearly identifying printed web/Amazon order pages via URL query strings and yellow highlighter.", "redaction_applied": false, "public_image": "panels/top10/text_06_p089_f.jpg"}, {"rank": 7, "pid": 16, "file": "text_07_p016_f.png", "size": 79, "grid": "9x16", "mean_lr_cost": 15.47, "upright_ocr_chars": 62, "document_type": "St. Thomas USVI address (4605 Tutu Park), Amazon order printout & dark cover/photo strips", "key_readable_fragments": ["Verified St. Thomas, USVI street address (Row 5, vertical): \"4605 Tutu Par[k]\" (4605 Tutu Park Mall, St. Thomas, USVI)", "Recognizable e-commerce logo (Row 8, left): \"[a]ma[zon]\" with orange Amazon smile arrow; adjacent totals/tax lines (\"tax\", \"[To]tal\", \"$\")", "Form & footer fields (Row 9): \"[N]ame(s):\", \"Yes\", orange \"fo...\" + blue \"Pri[me/nt]\", \"Not... 80 29\"", "Timestamps & tabular text (Row 5-7): \"0:43\", \"Gym Di...\", orange \"B5\" / \"1\" + blue \"co...\", decorative vertical script (Row 7, far left)", "Solid black cardstock/cover cluster (Row 1-2): 5 aligned dark strips"], "visual_quality_notes": "High evidentiary value: directly identifies St. Thomas USVI local address (4605 Tutu Park) and Amazon retail printouts alongside aligned dark cover strips.", "redaction_applied": false, "public_image": "panels/top10/text_07_p016_f.jpg"}, {"rank": 8, "pid": 62, "file": "text_08_p062_f.png", "size": 45, "grid": "6x14", "mean_lr_cost": 15.27, "upright_ocr_chars": 69, "document_type": "2019 USVI service/travel invoice, numeric ledger & printer driver sheet", "key_readable_fragments": ["St. Thomas ZIP & highlighted ID (Row 6, bottom right): \"0080[2]\" (USVI ZIP code), yellow-highlighted \"19\" / \"ID\", \"Trave[l]\"", "Vertical service/printer labels: \"PRINT DRIVE[R]\" (Row 6, far left); vertical service edge label \"...Service C...\" (Row 5, far right)", "Date & percentage/index lines (Row 2, 4): \"2019\", \"...sley\" (fragment), \"0%\", orange \"17\", orange \"27\", \"#=U\"", "Vertical numeric column (Row 6, inverted): \"4.\", \"4.\", \"7.\", \"2.9\", \"7.\", \"8.8\", \"8.2\", \"9.5\""], "visual_quality_notes": "Cleanly clusters 2019 correspondence/service records, a highlighted 0080x USVI ZIP/ID footer, and numeric ledger columns.", "redaction_applied": false, "public_image": "panels/top10/text_08_p062_f.jpg"}, {"rank": 9, "pid": 33, "file": "text_09_p033_f.png", "size": 64, "grid": "8x15", "mean_lr_cost": 15.85, "upright_ocr_chars": 61, "document_type": "Little St. James staff roster (Houseman & Extra help, 1st Captain), Virgin Islands official seal & Windows spooler printout", "key_readable_fragments": ["Little St. James staff/crew roster (Row 7, vertical cells): \"Houseman & Extra help\", \"1st Captain M...\", \"Master Stone...\", role initials column (P/C/Ho/El/Ho/Ho)", "Official circular seal/stamp (Row 5, far right): \"* VIRGI[N ISLANDS]\" circular emblem", "Windows office printer path (Row 7, center-right): \"...32/spool/DRIVERS/x64/...\"", "Financial statement & ledger rows (Row 1, 4): 3 aligned ruled notebook strips with pen mark; blue-shaded account statement rows (\"Bala[nce]\", \"$...\", \"EC\")", "Order/banner fragments (Row 2, 6): \"[Con]ditio[n]\", \"$2...\", continuous 4-strip orange/black header \"Tha F[in]\", redacted numeric ID"], "visual_quality_notes": "Rich operational evidence: recovers multiple Little St. James household/marine crew job titles, an official Virgin Islands circular seal, bank/statement shading, and a Windows print-spooler path.", "redaction_applied": true, "public_image": "panels/top10/text_09_p033_f.jpg", "visual_redaction_bars": 2}, {"rank": 10, "pid": 13, "file": "text_10_p013_f.png", "size": 83, "grid": "10x16", "mean_lr_cost": 14.23, "upright_ocr_chars": 57, "document_type": "Little St. James staff roster (Driver & Shopper, Landscaper), 2019 correspondence (1 of 5) & yellow-highlighted ledger", "key_readable_fragments": ["Little St. James staff/trades roles (Rows 3-4, far right vertical cells): \"Driver & Shopper\", \"Landscaper\"", "Multi-strip 2019 correspondence (Row 5, 7): \"2019\", continuous italicized phrase \"...be ... over,\", page counter \"1 of 5\", blue-shaded webmail rows", "Yellow-highlighted numeric ledger (Row 4, far left): aligned ruled rows with yellow highlighter (\"048 / 040 / 048\")", "Email header & markup fragments (Row 1, 4, 9): redacted \"@[gmail/hotmail]\" handles, HTML/markup \"<div><div>\", \"diner / ish\"", "Aligned black-and-white graphic strips (Row 7, far left) & vertical uppercase footer stamp (Row 10, bottom right)"], "visual_quality_notes": "Largest panel in top 10 (83 pieces, low mean LR 14.23); recovers two more Little St. James staff roles (Driver & Shopper, Landscaper), 2019 dated correspondence, and aligned yellow-highlighted ledger strips.", "redaction_applied": true, "public_image": "panels/top10/text_10_p013_f.jpg", "visual_redaction_bars": 2}];
-const GALLERY = [{"rank": 1, "pid": 30, "size": 66, "rows": 7, "cols": 17, "mean_lr": 14.44, "upright_f": 0, "image": "panels/gallery_top16/gallery_01_p030_f.jpg"}, {"rank": 2, "pid": 48, "size": 52, "rows": 7, "cols": 22, "mean_lr": 14.4, "upright_f": 3, "image": "panels/gallery_top16/gallery_02_p048_f.jpg"}, {"rank": 3, "pid": 10, "size": 88, "rows": 10, "cols": 18, "mean_lr": 14.39, "upright_f": 32, "image": "panels/gallery_top16/gallery_03_p010_f.jpg"}, {"rank": 4, "pid": 4, "size": 121, "rows": 13, "cols": 22, "mean_lr": 14.3, "upright_f": 54, "image": "panels/gallery_top16/gallery_04_p004_f.jpg"}, {"rank": 5, "pid": 39, "size": 61, "rows": 10, "cols": 19, "mean_lr": 14.3, "upright_f": 8, "image": "panels/gallery_top16/gallery_05_p039_f.jpg"}, {"rank": 6, "pid": 11, "size": 86, "rows": 10, "cols": 19, "mean_lr": 14.28, "upright_f": 0, "image": "panels/gallery_top16/gallery_06_p011_f.jpg"}, {"rank": 7, "pid": 17, "size": 77, "rows": 12, "cols": 15, "mean_lr": 14.26, "upright_f": 0, "image": "panels/gallery_top16/gallery_07_p017_f.jpg"}, {"rank": 8, "pid": 20, "size": 75, "rows": 6, "cols": 27, "mean_lr": 14.24, "upright_f": 30, "image": "panels/gallery_top16/gallery_08_p020_f.jpg"}, {"rank": 9, "pid": 6, "size": 110, "rows": 10, "cols": 23, "mean_lr": 14.15, "upright_f": 15, "image": "panels/gallery_top16/gallery_09_p006_f.jpg"}, {"rank": 10, "pid": 23, "size": 72, "rows": 10, "cols": 14, "mean_lr": 14.12, "upright_f": 20, "image": "panels/gallery_top16/gallery_10_p023_f.jpg"}, {"rank": 11, "pid": 15, "size": 81, "rows": 8, "cols": 23, "mean_lr": 14.07, "upright_f": 26, "image": "panels/gallery_top16/gallery_11_p015_f.jpg"}, {"rank": 12, "pid": 34, "size": 63, "rows": 8, "cols": 15, "mean_lr": 14.04, "upright_f": 0, "image": "panels/gallery_top16/gallery_12_p034_f.jpg"}, {"rank": 13, "pid": 41, "size": 59, "rows": 10, "cols": 15, "mean_lr": 14.03, "upright_f": 0, "image": "panels/gallery_top16/gallery_13_p041_f.jpg"}, {"rank": 14, "pid": 0, "size": 178, "rows": 12, "cols": 28, "mean_lr": 13.67, "upright_f": 22, "image": "panels/gallery_top16/gallery_14_p000_f.jpg"}, {"rank": 15, "pid": 5, "size": 111, "rows": 11, "cols": 21, "mean_lr": 13.62, "upright_f": 43, "image": "panels/gallery_top16/gallery_15_p005_f.jpg"}, {"rank": 16, "pid": 43, "size": 56, "rows": 7, "cols": 18, "mean_lr": 13.61, "upright_f": 11, "image": "panels/gallery_top16/gallery_16_p043_f.jpg"}];
-const V4_IMGS = ["panels/v4_split/v4_rank01_sz178_lr13.7.jpg", "panels/v4_split/v4_rank02_sz141_lr13.2.jpg", "panels/v4_split/v4_rank03_sz13_lr19.2.jpg", "panels/v4_split/v4_rank04_sz109_lr13.3.jpg", "panels/v4_split/v4_rank05_sz11_lr17.0.jpg", "panels/v4_split/v4_rank06_sz43_lr13.9.jpg"];
+const CERTIFIED_BLOCKS = [{"panel_id": 1, "code": "P001", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -1.55, "front_file": "v6_p001_front.png", "back_file": null, "piece_ids": [336, 3801, 4641], "qa_reason": "Clean 3-strip receipt prices and dashes", "label": "$65.81 / $0.60 Receipt Totals", "ocr_text": "$65.81.\n$0.60.\n--------\n$65.81.\n$0.60.", "doc_type": "Receipt / Totals"}, {"panel_id": 2, "code": "P002", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -13.392, "front_file": "v6_p002_front.png", "back_file": null, "piece_ids": [1856, 3665, 9054], "qa_reason": "Aligned table rules, header, and watermark", "label": "Ruled Table: 'ndry, a' + 'McDow' bleed-through", "ocr_text": "ndry, a\n[McDow bleed-through]", "doc_type": "Ruled Table / Form"}, {"panel_id": 3, "code": "P003", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -25.646, "front_file": "v6_p003_front.png", "back_file": null, "piece_ids": [2423, 3782, 4129], "qa_reason": "Coherent URL query string across 3 strips", "label": "URL Query Fragment '8&d/re=p'", "ocr_text": "8&d/re=p", "doc_type": "URL / Printout Header"}, {"panel_id": 5, "code": "P005", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -23.695, "front_file": "v6_p005_front.png", "back_file": null, "piece_ids": [3734, 3294, 2411], "qa_reason": "Clean 3-strip hex URL path segment", "label": "Hex Path Fragment '354ed15/'", "ocr_text": "354ed15/", "doc_type": "URL / Printout Header"}, {"panel_id": 7, "code": "P007", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": true, "mean_lr_cost": -23.415, "front_file": "v6_p007_front.png", "back_file": null, "piece_ids": [4296, 3888, 4148], "qa_reason": "Upside-down clean 3-strip code and number", "label": "Hyphenated Header '- um - 49'", "ocr_text": "- um - 49", "doc_type": "Document Header"}, {"panel_id": 9, "code": "P009", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -19.114, "front_file": "v6_p009_front.png", "back_file": null, "piece_ids": [4465, 5068, 5069], "qa_reason": "Clean 3-strip Amazon header and logo", "label": "Amazon.com Order Header + Smile Logo", "ocr_text": ".com - O\nazon [orange smile]", "doc_type": "Amazon Order Printout"}, {"panel_id": 14, "code": "P014", "kind": "text", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": 1.425, "front_file": "v6_p014_front.png", "back_file": null, "piece_ids": [6439, 5264, 1755], "qa_reason": "Clean 3-strip receipt number columns", "label": "Aligned Receipt Columns (00000 / 33188 / 00840 / 3328)", "ocr_text": "00000\n------\n33188\n00840\n------\n3328\n-\n962", "doc_type": "Receipt / Ledger"}, {"panel_id": 20, "code": "P020", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -16.545, "front_file": "v6_p020_front.png", "back_file": null, "piece_ids": [78, 601], "qa_reason": "Aligned table grid and readable fragments", "label": "Grid Cell Labels ('ndie / P / zes')", "ocr_text": "ndie\nP\nzes", "doc_type": "Grid / Table"}, {"panel_id": 23, "code": "P023", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -16.915, "front_file": "v6_p023_front.png", "back_file": null, "piece_ids": [350, 4768], "qa_reason": "Clean URL path fragment across seam", "label": "Amazon URL Path '/1/maz'", "ocr_text": "/1/maz", "doc_type": "URL / Printout Header"}, {"panel_id": 27, "code": "P027", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -23.578, "front_file": "v6_p027_front.png", "back_file": null, "piece_ids": [398, 8451], "qa_reason": "Clean serif HBO across strip seam", "label": "Bold Serif 'HBO' Header", "ocr_text": "HBO", "doc_type": "Printout / Media"}, {"panel_id": 29, "code": "P029", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -5.269, "front_file": "v6_p029_front.png", "back_file": null, "piece_ids": [434, 3883], "qa_reason": "Clean multi-line English text across seam", "label": "4-Line Document Block ('Est / meric / w hot / ssage')", "ocr_text": ") Est\nmeric\nw hot\nssage", "doc_type": "Printed Body Text"}, {"panel_id": 33, "code": "P033", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -18.994, "front_file": "v6_p033_front.png", "back_file": null, "piece_ids": [581, 4506], "qa_reason": "Clean code and bold domain fragment", "label": "Amazon Order Prefix '112-05' + 'om' Logo", "ocr_text": "112-05\nom", "doc_type": "Amazon Order Printout"}, {"panel_id": 34, "code": "P034", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -20.724, "front_file": "v6_p034_front.png", "back_file": null, "piece_ids": [582, 4080], "qa_reason": "Clean URL query parameter across seam", "label": "URL Parameter '935D='", "ocr_text": "935D=", "doc_type": "URL / Printout Header"}, {"panel_id": 35, "code": "P035", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -30.252, "front_file": "v6_p035_front.png", "back_file": null, "piece_ids": [589, 5134], "qa_reason": "Clean 90-degree rotated Date and 7/25/19", "label": "Shaded Date Header ('Date / 7/25/19')", "ocr_text": "Date\n7/25/19", "doc_type": "2019 Ledger / Header"}, {"panel_id": 36, "code": "P036", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -7.397, "front_file": "v6_p036_front.png", "back_file": null, "piece_ids": [726, 6463], "qa_reason": "Aligned table rules and matching text", "label": "Ruled Table ('ssura / wner / On')", "ocr_text": ": P\nssura\nwner\nOn", "doc_type": "Insurance / Property Table"}, {"panel_id": 38, "code": "P038", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -19.694, "front_file": "v6_p038_front.png", "back_file": null, "piece_ids": [852, 3771], "qa_reason": "Clean orange phone or code prefix", "label": "Orange Reference Digits '389-'", "ocr_text": "389-", "doc_type": "Form / Reference ID"}, {"panel_id": 39, "code": "P039", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -17.219, "front_file": "v6_p039_front.png", "back_file": null, "piece_ids": [918, 4496], "qa_reason": "Clean blue-highlighted text across seam", "label": "Blue Hyperlink 'ty litig[ation]'", "ocr_text": "ty litig", "doc_type": "Legal / Web Printout"}, {"panel_id": 54, "code": "P054", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -12.332, "front_file": "v6_p054_front.png", "back_file": "v6_p054_back.png", "piece_ids": [2224, 883], "qa_reason": "Clean two-line digits and text", "label": "Orange '331' + Blue Link 'dsco'", "ocr_text": "331\ndsco", "doc_type": "Dual-Sided Printout"}, {"panel_id": 56, "code": "P056", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -19.809, "front_file": "v6_p056_front.png", "back_file": null, "piece_ids": [2746, 6491], "qa_reason": "Clean 5-digit number across seam", "label": "5-Digit Code '83436'", "ocr_text": "83436", "doc_type": "Reference Number"}, {"panel_id": 67, "code": "P067", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -19.549, "front_file": "v6_p067_front.png", "back_file": null, "piece_ids": [3412, 3699], "qa_reason": "Blue underlined text and underline align cleanly across seam", "label": "Blue Hyperlink 'sel Pri' + '48'", "ocr_text": "sel Pri\n48", "doc_type": "Web / Catalog Printout"}, {"panel_id": 72, "code": "P072", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -21.878, "front_file": "v6_p072_front.png", "back_file": null, "piece_ids": [3792, 3969], "qa_reason": "Matching font, baseline, and paper texture across 19, Co", "label": "2019 Date + Blue Link '19, Co'", "ocr_text": "19, Co", "doc_type": "2019 Email / Printout"}, {"panel_id": 76, "code": "P076", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -24.185, "front_file": "v6_p076_front.png", "back_file": null, "piece_ids": [4022, 8819], "qa_reason": "Orange digits 3861 match ink, font, and baseline cleanly", "label": "Bold Orange '3861'", "ocr_text": "3861", "doc_type": "Form / Reference ID"}, {"panel_id": 79, "code": "P079", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -16.21, "front_file": "v6_p079_front.png", "back_file": null, "piece_ids": [4093, 8038], "qa_reason": "Two lines including x_orde align cleanly across seam", "label": "Header 'ip1' + 'x_orde[r]'", "ocr_text": "ip1\nx_orde", "doc_type": "Order Printout"}, {"panel_id": 87, "code": "P087", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -10.087, "front_file": "v6_p087_front.png", "back_file": null, "piece_ids": [5142, 8093], "qa_reason": "Coherent name/price son $18 with 8 aligned table bands", "label": "Zebra-Striped Table Row 'son $18'", "ocr_text": "son $18", "doc_type": "Financial / Invoice Table"}, {"panel_id": 104, "code": "P104", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -4.211, "front_file": "v6_p104_front.png", "back_file": "v6_p104_back.png", "piece_ids": [6053, 1590], "qa_reason": "Nine rows of masked XXXX codes align cleanly across seam", "label": "9-Row Masked Account/SSN Column ('XXX-XX-XXXX')", "ocr_text": "-XXXX\n-XXXX\nXXXX\nXXXX-\nXXX-X\nXXX-X\nXXX-X\nXXX-XX\nXX-XX", "doc_type": "Redacted Financial Table"}, {"panel_id": 120, "code": "P120", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -16.713, "front_file": "v6_p120_front.png", "back_file": "v6_p120_back.png", "piece_ids": [7578, 7197], "qa_reason": "Number and bold orange Fina align cleanly across seam", "label": "Orange 'Fina[ncial]' + Ref '-264178'", "ocr_text": "-264178\nFina", "doc_type": "Financial Statement"}, {"panel_id": 129, "code": "P129", "kind": "text", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -5.806, "front_file": "v6_p129_front.png", "back_file": "v6_p129_back.png", "piece_ids": [9422, 7102], "qa_reason": "Readable URL/text front and continuous knit fabric back", "label": "Dual-Sided Printout ('https: / ofes / etaile / Lines for') + Knit Back", "ocr_text": "https:\nofes\netaile\nLines for\ncs, w exclus", "doc_type": "Dual-Sided Web Printout"}, {"panel_id": 12, "code": "P012", "kind": "visual", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -20.036, "front_file": "v6_p012_front.png", "back_file": null, "piece_ids": [5896, 9388, 5389], "qa_reason": "Continuous cream ribbed knit fabric", "label": "Visual/Photo Block (3 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 13, "code": "P013", "kind": "visual", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -24.273, "front_file": "v6_p013_front.png", "back_file": null, "piece_ids": [6227, 5347, 9512], "qa_reason": "Continuous navy cuff and white knit", "label": "Visual/Photo Block (3 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 19, "code": "P019", "kind": "visual", "strips": 3, "seams": 2, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -23.142, "front_file": "v6_p019_front.png", "back_file": null, "piece_ids": [9928, 9370, 5816], "qa_reason": "Continuous cream knit and ribbed cuff", "label": "Visual/Photo Block (3 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 53, "code": "P053", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": 2.956, "front_file": "v6_p053_front.png", "back_file": null, "piece_ids": [2205, 5369], "qa_reason": "Continuous grayscale building facade photo", "label": "B&W Architectural Building Facade Photo", "ocr_text": "", "doc_type": "Photograph"}, {"panel_id": 59, "code": "P059", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -17.292, "front_file": "v6_p059_front.png", "back_file": "v6_p059_back.png", "piece_ids": [3064, 3132], "qa_reason": "Continuous white curve over dark ground", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 60, "code": "P060", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -24.422, "front_file": "v6_p060_front.png", "back_file": null, "piece_ids": [3098, 9870], "qa_reason": "Continuous cream knitted ribbed fabric", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 61, "code": "P061", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -23.044, "front_file": "v6_p061_front.png", "back_file": "v6_p061_back.png", "piece_ids": [3105, 2936], "qa_reason": "Continuous navy cuff and white knit", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 101, "code": "P101", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -24.078, "front_file": "v6_p101_front.png", "back_file": null, "piece_ids": [5806, 9952], "qa_reason": "Navy-to-white knit transition and ribbing align seamlessly across cut", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 102, "code": "P102", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -29.449, "front_file": "v6_p102_front.png", "back_file": null, "piece_ids": [5890, 5829], "qa_reason": "White-to-navy knit border and texture align cleanly across seam", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 103, "code": "P103", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -19.162, "front_file": "v6_p103_front.png", "back_file": "v6_p103_back.png", "piece_ids": [6041, 9696], "qa_reason": "Navy-to-white knit border and ribbing align cleanly with blank back", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 108, "code": "P108", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -21.146, "front_file": "v6_p108_front.png", "back_file": null, "piece_ids": [6212, 5824], "qa_reason": "Cream knit ribbing and lower cuff transition align seamlessly", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 109, "code": "P109", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -14.572, "front_file": "v6_p109_front.png", "back_file": null, "piece_ids": [6237, 9912], "qa_reason": "Beige waffle knit, ribs, and cuff align cleanly across seam", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 110, "code": "P110", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -22.962, "front_file": "v6_p110_front.png", "back_file": null, "piece_ids": [6250, 9843], "qa_reason": "White ribbed knit, blue corner, and cuff align cleanly", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 132, "code": "P132", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -15.443, "front_file": "v6_p132_front.png", "back_file": null, "piece_ids": [9530, 5358], "qa_reason": "Continuous beige ribbed knit fabric and horizontal fold", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 133, "code": "P133", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": true, "rotated_180_upright": false, "mean_lr_cost": -17.151, "front_file": "v6_p133_front.png", "back_file": "v6_p133_back.png", "piece_ids": [9643, 5498], "qa_reason": "Seamless cream knit fold front and clean white back", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 134, "code": "P134", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -20.116, "front_file": "v6_p134_front.png", "back_file": null, "piece_ids": [9685, 5379], "qa_reason": "Continuous off-white ribbed knit texture across seam", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 136, "code": "P136", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -10.177, "front_file": "v6_p136_front.png", "back_file": null, "piece_ids": [9760, 9848], "qa_reason": "Seamless beige knit crease and white hem edge", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 139, "code": "P139", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": true, "mean_lr_cost": -6.051, "front_file": "v6_p139_front.png", "back_file": null, "piece_ids": [9857, 6044], "qa_reason": "Continuous knit fabric photo, upside-down header text at top", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 141, "code": "P141", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -20.005, "front_file": "v6_p141_front.png", "back_file": null, "piece_ids": [9914, 8595], "qa_reason": "Continuous upright B&W photo of building, tree, sidewalk", "label": "B&W Outdoor Tree & House Roof Photo", "ocr_text": "", "doc_type": "Photograph"}, {"panel_id": 142, "code": "P142", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -27.302, "front_file": "v6_p142_front.png", "back_file": null, "piece_ids": [9917, 5354], "qa_reason": "Seamless navy knit body to white ribbed cuff transition", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}, {"panel_id": 143, "code": "P143", "kind": "visual", "strips": 2, "seams": 1, "rows": 1, "has_back": false, "rotated_180_upright": false, "mean_lr_cost": -28.428, "front_file": "v6_p143_front.png", "back_file": null, "piece_ids": [9936, 5577], "qa_reason": "Seamless navy knit fabric to white cuff border", "label": "Visual/Photo Block (2 strips)", "ocr_text": "", "doc_type": "Garment / Texture Photo"}];
 
-function openLB(src) { document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
-function closeLB() { document.getElementById('lb').classList.remove('open'); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+const state = {
+  filter: 'all',
+  query: '',
+  face: {} // code -> 'front' | 'back'
+};
 
-function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-
-function renderTop10(filter='') {
-  const f = filter.trim().toLowerCase();
-  const list = document.getElementById('panel-list');
-  const rows = TOP10.filter(p => !f || JSON.stringify(p).toLowerCase().includes(f));
-  list.innerHTML = rows.map(p => `
-    <div class="panel-card">
-      <div class="p-thumb" onclick="openLB('${esc(p.public_image)}')"><img loading="lazy" src="${esc(p.public_image)}" alt="Panel P${String(p.pid).padStart(3,'0')}" /></div>
-      <div>
-        <div class="p-head">
-          <span class="rank">#${String(p.rank).padStart(2,'0')}</span>
-          <strong style="font-size:18px;font-family:'Instrument Serif',serif;">Panel P${String(p.pid).padStart(3,'0')}</strong>
-          <span class="chip">${p.size} pcs</span>
-          <span class="chip">${esc(p.grid)}</span>
-          <span class="chip">LR ${p.mean_lr_cost.toFixed(2)}</span>
-          ${p.redaction_applied ? '<span class="badge-red">PII Redacted</span>' : ''}
-        </div>
-        <div style="font-size:14.5px;margin-bottom:6px;"><strong>Document Class:</strong> ${esc(p.document_type)}</div>
-        <ul class="frag-ul">${p.key_readable_fragments.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="note"><strong>Forensic Assessment:</strong> ${esc(p.visual_quality_notes)}</div>
-      </div>
-    </div>
-  `).join('') || '<p>No matching panels.</p>';
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 }
 
-document.getElementById('gal-grid').innerHTML = GALLERY.map(g => `
-  <div class="gal-card" onclick="openLB('${esc(g.image)}')">
-    <img loading="lazy" src="${esc(g.image)}" alt="Panel P${String(g.pid).padStart(3,'0')}" />
-    <div class="gal-meta"><strong>P${String(g.pid).padStart(3,'0')}</strong><span style="color:var(--emerald)">LR ${g.mean_lr.toFixed(2)}</span></div>
-    <div style="font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;">${g.size} pcs · ${g.rows}×${g.cols} · ${g.upright_f} ch</div>
-  </div>
-`).join('');
+function matchesFilter(b) {
+  if (state.filter === 'text' && b.kind !== 'text') return false;
+  if (state.filter === 'visual' && b.kind !== 'visual') return false;
+  if (state.filter === 'three' && b.strips !== 3) return false;
+  if (state.filter === 'dual' && !b.has_back) return false;
+  const q = state.query.trim().toLowerCase();
+  if (!q) return true;
+  const hay = [b.code, b.label, b.ocr_text, b.doc_type, b.qa_reason].join(' ').toLowerCase();
+  return hay.includes(q);
+}
 
-document.getElementById('v4-grid').innerHTML = V4_IMGS.map(src => `
-  <div class="gal-card" onclick="openLB('${esc(src)}')">
-    <img loading="lazy" src="${esc(src)}" alt="${esc(src)}" />
-    <div class="gal-meta"><strong>${esc(src.split('/').pop().replace('.jpg',''))}</strong></div>
-  </div>
-`).join('');
+function getImgPath(b) {
+  const showBack = b.has_back && state.face[b.code] === 'back' && b.back_file;
+  return 'panels/v6_certified/' + (showBack ? b.back_file : b.front_file);
+}
 
-document.getElementById('q').addEventListener('input', e => renderTop10(e.target.value));
-document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  ['top10','gallery','seams','v4'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
-}));
-renderTop10();
+function toggleFace(code, ev) {
+  ev.stopPropagation();
+  state.face[code] = state.face[code] === 'back' ? 'front' : 'back';
+  render();
+}
+
+function openBlockLB(code) {
+  const b = CERTIFIED_BLOCKS.find(x => x.code === code);
+  if (!b) return;
+  const face = (b.has_back && state.face[b.code] === 'back') ? 'BACK' : 'FRONT';
+  const lbImg = document.getElementById('lb-img');
+  const lbWrap = document.getElementById('lb-img-wrap');
+  lbWrap.classList.remove('fit-mode');
+  lbImg.onload = () => { if (lbImg.naturalWidth) lbImg.style.width = (lbImg.naturalWidth * 3) + 'px'; };
+  lbImg.src = getImgPath(b);
+  const oriNote = b.rotated_180_upright
+    ? '180° rotated upright-locked (verified orientation)'
+    : 'Native upright-locked (verified orientation)';
+  document.getElementById('lb-info').innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="code-badge">${esc(b.code)}</span>
+      <span class="chip ${b.kind === 'text' ? 'text' : 'visual'}">${b.kind === 'text' ? 'READABLE TEXT' : 'VISUAL / PHOTO'}</span>
+      <span class="chip">${b.strips} strips · ${b.seams} seams</span>
+      ${b.has_back ? `<span class="chip dual">DUAL-SIDED · VIEWING ${face}</span>` : ''}
+    </div>
+    <h2 style="margin:0 0 8px;font-size:20px;line-height:1.25;">${esc(b.label)}</h2>
+    <div class="lb-meta-row"><strong>Doc Type:</strong> ${esc(b.doc_type)}</div>
+    <div class="lb-meta-row"><strong>Piece IDs:</strong> [${b.piece_ids.join(', ')}]</div>
+    <div class="lb-meta-row"><strong>Orientation Lock:</strong> ${esc(oriNote)}</div>
+    <div class="lb-meta-row"><strong>Mean LR Cost:</strong> ${b.mean_lr_cost}</div>
+    <div class="lb-meta-row"><strong>Visual QA:</strong> ${esc(b.qa_reason)}</div>
+    ${b.ocr_text ? `<div style="margin-top:12px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Verbatim OCR / Text</div><pre class="ocr-pre" style="max-height:220px;">${esc(b.ocr_text)}</pre></div>` : ''}
+    ${b.has_back ? `<div style="margin-top:14px;"><button class="btn primary" onclick="state.face['${b.code}']=state.face['${b.code}']==='back'?'front':'back';openBlockLB('${b.code}');render();">Flip Front / Back</button></div>` : ''}
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);">Displayed at crisp 3× scale (click image to toggle fit/3×). Press Esc to close.</div>
+  `;
+  document.getElementById('lb').classList.add('open');
+}
+
+function openRawLB(src, title) {
+  const lbImg = document.getElementById('lb-img');
+  const lbWrap = document.getElementById('lb-img-wrap');
+  lbWrap.classList.remove('fit-mode');
+  lbImg.onload = () => { if (lbImg.naturalWidth) lbImg.style.width = (lbImg.naturalWidth * 3) + 'px'; };
+  lbImg.src = src;
+  document.getElementById('lb-info').innerHTML = `
+    <span class="code-badge">AUDIT CROP</span>
+    <h2 style="margin:10px 0 8px;font-size:19px;">${esc(title)}</h2>
+    <p style="font-size:13.5px;color:var(--ink-2);">System 1 dual-sided <code>FRONT | BACK</code> seam classification crop from <code>gemini-decision-2</code>.</p>
+  `;
+  document.getElementById('lb').classList.add('open');
+}
+
+function closeLB() {
+  document.getElementById('lb').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+function render() {
+  const filtered = CERTIFIED_BLOCKS.filter(matchesFilter);
+  document.getElementById('result-count').textContent = `${filtered.length} / ${CERTIFIED_BLOCKS.length}`;
+  const gal = document.getElementById('gallery');
+  if (!filtered.length) {
+    gal.innerHTML = '<div class="empty">No certified blocks match the active filter and search query.</div>';
+    return;
+  }
+  gal.innerHTML = filtered.map(b => {
+    const isBack = b.has_back && state.face[b.code] === 'back';
+    const imgSrc = getImgPath(b);
+    return `
+      <article class="card">
+        <div class="card-top">
+          <span class="code-badge">${esc(b.code)}</span>
+          <div class="chips">
+            <span class="chip ${b.kind === 'text' ? 'text' : 'visual'}">${b.kind === 'text' ? 'Text' : 'Visual'}</span>
+            <span class="chip">${b.strips} strips · ${b.seams} seams</span>
+            ${b.has_back ? '<span class="chip dual">Dual-Sided</span>' : ''}
+          </div>
+        </div>
+        <div class="img-box" onclick="openBlockLB('${esc(b.code)}')">
+          ${b.has_back ? `<span class="face-tag">${isBack ? 'BACK' : 'FRONT'}</span>` : ''}
+          <img loading="lazy" src="${esc(imgSrc)}" alt="${esc(b.code)} — ${esc(b.label)}" />
+          ${b.has_back ? `<button class="face-btn" onclick="toggleFace('${esc(b.code)}', event)">Show ${isBack ? 'Front' : 'Back'}</button>` : ''}
+        </div>
+        <h3 class="card-title">${esc(b.label)}</h3>
+        <div class="card-meta">${esc(b.doc_type)} · IDs [${b.piece_ids.join(', ')}]</div>
+        ${b.ocr_text ? `<pre class="ocr-pre">${esc(b.ocr_text)}</pre>` : ''}
+        <div class="qa-note">${esc(b.qa_reason)}</div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('#filter-pills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filter-pills .pill').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    state.filter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', e => {
+  state.query = e.target.value;
+  render();
+});
+
+render();
 </script>
 </body>
 </html>

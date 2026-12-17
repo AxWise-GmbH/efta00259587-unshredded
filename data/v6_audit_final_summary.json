@@ -1,0 +1,24 @@
+{
+  "pure_s1_locks": 60,
+  "pure_s1_vetoes_union": 59,
+  "pure_s1_uncertain_dropped": 6,
+  "r1_s2_locks": 134,
+  "r1_s2_vetoes": 500,
+  "r1_s1_vetoes": 1331,
+  "r2_lex_locks": 7,
+  "r2_lex_vetoes": 147,
+  "r2_w2_independent_vetoes": 37,
+  "r2_s2_initial_vetoes": 321,
+  "r2_s1_vetoes": 559,
+  "total_unique_locks": 201,
+  "total_unique_vetoes": 2954,
+  "r2_lex_keep_ids": [
+    "e_0004",
+    "e_0189",
+    "e_0340",
+    "e_0345",
+    "e_0821",
+    "e_1053",
+    "e_1088"
+  ]
+}
