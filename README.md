@@ -35,11 +35,11 @@ Because earlier this week we noticed our production architecture in **[Orqanix](
 
 ## How Orqanix’s System 1 + System 2 Worked
 
-1. **System 1 (Fast Geometry + Zero-Reasoning Classifier):**
-   - **Rust 2D Geometric Solver (`stage2_assemble.rs`):** Evaluates dual-sided (front + back) edge color, gradient, and strip geometry across all **9,975** isolated shreds. Stage 2 v2 reached **95.68% placement (9,544 pieces)** across 351 panels (`136` clean panels at `LR ≤ 16, ≥15 pcs`), but high recall alone creates false margin bridges.
-   - **Calibrated Multimodal Classifier (`evaluate_decisions` on `gemini-decision-2`, `0` output tokens):** Audits every candidate dual-sided `FRONT | BACK` seam crop on 3 binary `noul` criteria (`stroke_continuity`, `line_alignment`, `paper_edge_match`) across **3,072** top mutual pairs (Phase 3A) and **18,936** exhaustive panel seams (Phase 3B, 4 parallel shards, **0 timeouts**). High-certainty seams are cleared instantly; ambiguous cuts explicitly output `uncertain` instead of guessing.
-2. **System 2 (Deliberate Reasoning Swarm on System 1’s `uncertain` Frontier):** Only when System 1 abstains (`3,014` uncertain mutual seams in Phase 3A) does System 2 wake up — a **12-worker visual reasoning swarm (`qwen4`)** + orchestrator inspects ambiguous cuts carefully (`+884` accepts, `+732` vetoes, `1,398` soft priors). Enforcing the resulting **945 verified locks** and **3,555 hard vetoes** inside Rust re-assembly (v3) lifted clean panels (`LR ≤ 16, ≥15 pcs`) from **136 → 164 (+20.6%)** and cut median LR error (`14.41 → 14.11`) with **0 invariant violations**.
-3. **v4 Per-Strip White-Margin & Orientation Split Pass:** Audited all `11,761` non-locked internal edges in `35.5s`, pruning `3` opposing-orientation bridges, flipping a newly isolated sub-panel upright, and raising upright OCR purity from **90.45% → 91.63% (`+692` net upright characters)** with `0` broken accepted locks.
+1. **Rust 2D Geometry Engine (`stage2_assemble.rs`):** Deterministic dual-sided (front + back) edge color, gradient, and strip geometry across all **9,975** isolated shreds. Stage 2 v2 reached **95.68% placement (9,544 pieces)** across 351 panels (`136` clean panels at `LR ≤ 16, ≥15 pcs`), proposing **22,008** candidate seams — high recall, but with false margin bridges.
+2. **System 1 — Zero-Reasoning Decision Classifier (`evaluate_decisions` on `gemini-decision-2`, `0` output tokens):** Fast probabilistic reflex auditing all **22,008** dual-sided `FRONT | BACK` seam crops on 3 binary `noul` criteria (`stroke_continuity`, `line_alignment`, `paper_edge_match`) across **3,072** top mutual pairs (Phase 3A) and **18,936** exhaustive panel seams (Phase 3B, 4 parallel shards, **0 timeouts**). Directly fires **2,823 hard vetoes (`79.4%` of all vetoes)** and **61 direct locks**, and explicitly abstains on **3,014 uncertain seams** instead of guessing.
+3. **System 2 — Deliberate Reasoning Swarm (`12× Qwen4`) on System 1’s Uncertain Frontier:** Wakes up exclusively on those **3,014 uncertain seams**, resolving **884 locks (`93.5%` of all locks)**, **732 hard vetoes**, and **1,398 blank-margin abstentions** (soft priors).
+4. **Closed-Loop Rust Re-Solve (v3):** Enforcing the combined **945 verified locks** (`61` S1 + `884` S2) and **3,555 hard vetoes** (`2,823` S1 + `732` S2) back inside Rust re-assembly lifted clean panels (`LR ≤ 16, ≥15 pcs`) from **136 → 164 (+20.6%)** and cut median LR error (`14.41 → 14.11`) with **0 duplicates, 0 grid collisions, and 0 veto violations**.
+5. **v4 Per-Strip White-Margin & Orientation Split Pass:** Audited all `11,761` non-locked internal edges in `35.5s`, pruning `3` opposing-orientation bridges, flipping a newly isolated sub-panel upright, and raising upright OCR purity from **90.45% → 91.63% (`+692` net upright characters)** with `0` broken accepted locks.
 
 ### Live System 1 Seam Classifier & System 2 Escalation Proof (`FRONT | BACK` Crops)
 
@@ -286,6 +286,7 @@ Browse all 16 gallery panels interactively at **[axwise-gmbh.github.io/efta00259
 
 - **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 12-page publication-grade forensic report (English).
 - **[`epstein-unshred-dossier-ru.pdf`](epstein-unshred-dossier-ru.pdf)** — Complete 14-page Russian edition with plain-language clickable glossary & links.
+- **[`orqanix-epstein-unshred-carousel.pdf`](orqanix-epstein-unshred-carousel.pdf)** — 6-slide 1080×1350 (4:5) LinkedIn Document Carousel covering the Dec 17 Congressional veto override and System 1 / System 2 classification pipeline.
 - **[`assets/orqanix-epstein-unshred-infographic.png`](assets/orqanix-epstein-unshred-infographic.png)** — 2160×2700 2x Retina 4:5 editorial scorecard.
 - **[`index.html`](index.html)** — Interactive browser gallery & transcript explorer (served via GitHub Pages).
 - **[`data/transcripts_v3.json`](data/transcripts_v3.json)** — Structured visually inspected transcripts for Top 10 upright panels.
@@ -298,4 +299,4 @@ Browse all 16 gallery panels interactively at **[axwise-gmbh.github.io/efta00259
 
 - **Source Scans:** U.S. Department of Justice public release `EFTA00259587.pdf` (FBI Evidence `1B104` / Lab `Item 25`, 109 pages, 60 plastic boards).
 - **Benchmark Reference:** Thijs Simonian, *“Unshredding the Epstein Files”*, [thijs.net/posts/epstein-files-unshredded](https://thijs.net/posts/epstein-files-unshredded) (published December 16, 2026).
-- **Reconstruction Engine:** [Orqanix](https://orqanix.com) (AxWise GmbH) — System 1 (Rust 2D assembler + zero-reasoning `gemini-decision-2` classifier) + System 2 (escalated 12-worker visual reasoning swarm).
+- **Reconstruction Engine:** [Orqanix](https://orqanix.com) (AxWise GmbH) — deterministic Rust 2D geometry engine + System 1 (`gemini-decision-2`, `0`-output-token classifier: `2,823` vetoes, `61` locks, `3,014` uncertain) + System 2 (escalated `12× Qwen4` visual reasoning swarm: `884` locks, `732` vetoes, `1,398` abstentions).
