@@ -16,7 +16,7 @@
 
 On December 16, 2026, Stanford CS student Thijs Simonian published an impressive reconstruction of DOJ file `EFTA00259587.pdf` (109 pages of scans across 60 FBI boards of shredded paper seized on August 12, 2019 from Building A4, Room Q on Little St. James) using OpenAI’s GPT-6.3 Astra multi-agent system ([thijs.net/posts/epstein-files-unshredded](https://thijs.net/posts/epstein-files-unshredded)).
 
-Because earlier this week we noticed our production architecture in **[Orqanix](https://orqanix.com)** had organically reproduced Kahneman’s **System 1 + System 2** loop (fast deterministic execution & classification + deliberate calibrated verification & abstention), we ran `EFTA00259587.pdf` through Orqanix **blind — without consulting the FBI’s 2021 attempted reconstructions or external layout hints**.
+Because earlier this week we noticed our production architecture in **[Orqanix](https://orqanix.com)** had organically reproduced Kahneman’s **System 1 + System 2** loop (fast deterministic execution & zero-reasoning probabilistic classification + slow, deliberate reasoning that wakes up only on uncertain cases), we ran `EFTA00259587.pdf` through Orqanix **blind — without consulting the FBI’s 2021 attempted reconstructions or external layout hints**.
 
 ### Head-to-Head Benchmark (FBI Item 25 / 1B104)
 
@@ -35,14 +35,13 @@ Because earlier this week we noticed our production architecture in **[Orqanix](
 
 ## How Orqanix’s System 1 + System 2 Worked
 
-1. **System 1 (Fast Geometric Solver — Rust `stage2_assemble.rs`):** Evaluates dual-sided (front + back) edge color, gradient, and strip geometry across all **9,975** isolated shreds. Stage 2 v2 reached **95.68% placement (9,544 pieces)** across 351 panels (`136` clean panels at `LR ≤ 16, ≥15 pcs`), but high recall alone creates false margin bridges.
-2. **System 2 (Calibrated Classifier + Abstention Cascade — `evaluate_decisions` on `gemini-decision-2`):** Every candidate seam is rendered as a dual-sided `FRONT | BACK` crop with red alignment ticks and evaluated on 3 binary `noul` criteria (`stroke_continuity`, `line_alignment`, `paper_edge_match`):
-   - **Phase 3A (3,072 top mutual pairs):** Strict `0.90 / 0.10` abstention thresholds resolved 58 high-certainty seams immediately and routed **3,014 ambiguous seams** to a 12-worker visual-triage swarm (`+884` accepts, `+732` vetoes, `1,398` soft priors).
-   - **Phase 3B (18,936 exhaustive panel seams):** Audited across 4 parallel multimodal streaming shards (`limit=48`, **0 timeouts**).
-   - **Closed-Loop Veto Re-Assembly (v3):** Enforcing **945 verified locks** and **3,555 hard vetoes** inside Rust re-assembly lifted clean panels (`LR ≤ 16, ≥15 pcs`) from **136 → 164 (+20.6%)** and cut median LR error (`14.41 → 14.11`) with **0 invariant violations**.
+1. **System 1 (Fast Geometry + Zero-Reasoning Classifier):**
+   - **Rust 2D Geometric Solver (`stage2_assemble.rs`):** Evaluates dual-sided (front + back) edge color, gradient, and strip geometry across all **9,975** isolated shreds. Stage 2 v2 reached **95.68% placement (9,544 pieces)** across 351 panels (`136` clean panels at `LR ≤ 16, ≥15 pcs`), but high recall alone creates false margin bridges.
+   - **Calibrated Multimodal Classifier (`evaluate_decisions` on `gemini-decision-2`, `0` output tokens):** Audits every candidate dual-sided `FRONT | BACK` seam crop on 3 binary `noul` criteria (`stroke_continuity`, `line_alignment`, `paper_edge_match`) across **3,072** top mutual pairs (Phase 3A) and **18,936** exhaustive panel seams (Phase 3B, 4 parallel shards, **0 timeouts**). High-certainty seams are cleared instantly; ambiguous cuts explicitly output `uncertain` instead of guessing.
+2. **System 2 (Deliberate Reasoning Swarm on System 1’s `uncertain` Frontier):** Only when System 1 abstains (`3,014` uncertain mutual seams in Phase 3A) does System 2 wake up — a **12-worker visual reasoning swarm (`qwen4`)** + orchestrator inspects ambiguous cuts carefully (`+884` accepts, `+732` vetoes, `1,398` soft priors). Enforcing the resulting **945 verified locks** and **3,555 hard vetoes** inside Rust re-assembly (v3) lifted clean panels (`LR ≤ 16, ≥15 pcs`) from **136 → 164 (+20.6%)** and cut median LR error (`14.41 → 14.11`) with **0 invariant violations**.
 3. **v4 Per-Strip White-Margin & Orientation Split Pass:** Audited all `11,761` non-locked internal edges in `35.5s`, pruning `3` opposing-orientation bridges, flipping a newly isolated sub-panel upright, and raising upright OCR purity from **90.45% → 91.63% (`+692` net upright characters)** with `0` broken accepted locks.
 
-### Live System 2 Seam Verifier Proof (`FRONT | BACK` Crops)
+### Live System 1 Seam Classifier & System 2 Escalation Proof (`FRONT | BACK` Crops)
 
 | Auto-Accepted Lock (`j_lr_00009`) | Abstained → Escalated (`j_lr_00000`) | Hard-Vetoed Bridge (`j_lr_00913`) |
 | :---: | :---: | :---: |
@@ -62,7 +61,7 @@ Every panel below was directly inspected by eye from high-resolution renders (ne
 
 > **DOJ Victim Confidentiality & Redaction Notice:** Following DOJ guidelines and the redaction policy established on `thijs.net`, personal email handles and potentially identifying phone/account digit fragments have been redacted in both transcripts (`[redacted]`) and public panel images (black DOJ redaction bars on `P077`, `P024`, `P033`, `P013`).
 
-> **Forensic Transparency Note:** Direct visual inspection also confirmed that inside larger 40–80 piece assemblies, narrow 20px-wide strips (carrying only 2–4 characters, below single-strip OCR recall) can occasionally remain inverted (180°) next to upright clusters. Our v4 deterministic split pass proved pixel-only white-margin cuts do not separate those strips—making a dedicated multimodal per-strip `0° vs 180°` System 2 classifier the clear next milestone.
+> **Forensic Transparency Note:** Direct visual inspection also confirmed that inside larger 40–80 piece assemblies, narrow 20px-wide strips (carrying only 2–4 characters, below single-strip OCR recall) can occasionally remain inverted (180°) next to upright clusters. Our v4 deterministic split pass proved pixel-only white-margin cuts do not separate those strips—making a dedicated multimodal per-strip `0° vs 180°` System 1 classifier + System 2 escalation pass the clear next milestone.
 
 ### #01 — Panel P037 (63 pieces · 7x15 · Mean LR 15.80)
 
@@ -285,7 +284,8 @@ Browse all 16 gallery panels interactively at **[axwise-gmbh.github.io/efta00259
 
 ## Repository Contents & Audit Receipts
 
-- **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 12-page publication-grade forensic report.
+- **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 12-page publication-grade forensic report (English).
+- **[`epstein-unshred-dossier-ru.pdf`](epstein-unshred-dossier-ru.pdf)** — Complete 14-page Russian edition with plain-language clickable glossary & links.
 - **[`assets/orqanix-epstein-unshred-infographic.png`](assets/orqanix-epstein-unshred-infographic.png)** — 2160×2700 2x Retina 4:5 editorial scorecard.
 - **[`index.html`](index.html)** — Interactive browser gallery & transcript explorer (served via GitHub Pages).
 - **[`data/transcripts_v3.json`](data/transcripts_v3.json)** — Structured visually inspected transcripts for Top 10 upright panels.
@@ -298,4 +298,4 @@ Browse all 16 gallery panels interactively at **[axwise-gmbh.github.io/efta00259
 
 - **Source Scans:** U.S. Department of Justice public release `EFTA00259587.pdf` (FBI Evidence `1B104` / Lab `Item 25`, 109 pages, 60 plastic boards).
 - **Benchmark Reference:** Thijs Simonian, *“Unshredding the Epstein Files”*, [thijs.net/posts/epstein-files-unshredded](https://thijs.net/posts/epstein-files-unshredded) (published December 16, 2026).
-- **Reconstruction Engine:** [Orqanix](https://orqanix.com) (AxWise GmbH) — System 1 Rust 2D assembler + System 2 calibrated multimodal `evaluate_decisions` verifier.
+- **Reconstruction Engine:** [Orqanix](https://orqanix.com) (AxWise GmbH) — System 1 (Rust 2D assembler + zero-reasoning `gemini-decision-2` classifier) + System 2 (escalated 12-worker visual reasoning swarm).

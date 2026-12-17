@@ -75,7 +75,7 @@
   </div>
 
   <h1>Thinking Fast &amp; Slow<br/><em>on 9,975 Shredded Pieces</em></h1>
-  <p class="deck">Public deciphered archive of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence 1B104 / Item 25) reconstructed blind using <strong>Orqanix’s System 1 (Rust 2D Solver) + System 2 (Calibrated Multimodal Verifier)</strong> — zero external FBI reconstruction hints, DOJ-aligned victim privacy redactions.</p>
+  <p class="deck">Public deciphered archive of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence 1B104 / Item 25) reconstructed blind using <strong>Orqanix’s System 1 (Rust 2D Solver + Zero-Reasoning <code>gemini-decision-2</code> Classifier) + System 2 (Escalated 12-Worker Visual Reasoning Swarm)</strong> — zero external FBI reconstruction hints, DOJ-aligned victim privacy redactions.</p>
 
   <div class="cta-row">
     <a class="btn primary" href="epstein-unshred-dossier-v3.pdf" target="_blank">Download 12-Page PDF Dossier</a>
@@ -86,7 +86,7 @@
 
   <div class="kpi-grid">
     <div class="kpi"><div class="lbl">Pieces Placed (v3)</div><div class="val" style="color:var(--emerald)">94.77%</div><div class="sub">9,453 / 9,975 isolated (+5.1 pp vs Astra)</div></div>
-    <div class="kpi terra"><div class="lbl">System 2 Vetoes</div><div class="val" style="color:var(--terra)">3,555</div><div class="sub">False bridges pruned · 0 violations</div></div>
+    <div class="kpi terra"><div class="lbl">S1+S2 Hard Vetoes</div><div class="val" style="color:var(--terra)">3,555</div><div class="sub">False bridges pruned · 0 violations</div></div>
     <div class="kpi"><div class="lbl">Seams Audited</div><div class="val">22,008</div><div class="sub">3,072 mutual + 18,936 panel · 0 timeouts</div></div>
     <div class="kpi"><div class="lbl">Upright Purity (v4)</div><div class="val" style="color:var(--emerald)">91.63%</div><div class="sub">+692 upright chars · 0 broken locks</div></div>
   </div>
@@ -94,7 +94,7 @@
   <div class="tabs">
     <button class="tab active" data-tab="top10">Top 10 Transcribed Panels</button>
     <button class="tab" data-tab="gallery">Clean Gallery (Top 16)</button>
-    <button class="tab" data-tab="seams">System 2 Seam Proof</button>
+    <button class="tab" data-tab="seams">S1→S2 Seam Proof</button>
     <button class="tab" data-tab="v4">v4 Split Renders</button>
   </div>
 
@@ -109,10 +109,10 @@
   </div>
 
   <div id="tab-seams" class="hidden">
-    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Real 256×256 dual-sided (<code>FRONT | BACK</code>) seam crops evaluated by Orqanix <code>evaluate_decisions</code> on <code>gemini-decision-2</code>.</p>
+    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Real 256×256 dual-sided (<code>FRONT | BACK</code>) seam crops scored by System 1 (<code>evaluate_decisions</code> on <code>gemini-decision-2</code>, 0 output tokens), escalating only <code>uncertain</code> cuts to System 2’s 12-worker visual reasoning swarm.</p>
     <div class="seam-grid">
       <div class="seam-box"><strong style="color:var(--emerald)">AUTO-ACCEPTED LOCK · noul 0.920</strong><img src="assets/seams/seam_accepted_j_lr_00009.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00009</code> · Stroke 0.92 · Align 0.93 · Edge 0.91<br/>Part of 945 verified locks</div></div>
-      <div class="seam-box"><strong style="color:var(--amber)">ABSTAINED → SWARM · noul 0.470</strong><img src="assets/seams/seam_uncertain_j_lr_00000.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00000</code> · Stroke 0.38 · Align 0.45 · Edge 0.58<br/>Escalated instead of guessing</div></div>
+      <div class="seam-box"><strong style="color:var(--amber)">ABSTAINED → SYSTEM 2 · noul 0.470</strong><img src="assets/seams/seam_uncertain_j_lr_00000.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00000</code> · Stroke 0.38 · Align 0.45 · Edge 0.58<br/>Escalated instead of guessing</div></div>
       <div class="seam-box"><strong style="color:var(--terra)">HARD-VETOED BRIDGE · noul 0.113</strong><img src="assets/seams/seam_vetoed_j_lr_00913.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00913</code> · Stroke 0.11 · Align 0.09 (REJECT) · Edge 0.14<br/>Part of 3,555 hard graph exclusions</div></div>
     </div>
   </div>
