@@ -1,0 +1,535 @@
+{
+  "filter": "size >= 40 and mean_lr_cost <= 16.0",
+  "count": 66,
+  "total_pieces": 4637,
+  "panels": [
+    {
+      "panel_id": 0,
+      "size": 178,
+      "rows": 12,
+      "cols": 28,
+      "mean_lr_cost": 13.67,
+      "mean_tb_cost": 21.62
+    },
+    {
+      "panel_id": 1,
+      "size": 159,
+      "rows": 11,
+      "cols": 31,
+      "mean_lr_cost": 15.72,
+      "mean_tb_cost": 21.3
+    },
+    {
+      "panel_id": 2,
+      "size": 151,
+      "rows": 12,
+      "cols": 22,
+      "mean_lr_cost": 13.56,
+      "mean_tb_cost": 22.61
+    },
+    {
+      "panel_id": 3,
+      "size": 141,
+      "rows": 12,
+      "cols": 32,
+      "mean_lr_cost": 13.16,
+      "mean_tb_cost": 22.8
+    },
+    {
+      "panel_id": 4,
+      "size": 121,
+      "rows": 13,
+      "cols": 22,
+      "mean_lr_cost": 14.3,
+      "mean_tb_cost": 21.9
+    },
+    {
+      "panel_id": 5,
+      "size": 111,
+      "rows": 11,
+      "cols": 21,
+      "mean_lr_cost": 13.62,
+      "mean_tb_cost": 22.69
+    },
+    {
+      "panel_id": 6,
+      "size": 110,
+      "rows": 10,
+      "cols": 23,
+      "mean_lr_cost": 14.15,
+      "mean_tb_cost": 21.96
+    },
+    {
+      "panel_id": 7,
+      "size": 110,
+      "rows": 8,
+      "cols": 31,
+      "mean_lr_cost": 15.33,
+      "mean_tb_cost": 21.78
+    },
+    {
+      "panel_id": 8,
+      "size": 109,
+      "rows": 10,
+      "cols": 22,
+      "mean_lr_cost": 13.29,
+      "mean_tb_cost": 21.98
+    },
+    {
+      "panel_id": 9,
+      "size": 92,
+      "rows": 8,
+      "cols": 19,
+      "mean_lr_cost": 12.69,
+      "mean_tb_cost": 21.99
+    },
+    {
+      "panel_id": 10,
+      "size": 88,
+      "rows": 10,
+      "cols": 18,
+      "mean_lr_cost": 14.39,
+      "mean_tb_cost": 22.98
+    },
+    {
+      "panel_id": 11,
+      "size": 86,
+      "rows": 10,
+      "cols": 19,
+      "mean_lr_cost": 14.28,
+      "mean_tb_cost": 21.53
+    },
+    {
+      "panel_id": 12,
+      "size": 84,
+      "rows": 7,
+      "cols": 20,
+      "mean_lr_cost": 15.58,
+      "mean_tb_cost": 21.95
+    },
+    {
+      "panel_id": 13,
+      "size": 83,
+      "rows": 10,
+      "cols": 16,
+      "mean_lr_cost": 14.23,
+      "mean_tb_cost": 22.76
+    },
+    {
+      "panel_id": 14,
+      "size": 82,
+      "rows": 10,
+      "cols": 20,
+      "mean_lr_cost": 15.34,
+      "mean_tb_cost": 21.75
+    },
+    {
+      "panel_id": 15,
+      "size": 81,
+      "rows": 8,
+      "cols": 23,
+      "mean_lr_cost": 14.07,
+      "mean_tb_cost": 20.57
+    },
+    {
+      "panel_id": 16,
+      "size": 79,
+      "rows": 9,
+      "cols": 16,
+      "mean_lr_cost": 15.47,
+      "mean_tb_cost": 21.82
+    },
+    {
+      "panel_id": 17,
+      "size": 77,
+      "rows": 12,
+      "cols": 15,
+      "mean_lr_cost": 14.26,
+      "mean_tb_cost": 22.19
+    },
+    {
+      "panel_id": 19,
+      "size": 75,
+      "rows": 8,
+      "cols": 16,
+      "mean_lr_cost": 13.05,
+      "mean_tb_cost": 21.72
+    },
+    {
+      "panel_id": 20,
+      "size": 75,
+      "rows": 6,
+      "cols": 27,
+      "mean_lr_cost": 14.24,
+      "mean_tb_cost": 20.23
+    },
+    {
+      "panel_id": 21,
+      "size": 74,
+      "rows": 7,
+      "cols": 18,
+      "mean_lr_cost": 13.38,
+      "mean_tb_cost": 21.47
+    },
+    {
+      "panel_id": 22,
+      "size": 74,
+      "rows": 7,
+      "cols": 23,
+      "mean_lr_cost": 15.75,
+      "mean_tb_cost": 21.72
+    },
+    {
+      "panel_id": 23,
+      "size": 72,
+      "rows": 10,
+      "cols": 14,
+      "mean_lr_cost": 14.12,
+      "mean_tb_cost": 21.3
+    },
+    {
+      "panel_id": 24,
+      "size": 71,
+      "rows": 8,
+      "cols": 17,
+      "mean_lr_cost": 15.61,
+      "mean_tb_cost": 22.61
+    },
+    {
+      "panel_id": 25,
+      "size": 70,
+      "rows": 11,
+      "cols": 15,
+      "mean_lr_cost": 12.16,
+      "mean_tb_cost": 21.54
+    },
+    {
+      "panel_id": 26,
+      "size": 69,
+      "rows": 9,
+      "cols": 13,
+      "mean_lr_cost": 15.11,
+      "mean_tb_cost": 21.89
+    },
+    {
+      "panel_id": 27,
+      "size": 68,
+      "rows": 8,
+      "cols": 16,
+      "mean_lr_cost": 14.65,
+      "mean_tb_cost": 21.15
+    },
+    {
+      "panel_id": 28,
+      "size": 67,
+      "rows": 8,
+      "cols": 17,
+      "mean_lr_cost": 13.39,
+      "mean_tb_cost": 24.2
+    },
+    {
+      "panel_id": 29,
+      "size": 67,
+      "rows": 7,
+      "cols": 19,
+      "mean_lr_cost": 15.12,
+      "mean_tb_cost": 24.6
+    },
+    {
+      "panel_id": 30,
+      "size": 66,
+      "rows": 7,
+      "cols": 17,
+      "mean_lr_cost": 14.44,
+      "mean_tb_cost": 20.45
+    },
+    {
+      "panel_id": 31,
+      "size": 65,
+      "rows": 10,
+      "cols": 14,
+      "mean_lr_cost": 11.86,
+      "mean_tb_cost": 23.7
+    },
+    {
+      "panel_id": 32,
+      "size": 64,
+      "rows": 6,
+      "cols": 18,
+      "mean_lr_cost": 15.1,
+      "mean_tb_cost": 21.99
+    },
+    {
+      "panel_id": 33,
+      "size": 64,
+      "rows": 8,
+      "cols": 15,
+      "mean_lr_cost": 15.85,
+      "mean_tb_cost": 22.04
+    },
+    {
+      "panel_id": 34,
+      "size": 63,
+      "rows": 8,
+      "cols": 15,
+      "mean_lr_cost": 14.04,
+      "mean_tb_cost": 22.39
+    },
+    {
+      "panel_id": 35,
+      "size": 63,
+      "rows": 7,
+      "cols": 15,
+      "mean_lr_cost": 14.96,
+      "mean_tb_cost": 20.16
+    },
+    {
+      "panel_id": 36,
+      "size": 63,
+      "rows": 6,
+      "cols": 15,
+      "mean_lr_cost": 15.44,
+      "mean_tb_cost": 21.01
+    },
+    {
+      "panel_id": 37,
+      "size": 63,
+      "rows": 7,
+      "cols": 15,
+      "mean_lr_cost": 15.8,
+      "mean_tb_cost": 23.27
+    },
+    {
+      "panel_id": 39,
+      "size": 61,
+      "rows": 10,
+      "cols": 19,
+      "mean_lr_cost": 14.3,
+      "mean_tb_cost": 20.79
+    },
+    {
+      "panel_id": 40,
+      "size": 61,
+      "rows": 6,
+      "cols": 19,
+      "mean_lr_cost": 14.66,
+      "mean_tb_cost": 20.34
+    },
+    {
+      "panel_id": 41,
+      "size": 59,
+      "rows": 10,
+      "cols": 15,
+      "mean_lr_cost": 14.03,
+      "mean_tb_cost": 22.41
+    },
+    {
+      "panel_id": 43,
+      "size": 56,
+      "rows": 7,
+      "cols": 18,
+      "mean_lr_cost": 13.61,
+      "mean_tb_cost": 21.74
+    },
+    {
+      "panel_id": 45,
+      "size": 55,
+      "rows": 9,
+      "cols": 13,
+      "mean_lr_cost": 12.51,
+      "mean_tb_cost": 21.83
+    },
+    {
+      "panel_id": 46,
+      "size": 54,
+      "rows": 10,
+      "cols": 11,
+      "mean_lr_cost": 12.76,
+      "mean_tb_cost": 21.77
+    },
+    {
+      "panel_id": 47,
+      "size": 54,
+      "rows": 8,
+      "cols": 13,
+      "mean_lr_cost": 15.06,
+      "mean_tb_cost": 22.29
+    },
+    {
+      "panel_id": 48,
+      "size": 52,
+      "rows": 7,
+      "cols": 22,
+      "mean_lr_cost": 14.4,
+      "mean_tb_cost": 21.74
+    },
+    {
+      "panel_id": 49,
+      "size": 50,
+      "rows": 7,
+      "cols": 15,
+      "mean_lr_cost": 12.75,
+      "mean_tb_cost": 22.23
+    },
+    {
+      "panel_id": 50,
+      "size": 50,
+      "rows": 9,
+      "cols": 16,
+      "mean_lr_cost": 15.19,
+      "mean_tb_cost": 20.11
+    },
+    {
+      "panel_id": 51,
+      "size": 49,
+      "rows": 9,
+      "cols": 10,
+      "mean_lr_cost": 13.76,
+      "mean_tb_cost": 20.13
+    },
+    {
+      "panel_id": 52,
+      "size": 49,
+      "rows": 6,
+      "cols": 15,
+      "mean_lr_cost": 14.53,
+      "mean_tb_cost": 20.59
+    },
+    {
+      "panel_id": 53,
+      "size": 49,
+      "rows": 8,
+      "cols": 11,
+      "mean_lr_cost": 15.13,
+      "mean_tb_cost": 24.45
+    },
+    {
+      "panel_id": 54,
+      "size": 49,
+      "rows": 7,
+      "cols": 17,
+      "mean_lr_cost": 15.28,
+      "mean_tb_cost": 22.11
+    },
+    {
+      "panel_id": 55,
+      "size": 48,
+      "rows": 5,
+      "cols": 14,
+      "mean_lr_cost": 15.01,
+      "mean_tb_cost": 20.66
+    },
+    {
+      "panel_id": 56,
+      "size": 47,
+      "rows": 8,
+      "cols": 10,
+      "mean_lr_cost": 11.82,
+      "mean_tb_cost": 22.96
+    },
+    {
+      "panel_id": 57,
+      "size": 46,
+      "rows": 7,
+      "cols": 14,
+      "mean_lr_cost": 13.55,
+      "mean_tb_cost": 21.64
+    },
+    {
+      "panel_id": 59,
+      "size": 45,
+      "rows": 6,
+      "cols": 13,
+      "mean_lr_cost": 12.43,
+      "mean_tb_cost": 20.65
+    },
+    {
+      "panel_id": 60,
+      "size": 45,
+      "rows": 6,
+      "cols": 13,
+      "mean_lr_cost": 14.86,
+      "mean_tb_cost": 20.81
+    },
+    {
+      "panel_id": 61,
+      "size": 45,
+      "rows": 9,
+      "cols": 11,
+      "mean_lr_cost": 15.19,
+      "mean_tb_cost": 21.34
+    },
+    {
+      "panel_id": 62,
+      "size": 45,
+      "rows": 6,
+      "cols": 14,
+      "mean_lr_cost": 15.27,
+      "mean_tb_cost": 19.81
+    },
+    {
+      "panel_id": 63,
+      "size": 44,
+      "rows": 6,
+      "cols": 16,
+      "mean_lr_cost": 12.75,
+      "mean_tb_cost": 21.24
+    },
+    {
+      "panel_id": 64,
+      "size": 43,
+      "rows": 9,
+      "cols": 11,
+      "mean_lr_cost": 9.98,
+      "mean_tb_cost": 24.17
+    },
+    {
+      "panel_id": 65,
+      "size": 43,
+      "rows": 7,
+      "cols": 12,
+      "mean_lr_cost": 13.93,
+      "mean_tb_cost": 20.53
+    },
+    {
+      "panel_id": 67,
+      "size": 41,
+      "rows": 7,
+      "cols": 10,
+      "mean_lr_cost": 13.18,
+      "mean_tb_cost": 24.32
+    },
+    {
+      "panel_id": 68,
+      "size": 41,
+      "rows": 8,
+      "cols": 10,
+      "mean_lr_cost": 13.23,
+      "mean_tb_cost": 21.17
+    },
+    {
+      "panel_id": 69,
+      "size": 41,
+      "rows": 8,
+      "cols": 12,
+      "mean_lr_cost": 14.34,
+      "mean_tb_cost": 22.27
+    },
+    {
+      "panel_id": 70,
+      "size": 40,
+      "rows": 6,
+      "cols": 11,
+      "mean_lr_cost": 10.95,
+      "mean_tb_cost": 24.9
+    },
+    {
+      "panel_id": 71,
+      "size": 40,
+      "rows": 7,
+      "cols": 10,
+      "mean_lr_cost": 14.6,
+      "mean_tb_cost": 23.11
+    }
+  ]
+}

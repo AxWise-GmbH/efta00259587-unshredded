@@ -1,0 +1,210 @@
+{
+  "version": "v3",
+  "inspection_method": "direct_visual_read_image_batches",
+  "panels": [
+    {
+      "rank": 1,
+      "pid": 37,
+      "file": "text_01_p037_f.png",
+      "size": 63,
+      "grid": "7x15",
+      "mean_lr_cost": 15.8,
+      "upright_ocr_chars": 105,
+      "document_type": "Mixed invoice / hardware packing slip & form fragments",
+      "key_readable_fragments": [
+        "Vertical printer/hardware label: \"EPSON WF 4720\" (Row 3, strip 4)",
+        "Invoice/order form block: \"Item #\", \"2 ...\", \"[SHIPP]ED TO\", \"Out\", \"Sold\", \"[ST]ATE,\" (Row 5, left)",
+        "Body paragraph fragment: \"...of / [n]ot p... / othe[r] / [se]rvic[e] / ... / the p...\" (Row 3, strip 3)",
+        "Metadata labels: \"[Co]de:\", \"[N]umber:\" (Row 1, strip 1)",
+        "Table/ledger values: \"00\", \"00\", \"00\", \"10\", \"AR\", \"LAR\", \"$95\" (Row 5)",
+        "Vertical label: \"Wreckshop\" / \"Wrecksno...\" (Row 6, left)"
+      ],
+      "visual_quality_notes": "Genuine upright invoice/Epson hardware fragments alongside inverted (180-deg) blue/orange logo strips bridged across low-texture white margins.",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_01_p037_f.jpg"
+    },
+    {
+      "rank": 2,
+      "pid": 77,
+      "file": "text_02_p077_f.png",
+      "size": 38,
+      "grid": "7x9",
+      "mean_lr_cost": 15.82,
+      "upright_ocr_chars": 111,
+      "document_type": "Email correspondence (Yahoo header + travel text) & ruled Date form with continuous diagonal graphic",
+      "key_readable_fragments": [
+        "Email header/recipient block (Row 2, right 4 strips, PII redacted): \"[redacted]@ya[hoo].co...\", \"July\", \"Rich...\", \"[redacted] yah...\", greeting \"...all,\"",
+        "Travel/correspondence body (Row 2, left 3 strips): \"...trav[el] to...\", \"...vel...\", \"...vary...\", \"...in th[e]...\", \"...ility\"",
+        "Continuous 5-strip physical graphic seam: vertical \"Date\" column box + smooth diagonal grey banner across 5 consecutive strips (Row 4)",
+        "Ruled catalog/subscription fragments (Row 5, inverted): \"Cata[log]\", \"...scri[ption]\"",
+        "Pricing/hotel tail (Row 7, inverted): \"$4...\", \"[H]otel s...\""
+      ],
+      "visual_quality_notes": "Strongest physical seam continuity in top 3 (5-strip diagonal grey band + Date box) plus coherent upright Yahoo email/July travel block; personal email handles redacted.",
+      "redaction_applied": true,
+      "public_image": "panels/top10/text_02_p077_f.jpg",
+      "visual_redaction_bars": 1
+    },
+    {
+      "rank": 3,
+      "pid": 65,
+      "file": "text_03_p065_f.png",
+      "size": 43,
+      "grid": "7x12",
+      "mean_lr_cost": 13.93,
+      "upright_ocr_chars": 107,
+      "document_type": "E-commerce product order / billing statement & schedule grid fragments",
+      "key_readable_fragments": [
+        "E-commerce order listing (Row 4, right 4 strips): \"...s Ced[ar]\", \"...4 c of...\", \"...oz...\", \"Sold: R...\" + blue hyperlink \"sell[er]\", \"Con[diti]on:\"",
+        "Pricing & shipping fragments (Row 5, left): \"65\", \"for\", \"$16\", \"Shi[pping]\", \"Pr[ice]\"",
+        "Billing/account line (Row 6): inverted \"Previous Bala[nce]\", upright bold \"$61\" / \"30\", blue underlined link \".pr...\"",
+        "Timetable/calendar column (Row 3, left): repeating \"6 AM\" ruled rows with handwritten mark \"1\"; right: italic \"Fl...tered\"",
+        "Top serif monogram/initial: large blue serif \"J\" (Row 1)",
+        "Inverted receipt totals footer (Row 7): \"tax\", \"0.\", \"[To]tal\""
+      ],
+      "visual_quality_notes": "Low-cost LR alignment (mean LR 13.93); recovers an online order/product receipt block and billing balance lines, with some inverted strips from adjacent clusters.",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_03_p065_f.jpg"
+    },
+    {
+      "rank": 4,
+      "pid": 24,
+      "file": "text_04_p024_f.png",
+      "size": 71,
+      "grid": "8x17",
+      "mean_lr_cost": 15.61,
+      "upright_ocr_chars": 82,
+      "document_type": "Multi-document cluster: timestamped email/order header (2019), handwritten note fragment & orange banner",
+      "key_readable_fragments": [
+        "Document/email header (Row 4, right): \"1 of [N]\", \"...satra\", \"...co.\", \"2019\", \"@[redacted]\"",
+        "Afternoon timestamp column (Row 5): \"4...\", \"PM\", \"PM\", blue hyperlink \"(se...\", \"RE.\"",
+        "Numeric ID / tracking line & orange graphic (Row 6, right): \"178 874 61\" [redacted if phone/order ID], bold orange banner \"Sla...all\", \"2e 118\"",
+        "Handwritten cursive fragment (Row 6, center strip): dark ink cursive strokes",
+        "Inverted ruled numerical ledger (Row 8): \"34\", \"34\", \"26\", \"34\""
+      ],
+      "visual_quality_notes": "Large 71-piece assembly containing distinct 2019 correspondence/order strips, PM schedule rows, orange logo continuity across 4 strips, and a handwritten strip.",
+      "redaction_applied": true,
+      "public_image": "panels/top10/text_04_p024_f.jpg",
+      "visual_redaction_bars": 2
+    },
+    {
+      "rank": 5,
+      "pid": 28,
+      "file": "text_05_p028_f.png",
+      "size": 67,
+      "grid": "8x17",
+      "mean_lr_cost": 13.39,
+      "upright_ocr_chars": 76,
+      "document_type": "Little St. James staff/trades roster (Plumber, Construction, Produce) & e-commerce checkout/totals printout",
+      "key_readable_fragments": [
+        "Vertical staff/trades table (Row 8, bottom): crisp vertical cells \"Plumber\", \"Construction\", \"PRODUCE\" with numeric columns (0.0) \u2014 parallels Thijs Simonian\"s \"Carpenter\" staff roster",
+        "Order checkout & totals block (Row 6): \"Total\" (\"tatal\"), \"Shipping & Handling\" (\"ing &\"), \"$0\", \"Tax\" (\":ax\"), \"76\", \"01 00\"",
+        "Web form with checkboxes (Row 5): two printed checkmarks \"[x]\", vertical column \"MA / MA / MA\", blue hyperlink \"Us...ice\"",
+        "Shipping/promo header (Row 4): \"promoto\", \"...handling\" (\"...dli\"), quantities \"2 / 2 / 1,0...\"",
+        "Yellow highlighter strip & handwritten circle mark (Row 7)"
+      ],
+      "visual_quality_notes": "Lowest mean LR cost (13.39) in the top 10; combines a clear checkout totals block and web checkbox form with vertical trades/staff roster cells (Plumber / Construction).",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_05_p028_f.jpg"
+    },
+    {
+      "rank": 6,
+      "pid": 89,
+      "file": "text_06_p089_f.png",
+      "size": 34,
+      "grid": "5x12",
+      "mean_lr_cost": 13.93,
+      "upright_ocr_chars": 72,
+      "document_type": "Printed Amazon/web order confirmation (URL query footer ?ie=UTF8 / orderID) & highlighted ledger",
+      "key_readable_fragments": [
+        "Browser printout URL parameters (Row 2-3): \"?ie=\", \"UTF[8]\", \"[orde]rID\", \"[o]rder...dt_b\" (characteristic Amazon order-detail browser printout footer)",
+        "Header & date fragments (Row 1-2): bold \"Ju[ly/ne]\", \"Re[ceipt]\", inverted timestamp \"7/15, 9:1...\"",
+        "Body & link fragments (Row 4): blue hyperlink \"pro...\", \"for\", \"Sub...\", \"0:4...\", navy serif \"y\"",
+        "Repeating column & highlighted notes (Row 5): vertical list ending in \"-stiza / -tiza / -za\" + yellow-highlighted \"(.6...)\" and \"Peter / Pier\" / \"20\""
+      ],
+      "visual_quality_notes": "Compact, high-coherence 34-piece cluster (mean LR 13.93) clearly identifying printed web/Amazon order pages via URL query strings and yellow highlighter.",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_06_p089_f.jpg"
+    },
+    {
+      "rank": 7,
+      "pid": 16,
+      "file": "text_07_p016_f.png",
+      "size": 79,
+      "grid": "9x16",
+      "mean_lr_cost": 15.47,
+      "upright_ocr_chars": 62,
+      "document_type": "St. Thomas USVI address (4605 Tutu Park), Amazon order printout & dark cover/photo strips",
+      "key_readable_fragments": [
+        "Verified St. Thomas, USVI street address (Row 5, vertical): \"4605 Tutu Par[k]\" (4605 Tutu Park Mall, St. Thomas, USVI)",
+        "Recognizable e-commerce logo (Row 8, left): \"[a]ma[zon]\" with orange Amazon smile arrow; adjacent totals/tax lines (\"tax\", \"[To]tal\", \"$\")",
+        "Form & footer fields (Row 9): \"[N]ame(s):\", \"Yes\", orange \"fo...\" + blue \"Pri[me/nt]\", \"Not... 80 29\"",
+        "Timestamps & tabular text (Row 5-7): \"0:43\", \"Gym Di...\", orange \"B5\" / \"1\" + blue \"co...\", decorative vertical script (Row 7, far left)",
+        "Solid black cardstock/cover cluster (Row 1-2): 5 aligned dark strips"
+      ],
+      "visual_quality_notes": "High evidentiary value: directly identifies St. Thomas USVI local address (4605 Tutu Park) and Amazon retail printouts alongside aligned dark cover strips.",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_07_p016_f.jpg"
+    },
+    {
+      "rank": 8,
+      "pid": 62,
+      "file": "text_08_p062_f.png",
+      "size": 45,
+      "grid": "6x14",
+      "mean_lr_cost": 15.27,
+      "upright_ocr_chars": 69,
+      "document_type": "2019 USVI service/travel invoice, numeric ledger & printer driver sheet",
+      "key_readable_fragments": [
+        "St. Thomas ZIP & highlighted ID (Row 6, bottom right): \"0080[2]\" (USVI ZIP code), yellow-highlighted \"19\" / \"ID\", \"Trave[l]\"",
+        "Vertical service/printer labels: \"PRINT DRIVE[R]\" (Row 6, far left); vertical service edge label \"...Service C...\" (Row 5, far right)",
+        "Date & percentage/index lines (Row 2, 4): \"2019\", \"...sley\" (fragment), \"0%\", orange \"17\", orange \"27\", \"#=U\"",
+        "Vertical numeric column (Row 6, inverted): \"4.\", \"4.\", \"7.\", \"2.9\", \"7.\", \"8.8\", \"8.2\", \"9.5\""
+      ],
+      "visual_quality_notes": "Cleanly clusters 2019 correspondence/service records, a highlighted 0080x USVI ZIP/ID footer, and numeric ledger columns.",
+      "redaction_applied": false,
+      "public_image": "panels/top10/text_08_p062_f.jpg"
+    },
+    {
+      "rank": 9,
+      "pid": 33,
+      "file": "text_09_p033_f.png",
+      "size": 64,
+      "grid": "8x15",
+      "mean_lr_cost": 15.85,
+      "upright_ocr_chars": 61,
+      "document_type": "Little St. James staff roster (Houseman & Extra help, 1st Captain), Virgin Islands official seal & Windows spooler printout",
+      "key_readable_fragments": [
+        "Little St. James staff/crew roster (Row 7, vertical cells): \"Houseman & Extra help\", \"1st Captain M...\", \"Master Stone...\", role initials column (P/C/Ho/El/Ho/Ho)",
+        "Official circular seal/stamp (Row 5, far right): \"* VIRGI[N ISLANDS]\" circular emblem",
+        "Windows office printer path (Row 7, center-right): \"...32/spool/DRIVERS/x64/...\"",
+        "Financial statement & ledger rows (Row 1, 4): 3 aligned ruled notebook strips with pen mark; blue-shaded account statement rows (\"Bala[nce]\", \"$...\", \"EC\")",
+        "Order/banner fragments (Row 2, 6): \"[Con]ditio[n]\", \"$2...\", continuous 4-strip orange/black header \"Tha F[in]\", redacted numeric ID"
+      ],
+      "visual_quality_notes": "Rich operational evidence: recovers multiple Little St. James household/marine crew job titles, an official Virgin Islands circular seal, bank/statement shading, and a Windows print-spooler path.",
+      "redaction_applied": true,
+      "public_image": "panels/top10/text_09_p033_f.jpg",
+      "visual_redaction_bars": 2
+    },
+    {
+      "rank": 10,
+      "pid": 13,
+      "file": "text_10_p013_f.png",
+      "size": 83,
+      "grid": "10x16",
+      "mean_lr_cost": 14.23,
+      "upright_ocr_chars": 57,
+      "document_type": "Little St. James staff roster (Driver & Shopper, Landscaper), 2019 correspondence (1 of 5) & yellow-highlighted ledger",
+      "key_readable_fragments": [
+        "Little St. James staff/trades roles (Rows 3-4, far right vertical cells): \"Driver & Shopper\", \"Landscaper\"",
+        "Multi-strip 2019 correspondence (Row 5, 7): \"2019\", continuous italicized phrase \"...be ... over,\", page counter \"1 of 5\", blue-shaded webmail rows",
+        "Yellow-highlighted numeric ledger (Row 4, far left): aligned ruled rows with yellow highlighter (\"048 / 040 / 048\")",
+        "Email header & markup fragments (Row 1, 4, 9): redacted \"@[gmail/hotmail]\" handles, HTML/markup \"<div><div>\", \"diner / ish\"",
+        "Aligned black-and-white graphic strips (Row 7, far left) & vertical uppercase footer stamp (Row 10, bottom right)"
+      ],
+      "visual_quality_notes": "Largest panel in top 10 (83 pieces, low mean LR 14.23); recovers two more Little St. James staff roles (Driver & Shopper, Landscaper), 2019 dated correspondence, and aligned yellow-highlighted ledger strips.",
+      "redaction_applied": true,
+      "public_image": "panels/top10/text_10_p013_f.jpg",
+      "visual_redaction_bars": 2
+    }
+  ]
+}

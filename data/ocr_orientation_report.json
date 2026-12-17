@@ -1,0 +1,332 @@
+{
+  "elapsed_s": 18.5,
+  "panels_scanned": 297,
+  "panels_with_text_ge10chars": 154,
+  "ocr_chars_by_deg": {
+    "180": 1003,
+    "90": 546,
+    "0": 2650,
+    "270": 332
+  },
+  "mixed_rotation_panels_split": 1,
+  "mixed_detail": [
+    {
+      "orig_panel_id": 23,
+      "orig_size": 73,
+      "chars_0": 35,
+      "lines_0": 9,
+      "sample_0": [
+        "e tro a re",
+        "tra",
+        "tabi"
+      ],
+      "chars_180": 23,
+      "lines_180": 3,
+      "sample_180": [],
+      "split_sizes": [
+        10,
+        56,
+        7
+      ],
+      "split_labels": [
+        0,
+        180,
+        0
+      ]
+    }
+  ],
+  "panels_flipped_upright": 26,
+  "flipped_detail": [
+    {
+      "orig_panel_id": 0,
+      "size": 178,
+      "chars_180": 19,
+      "chars_0": 0,
+      "sample_180": [
+        "lin\u2039",
+        "hip in",
+        "IZZA"
+      ]
+    },
+    {
+      "orig_panel_id": 2,
+      "size": 151,
+      "chars_180": 65,
+      "chars_0": 0,
+      "sample_180": [
+        "ree",
+        "aye",
+        "45 sefa"
+      ]
+    },
+    {
+      "orig_panel_id": 4,
+      "size": 121,
+      "chars_180": 21,
+      "chars_0": 0,
+      "sample_180": [
+        "Trab",
+        "s 08ia 47",
+        "buses"
+      ]
+    },
+    {
+      "orig_panel_id": 5,
+      "size": 111,
+      "chars_180": 33,
+      "chars_0": 0,
+      "sample_180": [
+        "nous on",
+        "Inotreli di",
+        "les Ad|"
+      ]
+    },
+    {
+      "orig_panel_id": 18,
+      "size": 77,
+      "chars_180": 35,
+      "chars_0": 0,
+      "sample_180": [
+        "ced y\u0131",
+        "RS s",
+        "RS ipt gl"
+      ]
+    },
+    {
+      "orig_panel_id": 20,
+      "size": 75,
+      "chars_180": 19,
+      "chars_0": 0,
+      "sample_180": [
+        "ur ysunirel",
+        "B4 Use gulo"
+      ]
+    },
+    {
+      "from_split_of": 23,
+      "size": 56,
+      "chars_180": 23,
+      "chars_0": 35
+    },
+    {
+      "orig_panel_id": 28,
+      "size": 68,
+      "chars_180": 11,
+      "chars_0": 0,
+      "sample_180": [
+        "oti",
+        "Files",
+        "DOT"
+      ]
+    },
+    {
+      "orig_panel_id": 33,
+      "size": 64,
+      "chars_180": 59,
+      "chars_0": 0,
+      "sample_180": [
+        "ditic t",
+        "es hd",
+        "BAI"
+      ]
+    },
+    {
+      "orig_panel_id": 34,
+      "size": 64,
+      "chars_180": 50,
+      "chars_0": 0,
+      "sample_180": [
+        "er 47)",
+        "e sa",
+        "ew e ju Ter-Api"
+      ]
+    },
+    {
+      "orig_panel_id": 40,
+      "size": 61,
+      "chars_180": 16,
+      "chars_0": 0,
+      "sample_180": [
+        "308368-5 prin",
+        "AVED E"
+      ]
+    },
+    {
+      "orig_panel_id": 42,
+      "size": 59,
+      "chars_180": 32,
+      "chars_0": 0,
+      "sample_180": [
+        "rz9\u0442||",
+        "\u0131plid",
+        "LUg Ne Ne"
+      ]
+    },
+    {
+      "orig_panel_id": 62,
+      "size": 45,
+      "chars_180": 48,
+      "chars_0": 0,
+      "sample_180": [
+        "jeb : urre9.",
+        "emot\u2039",
+        "PrE:"
+      ]
+    },
+    {
+      "orig_panel_id": 68,
+      "size": 41,
+      "chars_180": 14,
+      "chars_0": 0,
+      "sample_180": [
+        "cal ratin hi",
+        "elli"
+      ]
+    },
+    {
+      "orig_panel_id": 70,
+      "size": 40,
+      "chars_180": 31,
+      "chars_0": 0,
+      "sample_180": [
+        "od inng",
+        "18 ta ax",
+        "84 Tajax"
+      ]
+    },
+    {
+      "orig_panel_id": 74,
+      "size": 39,
+      "chars_180": 12,
+      "chars_0": 0,
+      "sample_180": [
+        "$ 354",
+        "Piedy 1",
+        "ind"
+      ]
+    },
+    {
+      "orig_panel_id": 92,
+      "size": 32,
+      "chars_180": 18,
+      "chars_0": 0,
+      "sample_180": [
+        "7- ir",
+        "33 pt",
+        "4i0."
+      ]
+    },
+    {
+      "orig_panel_id": 105,
+      "size": 29,
+      "chars_180": 11,
+      "chars_0": 0,
+      "sample_180": [
+        "-31L/\u00aa",
+        "PriW",
+        "76J"
+      ]
+    },
+    {
+      "orig_panel_id": 127,
+      "size": 24,
+      "chars_180": 16,
+      "chars_0": 0,
+      "sample_180": [
+        "I dpaudhil",
+        "hami",
+        "Col"
+      ]
+    },
+    {
+      "orig_panel_id": 130,
+      "size": 24,
+      "chars_180": 11,
+      "chars_0": 3,
+      "sample_180": [
+        "prirtm",
+        "Pag IS"
+      ]
+    },
+    {
+      "orig_panel_id": 145,
+      "size": 21,
+      "chars_180": 34,
+      "chars_0": 0,
+      "sample_180": [
+        "co F tylex-xixxou 8)",
+        "ing",
+        "An F"
+      ]
+    },
+    {
+      "orig_panel_id": 146,
+      "size": 21,
+      "chars_180": 16,
+      "chars_0": 0,
+      "sample_180": [
+        "m/dir",
+        "one",
+        "traith"
+      ]
+    },
+    {
+      "orig_panel_id": 221,
+      "size": 12,
+      "chars_180": 18,
+      "chars_0": 0,
+      "sample_180": [
+        "ere",
+        "ler _",
+        "j) dj"
+      ]
+    },
+    {
+      "orig_panel_id": 249,
+      "size": 10,
+      "chars_180": 82,
+      "chars_0": 0,
+      "sample_180": [
+        "\u0417 JE",
+        "cai 90 E+-0",
+        "pns&"
+      ]
+    },
+    {
+      "orig_panel_id": 267,
+      "size": 9,
+      "chars_180": 11,
+      "chars_0": 0,
+      "sample_180": [
+        "star",
+        "ler m",
+        "ng/f:"
+      ]
+    },
+    {
+      "orig_panel_id": 285,
+      "size": 8,
+      "chars_180": 13,
+      "chars_0": 0,
+      "sample_180": [
+        "lo-ile",
+        "Jelal.",
+        "rki"
+      ]
+    }
+  ],
+  "placed_pieces": 9453,
+  "total_pieces": 9975,
+  "placement_pct": 94.77,
+  "num_panels": 372,
+  "panels_ge8": 298,
+  "panels_ge40": 72,
+  "clean_lr16": 297,
+  "clean_lr16_ge40": 66,
+  "meanLR_all": 14.19,
+  "meanTB_all": 21.83,
+  "duplicates": 0,
+  "cell_collisions": 0,
+  "exclusivity_ok": true,
+  "veto_invariant_viol": 0
+}

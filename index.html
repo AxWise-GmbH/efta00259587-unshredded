@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EFTA00259587 Deciphered Archive — Orqanix System 1 + System 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #faf8f4; --surface: #ffffff; --elevated: #f2efe8; --ink: #141413;
+    --fg: #151513; --fg2: #4d4b46; --muted: #7c7972;
+    --border: rgba(21,21,19,0.12); --border2: rgba(21,21,19,0.22);
+    --emerald: #0f6b53; --terra: #c84b28; --amber: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", -apple-system, sans-serif; line-height: 1.5; }
+  a { color: var(--emerald); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 64px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border2); padding-bottom: 12px; margin-bottom: 24px; font-family: "JetBrains Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--fg2); }
+  .dot { display:inline-block; width:9px; height:9px; background:var(--emerald); margin-right:8px; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--emerald); }
+  .deck { font-size: 17px; color: var(--fg2); max-width: 820px; margin: 0 0 20px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid var(--border2); background: var(--surface); color: var(--fg); }
+  .btn.primary { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--emerald); border-radius: 10px; padding: 14px 16px; }
+  .kpi.terra { border-top-color: var(--terra); }
+  .kpi .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .val { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; margin: 4px 0; }
+  .kpi .sub { font-size: 12.5px; color: var(--fg2); }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--border2); padding-bottom: 12px; margin: 28px 0 18px; }
+  .tab { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--fg2); }
+  .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .search-bar { width: 100%; max-width: 440px; padding: 9px 13px; border-radius: 8px; border: 1px solid var(--border2); background: var(--surface); font-size: 14px; margin-bottom: 16px; }
+  .panel-list { display: flex; flex-direction: column; gap: 16px; }
+  .panel-card { display: grid; grid-template-columns: 200px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  @media (max-width: 720px) { .panel-card { grid-template-columns: 1fr; } }
+  .p-thumb { background: #f3f2ee; border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; max-height: 440px; overflow: hidden; }
+  .p-thumb img { max-width: 100%; max-height: 420px; object-fit: contain; }
+  .p-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .rank { background: var(--ink); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 4px; }
+  .chip { background: var(--elevated); font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 2px 7px; border-radius: 4px; color: var(--fg2); }
+  .badge-red { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
+  .frag-ul { padding-left: 18px; margin: 8px 0 10px; font-size: 14px; }
+  .frag-ul li { margin-bottom: 4px; }
+  .note { background: var(--bg); border-left: 3px solid var(--amber); padding: 8px 11px; font-size: 13px; color: var(--fg2); }
+  .gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+  .gal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: zoom-in; display: flex; flex-direction: column; }
+  .gal-card img { width: 100%; height: 280px; object-fit: contain; background: #f3f2ee; border-radius: 6px; padding: 4px; }
+  .gal-meta { margin-top: 8px; font-family: "JetBrains Mono", monospace; font-size: 12px; display: flex; justify-content: space-between; }
+  .seam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .seam-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .seam-box img { width: 160px; height: 160px; object-fit: contain; border: 1px solid var(--border2); border-radius: 6px; margin: 8px auto; display: block; cursor: zoom-in; }
+  .hidden { display: none; }
+  /* Lightbox */
+  #lb { position: fixed; inset: 0; background: rgba(16,16,15,0.9); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+  #lb.open { display: flex; }
+  #lb img { max-width: 95vw; max-height: 92vh; object-fit: contain; background: #f3f2ee; border-radius: 6px; }
+  #lb-close { position: fixed; top: 18px; right: 24px; color: #fff; font-size: 28px; cursor: pointer; background: none; border: none; }
+  .disclaimer { background: var(--ink); color: #e8e5de; border-radius: 10px; padding: 16px 20px; font-size: 13.5px; margin-top: 28px; }
+  .disclaimer strong { color: #2eb88a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><span class="dot"></span>ORQANIX · SYSTEM 1 + SYSTEM 2 FORENSIC ARCHIVE</div>
+    <div>DOJ EFTA00259587 · DEC 17, 2026</div>
+  </div>
+
+  <h1>Thinking Fast &amp; Slow<br/><em>on 9,975 Shredded Pieces</em></h1>
+  <p class="deck">Public deciphered archive of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence 1B104 / Item 25) reconstructed blind using <strong>Orqanix’s System 1 (Rust 2D Solver) + System 2 (Calibrated Multimodal Verifier)</strong> — zero external FBI reconstruction hints, DOJ-aligned victim privacy redactions.</p>
+
+  <div class="cta-row">
+    <a class="btn primary" href="epstein-unshred-dossier-v3.pdf" target="_blank">Download 12-Page PDF Dossier</a>
+    <a class="btn dark" href="assets/orqanix-epstein-unshred-infographic.png" target="_blank">Open 4:5 Retina Scorecard</a>
+    <a class="btn" href="https://github.com/AxWise-GmbH/efta00259587-unshredded" target="_blank">View GitHub Repo &amp; JSON Data</a>
+    <a class="btn" href="https://thijs.net/posts/epstein-files-unshredded" target="_blank">Compare: Thijs Simonian / GPT-6.3 Astra</a>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="lbl">Pieces Placed (v3)</div><div class="val" style="color:var(--emerald)">94.77%</div><div class="sub">9,453 / 9,975 isolated (+5.1 pp vs Astra)</div></div>
+    <div class="kpi terra"><div class="lbl">System 2 Vetoes</div><div class="val" style="color:var(--terra)">3,555</div><div class="sub">False bridges pruned · 0 violations</div></div>
+    <div class="kpi"><div class="lbl">Seams Audited</div><div class="val">22,008</div><div class="sub">3,072 mutual + 18,936 panel · 0 timeouts</div></div>
+    <div class="kpi"><div class="lbl">Upright Purity (v4)</div><div class="val" style="color:var(--emerald)">91.63%</div><div class="sub">+692 upright chars · 0 broken locks</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="top10">Top 10 Transcribed Panels</button>
+    <button class="tab" data-tab="gallery">Clean Gallery (Top 16)</button>
+    <button class="tab" data-tab="seams">System 2 Seam Proof</button>
+    <button class="tab" data-tab="v4">v4 Split Renders</button>
+  </div>
+
+  <div id="tab-top10">
+    <input id="q" class="search-bar" type="search" placeholder="Filter transcripts (e.g. Plumber, 4605 Tutu Park, Amazon, 2019, Virgin Islands)…" />
+    <div id="panel-list" class="panel-list"></div>
+  </div>
+
+  <div id="tab-gallery" class="hidden">
+    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Lowest-LR clean assemblies (<code>mean_lr_cost ≤ 16.0</code>, <code>0</code> duplicate pieces). Click any panel to zoom.</p>
+    <div id="gal-grid" class="gal-grid"></div>
+  </div>
+
+  <div id="tab-seams" class="hidden">
+    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Real 256×256 dual-sided (<code>FRONT | BACK</code>) seam crops evaluated by Orqanix <code>evaluate_decisions</code> on <code>gemini-decision-2</code>.</p>
+    <div class="seam-grid">
+      <div class="seam-box"><strong style="color:var(--emerald)">AUTO-ACCEPTED LOCK · noul 0.920</strong><img src="assets/seams/seam_accepted_j_lr_00009.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00009</code> · Stroke 0.92 · Align 0.93 · Edge 0.91<br/>Part of 945 verified locks</div></div>
+      <div class="seam-box"><strong style="color:var(--amber)">ABSTAINED → SWARM · noul 0.470</strong><img src="assets/seams/seam_uncertain_j_lr_00000.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00000</code> · Stroke 0.38 · Align 0.45 · Edge 0.58<br/>Escalated instead of guessing</div></div>
+      <div class="seam-box"><strong style="color:var(--terra)">HARD-VETOED BRIDGE · noul 0.113</strong><img src="assets/seams/seam_vetoed_j_lr_00913.jpg" onclick="openLB(this.src)" /><div style="font-size:13px;color:var(--fg2)"><code>j_lr_00913</code> · Stroke 0.11 · Align 0.09 (REJECT) · Edge 0.14<br/>Part of 3,555 hard graph exclusions</div></div>
+    </div>
+  </div>
+
+  <div id="tab-v4" class="hidden">
+    <p style="color:var(--fg2);font-size:14px;margin-top:0;">Top 6 renders from the v4 per-strip white-margin &amp; mixed-orientation split pass (upright purity 90.45% → 91.63%, 0 broken accepted locks).</p>
+    <div id="v4-grid" class="gal-grid"></div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>DOJ Victim Confidentiality &amp; Forensic Transparency:</strong> Source scans originate from public U.S. Department of Justice release <code>EFTA00259587.pdf</code>. Personal email handles and sensitive phone/account digit fragments have been redacted in both transcripts and public renders following DOJ and <code>thijs.net</code> privacy standards. Built with <a href="https://orqanix.com" style="color:#2eb88a">Orqanix</a> (AxWise GmbH).
+  </div>
+</div>
+
+<div id="lb" onclick="if(event.target===this) closeLB()"><button id="lb-close" onclick="closeLB()">&times;</button><img id="lb-img" src="" /></div>
+
+<script>
+const TOP10 = [{"rank": 1, "pid": 37, "file": "text_01_p037_f.png", "size": 63, "grid": "7x15", "mean_lr_cost": 15.8, "upright_ocr_chars": 105, "document_type": "Mixed invoice / hardware packing slip & form fragments", "key_readable_fragments": ["Vertical printer/hardware label: \"EPSON WF 4720\" (Row 3, strip 4)", "Invoice/order form block: \"Item #\", \"2 ...\", \"[SHIPP]ED TO\", \"Out\", \"Sold\", \"[ST]ATE,\" (Row 5, left)", "Body paragraph fragment: \"...of / [n]ot p... / othe[r] / [se]rvic[e] / ... / the p...\" (Row 3, strip 3)", "Metadata labels: \"[Co]de:\", \"[N]umber:\" (Row 1, strip 1)", "Table/ledger values: \"00\", \"00\", \"00\", \"10\", \"AR\", \"LAR\", \"$95\" (Row 5)", "Vertical label: \"Wreckshop\" / \"Wrecksno...\" (Row 6, left)"], "visual_quality_notes": "Genuine upright invoice/Epson hardware fragments alongside inverted (180-deg) blue/orange logo strips bridged across low-texture white margins.", "redaction_applied": false, "public_image": "panels/top10/text_01_p037_f.jpg"}, {"rank": 2, "pid": 77, "file": "text_02_p077_f.png", "size": 38, "grid": "7x9", "mean_lr_cost": 15.82, "upright_ocr_chars": 111, "document_type": "Email correspondence (Yahoo header + travel text) & ruled Date form with continuous diagonal graphic", "key_readable_fragments": ["Email header/recipient block (Row 2, right 4 strips, PII redacted): \"[redacted]@ya[hoo].co...\", \"July\", \"Rich...\", \"[redacted] yah...\", greeting \"...all,\"", "Travel/correspondence body (Row 2, left 3 strips): \"...trav[el] to...\", \"...vel...\", \"...vary...\", \"...in th[e]...\", \"...ility\"", "Continuous 5-strip physical graphic seam: vertical \"Date\" column box + smooth diagonal grey banner across 5 consecutive strips (Row 4)", "Ruled catalog/subscription fragments (Row 5, inverted): \"Cata[log]\", \"...scri[ption]\"", "Pricing/hotel tail (Row 7, inverted): \"$4...\", \"[H]otel s...\""], "visual_quality_notes": "Strongest physical seam continuity in top 3 (5-strip diagonal grey band + Date box) plus coherent upright Yahoo email/July travel block; personal email handles redacted.", "redaction_applied": true, "public_image": "panels/top10/text_02_p077_f.jpg", "visual_redaction_bars": 1}, {"rank": 3, "pid": 65, "file": "text_03_p065_f.png", "size": 43, "grid": "7x12", "mean_lr_cost": 13.93, "upright_ocr_chars": 107, "document_type": "E-commerce product order / billing statement & schedule grid fragments", "key_readable_fragments": ["E-commerce order listing (Row 4, right 4 strips): \"...s Ced[ar]\", \"...4 c of...\", \"...oz...\", \"Sold: R...\" + blue hyperlink \"sell[er]\", \"Con[diti]on:\"", "Pricing & shipping fragments (Row 5, left): \"65\", \"for\", \"$16\", \"Shi[pping]\", \"Pr[ice]\"", "Billing/account line (Row 6): inverted \"Previous Bala[nce]\", upright bold \"$61\" / \"30\", blue underlined link \".pr...\"", "Timetable/calendar column (Row 3, left): repeating \"6 AM\" ruled rows with handwritten mark \"1\"; right: italic \"Fl...tered\"", "Top serif monogram/initial: large blue serif \"J\" (Row 1)", "Inverted receipt totals footer (Row 7): \"tax\", \"0.\", \"[To]tal\""], "visual_quality_notes": "Low-cost LR alignment (mean LR 13.93); recovers an online order/product receipt block and billing balance lines, with some inverted strips from adjacent clusters.", "redaction_applied": false, "public_image": "panels/top10/text_03_p065_f.jpg"}, {"rank": 4, "pid": 24, "file": "text_04_p024_f.png", "size": 71, "grid": "8x17", "mean_lr_cost": 15.61, "upright_ocr_chars": 82, "document_type": "Multi-document cluster: timestamped email/order header (2019), handwritten note fragment & orange banner", "key_readable_fragments": ["Document/email header (Row 4, right): \"1 of [N]\", \"...satra\", \"...co.\", \"2019\", \"@[redacted]\"", "Afternoon timestamp column (Row 5): \"4...\", \"PM\", \"PM\", blue hyperlink \"(se...\", \"RE.\"", "Numeric ID / tracking line & orange graphic (Row 6, right): \"178 874 61\" [redacted if phone/order ID], bold orange banner \"Sla...all\", \"2e 118\"", "Handwritten cursive fragment (Row 6, center strip): dark ink cursive strokes", "Inverted ruled numerical ledger (Row 8): \"34\", \"34\", \"26\", \"34\""], "visual_quality_notes": "Large 71-piece assembly containing distinct 2019 correspondence/order strips, PM schedule rows, orange logo continuity across 4 strips, and a handwritten strip.", "redaction_applied": true, "public_image": "panels/top10/text_04_p024_f.jpg", "visual_redaction_bars": 2}, {"rank": 5, "pid": 28, "file": "text_05_p028_f.png", "size": 67, "grid": "8x17", "mean_lr_cost": 13.39, "upright_ocr_chars": 76, "document_type": "Little St. James staff/trades roster (Plumber, Construction, Produce) & e-commerce checkout/totals printout", "key_readable_fragments": ["Vertical staff/trades table (Row 8, bottom): crisp vertical cells \"Plumber\", \"Construction\", \"PRODUCE\" with numeric columns (0.0) \u2014 parallels Thijs Simonian\"s \"Carpenter\" staff roster", "Order checkout & totals block (Row 6): \"Total\" (\"tatal\"), \"Shipping & Handling\" (\"ing &\"), \"$0\", \"Tax\" (\":ax\"), \"76\", \"01 00\"", "Web form with checkboxes (Row 5): two printed checkmarks \"[x]\", vertical column \"MA / MA / MA\", blue hyperlink \"Us...ice\"", "Shipping/promo header (Row 4): \"promoto\", \"...handling\" (\"...dli\"), quantities \"2 / 2 / 1,0...\"", "Yellow highlighter strip & handwritten circle mark (Row 7)"], "visual_quality_notes": "Lowest mean LR cost (13.39) in the top 10; combines a clear checkout totals block and web checkbox form with vertical trades/staff roster cells (Plumber / Construction).", "redaction_applied": false, "public_image": "panels/top10/text_05_p028_f.jpg"}, {"rank": 6, "pid": 89, "file": "text_06_p089_f.png", "size": 34, "grid": "5x12", "mean_lr_cost": 13.93, "upright_ocr_chars": 72, "document_type": "Printed Amazon/web order confirmation (URL query footer ?ie=UTF8 / orderID) & highlighted ledger", "key_readable_fragments": ["Browser printout URL parameters (Row 2-3): \"?ie=\", \"UTF[8]\", \"[orde]rID\", \"[o]rder...dt_b\" (characteristic Amazon order-detail browser printout footer)", "Header & date fragments (Row 1-2): bold \"Ju[ly/ne]\", \"Re[ceipt]\", inverted timestamp \"7/15, 9:1...\"", "Body & link fragments (Row 4): blue hyperlink \"pro...\", \"for\", \"Sub...\", \"0:4...\", navy serif \"y\"", "Repeating column & highlighted notes (Row 5): vertical list ending in \"-stiza / -tiza / -za\" + yellow-highlighted \"(.6...)\" and \"Peter / Pier\" / \"20\""], "visual_quality_notes": "Compact, high-coherence 34-piece cluster (mean LR 13.93) clearly identifying printed web/Amazon order pages via URL query strings and yellow highlighter.", "redaction_applied": false, "public_image": "panels/top10/text_06_p089_f.jpg"}, {"rank": 7, "pid": 16, "file": "text_07_p016_f.png", "size": 79, "grid": "9x16", "mean_lr_cost": 15.47, "upright_ocr_chars": 62, "document_type": "St. Thomas USVI address (4605 Tutu Park), Amazon order printout & dark cover/photo strips", "key_readable_fragments": ["Verified St. Thomas, USVI street address (Row 5, vertical): \"4605 Tutu Par[k]\" (4605 Tutu Park Mall, St. Thomas, USVI)", "Recognizable e-commerce logo (Row 8, left): \"[a]ma[zon]\" with orange Amazon smile arrow; adjacent totals/tax lines (\"tax\", \"[To]tal\", \"$\")", "Form & footer fields (Row 9): \"[N]ame(s):\", \"Yes\", orange \"fo...\" + blue \"Pri[me/nt]\", \"Not... 80 29\"", "Timestamps & tabular text (Row 5-7): \"0:43\", \"Gym Di...\", orange \"B5\" / \"1\" + blue \"co...\", decorative vertical script (Row 7, far left)", "Solid black cardstock/cover cluster (Row 1-2): 5 aligned dark strips"], "visual_quality_notes": "High evidentiary value: directly identifies St. Thomas USVI local address (4605 Tutu Park) and Amazon retail printouts alongside aligned dark cover strips.", "redaction_applied": false, "public_image": "panels/top10/text_07_p016_f.jpg"}, {"rank": 8, "pid": 62, "file": "text_08_p062_f.png", "size": 45, "grid": "6x14", "mean_lr_cost": 15.27, "upright_ocr_chars": 69, "document_type": "2019 USVI service/travel invoice, numeric ledger & printer driver sheet", "key_readable_fragments": ["St. Thomas ZIP & highlighted ID (Row 6, bottom right): \"0080[2]\" (USVI ZIP code), yellow-highlighted \"19\" / \"ID\", \"Trave[l]\"", "Vertical service/printer labels: \"PRINT DRIVE[R]\" (Row 6, far left); vertical service edge label \"...Service C...\" (Row 5, far right)", "Date & percentage/index lines (Row 2, 4): \"2019\", \"...sley\" (fragment), \"0%\", orange \"17\", orange \"27\", \"#=U\"", "Vertical numeric column (Row 6, inverted): \"4.\", \"4.\", \"7.\", \"2.9\", \"7.\", \"8.8\", \"8.2\", \"9.5\""], "visual_quality_notes": "Cleanly clusters 2019 correspondence/service records, a highlighted 0080x USVI ZIP/ID footer, and numeric ledger columns.", "redaction_applied": false, "public_image": "panels/top10/text_08_p062_f.jpg"}, {"rank": 9, "pid": 33, "file": "text_09_p033_f.png", "size": 64, "grid": "8x15", "mean_lr_cost": 15.85, "upright_ocr_chars": 61, "document_type": "Little St. James staff roster (Houseman & Extra help, 1st Captain), Virgin Islands official seal & Windows spooler printout", "key_readable_fragments": ["Little St. James staff/crew roster (Row 7, vertical cells): \"Houseman & Extra help\", \"1st Captain M...\", \"Master Stone...\", role initials column (P/C/Ho/El/Ho/Ho)", "Official circular seal/stamp (Row 5, far right): \"* VIRGI[N ISLANDS]\" circular emblem", "Windows office printer path (Row 7, center-right): \"...32/spool/DRIVERS/x64/...\"", "Financial statement & ledger rows (Row 1, 4): 3 aligned ruled notebook strips with pen mark; blue-shaded account statement rows (\"Bala[nce]\", \"$...\", \"EC\")", "Order/banner fragments (Row 2, 6): \"[Con]ditio[n]\", \"$2...\", continuous 4-strip orange/black header \"Tha F[in]\", redacted numeric ID"], "visual_quality_notes": "Rich operational evidence: recovers multiple Little St. James household/marine crew job titles, an official Virgin Islands circular seal, bank/statement shading, and a Windows print-spooler path.", "redaction_applied": true, "public_image": "panels/top10/text_09_p033_f.jpg", "visual_redaction_bars": 2}, {"rank": 10, "pid": 13, "file": "text_10_p013_f.png", "size": 83, "grid": "10x16", "mean_lr_cost": 14.23, "upright_ocr_chars": 57, "document_type": "Little St. James staff roster (Driver & Shopper, Landscaper), 2019 correspondence (1 of 5) & yellow-highlighted ledger", "key_readable_fragments": ["Little St. James staff/trades roles (Rows 3-4, far right vertical cells): \"Driver & Shopper\", \"Landscaper\"", "Multi-strip 2019 correspondence (Row 5, 7): \"2019\", continuous italicized phrase \"...be ... over,\", page counter \"1 of 5\", blue-shaded webmail rows", "Yellow-highlighted numeric ledger (Row 4, far left): aligned ruled rows with yellow highlighter (\"048 / 040 / 048\")", "Email header & markup fragments (Row 1, 4, 9): redacted \"@[gmail/hotmail]\" handles, HTML/markup \"<div><div>\", \"diner / ish\"", "Aligned black-and-white graphic strips (Row 7, far left) & vertical uppercase footer stamp (Row 10, bottom right)"], "visual_quality_notes": "Largest panel in top 10 (83 pieces, low mean LR 14.23); recovers two more Little St. James staff roles (Driver & Shopper, Landscaper), 2019 dated correspondence, and aligned yellow-highlighted ledger strips.", "redaction_applied": true, "public_image": "panels/top10/text_10_p013_f.jpg", "visual_redaction_bars": 2}];
+const GALLERY = [{"rank": 1, "pid": 30, "size": 66, "rows": 7, "cols": 17, "mean_lr": 14.44, "upright_f": 0, "image": "panels/gallery_top16/gallery_01_p030_f.jpg"}, {"rank": 2, "pid": 48, "size": 52, "rows": 7, "cols": 22, "mean_lr": 14.4, "upright_f": 3, "image": "panels/gallery_top16/gallery_02_p048_f.jpg"}, {"rank": 3, "pid": 10, "size": 88, "rows": 10, "cols": 18, "mean_lr": 14.39, "upright_f": 32, "image": "panels/gallery_top16/gallery_03_p010_f.jpg"}, {"rank": 4, "pid": 4, "size": 121, "rows": 13, "cols": 22, "mean_lr": 14.3, "upright_f": 54, "image": "panels/gallery_top16/gallery_04_p004_f.jpg"}, {"rank": 5, "pid": 39, "size": 61, "rows": 10, "cols": 19, "mean_lr": 14.3, "upright_f": 8, "image": "panels/gallery_top16/gallery_05_p039_f.jpg"}, {"rank": 6, "pid": 11, "size": 86, "rows": 10, "cols": 19, "mean_lr": 14.28, "upright_f": 0, "image": "panels/gallery_top16/gallery_06_p011_f.jpg"}, {"rank": 7, "pid": 17, "size": 77, "rows": 12, "cols": 15, "mean_lr": 14.26, "upright_f": 0, "image": "panels/gallery_top16/gallery_07_p017_f.jpg"}, {"rank": 8, "pid": 20, "size": 75, "rows": 6, "cols": 27, "mean_lr": 14.24, "upright_f": 30, "image": "panels/gallery_top16/gallery_08_p020_f.jpg"}, {"rank": 9, "pid": 6, "size": 110, "rows": 10, "cols": 23, "mean_lr": 14.15, "upright_f": 15, "image": "panels/gallery_top16/gallery_09_p006_f.jpg"}, {"rank": 10, "pid": 23, "size": 72, "rows": 10, "cols": 14, "mean_lr": 14.12, "upright_f": 20, "image": "panels/gallery_top16/gallery_10_p023_f.jpg"}, {"rank": 11, "pid": 15, "size": 81, "rows": 8, "cols": 23, "mean_lr": 14.07, "upright_f": 26, "image": "panels/gallery_top16/gallery_11_p015_f.jpg"}, {"rank": 12, "pid": 34, "size": 63, "rows": 8, "cols": 15, "mean_lr": 14.04, "upright_f": 0, "image": "panels/gallery_top16/gallery_12_p034_f.jpg"}, {"rank": 13, "pid": 41, "size": 59, "rows": 10, "cols": 15, "mean_lr": 14.03, "upright_f": 0, "image": "panels/gallery_top16/gallery_13_p041_f.jpg"}, {"rank": 14, "pid": 0, "size": 178, "rows": 12, "cols": 28, "mean_lr": 13.67, "upright_f": 22, "image": "panels/gallery_top16/gallery_14_p000_f.jpg"}, {"rank": 15, "pid": 5, "size": 111, "rows": 11, "cols": 21, "mean_lr": 13.62, "upright_f": 43, "image": "panels/gallery_top16/gallery_15_p005_f.jpg"}, {"rank": 16, "pid": 43, "size": 56, "rows": 7, "cols": 18, "mean_lr": 13.61, "upright_f": 11, "image": "panels/gallery_top16/gallery_16_p043_f.jpg"}];
+const V4_IMGS = ["panels/v4_split/v4_rank01_sz178_lr13.7.jpg", "panels/v4_split/v4_rank02_sz141_lr13.2.jpg", "panels/v4_split/v4_rank03_sz13_lr19.2.jpg", "panels/v4_split/v4_rank04_sz109_lr13.3.jpg", "panels/v4_split/v4_rank05_sz11_lr17.0.jpg", "panels/v4_split/v4_rank06_sz43_lr13.9.jpg"];
+
+function openLB(src) { document.getElementById('lb-img').src = src; document.getElementById('lb').classList.add('open'); }
+function closeLB() { document.getElementById('lb').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderTop10(filter='') {
+  const f = filter.trim().toLowerCase();
+  const list = document.getElementById('panel-list');
+  const rows = TOP10.filter(p => !f || JSON.stringify(p).toLowerCase().includes(f));
+  list.innerHTML = rows.map(p => `
+    <div class="panel-card">
+      <div class="p-thumb" onclick="openLB('${esc(p.public_image)}')"><img loading="lazy" src="${esc(p.public_image)}" alt="Panel P${String(p.pid).padStart(3,'0')}" /></div>
+      <div>
+        <div class="p-head">
+          <span class="rank">#${String(p.rank).padStart(2,'0')}</span>
+          <strong style="font-size:18px;font-family:'Instrument Serif',serif;">Panel P${String(p.pid).padStart(3,'0')}</strong>
+          <span class="chip">${p.size} pcs</span>
+          <span class="chip">${esc(p.grid)}</span>
+          <span class="chip">LR ${p.mean_lr_cost.toFixed(2)}</span>
+          ${p.redaction_applied ? '<span class="badge-red">PII Redacted</span>' : ''}
+        </div>
+        <div style="font-size:14.5px;margin-bottom:6px;"><strong>Document Class:</strong> ${esc(p.document_type)}</div>
+        <ul class="frag-ul">${p.key_readable_fragments.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="note"><strong>Forensic Assessment:</strong> ${esc(p.visual_quality_notes)}</div>
+      </div>
+    </div>
+  `).join('') || '<p>No matching panels.</p>';
+}
+
+document.getElementById('gal-grid').innerHTML = GALLERY.map(g => `
+  <div class="gal-card" onclick="openLB('${esc(g.image)}')">
+    <img loading="lazy" src="${esc(g.image)}" alt="Panel P${String(g.pid).padStart(3,'0')}" />
+    <div class="gal-meta"><strong>P${String(g.pid).padStart(3,'0')}</strong><span style="color:var(--emerald)">LR ${g.mean_lr.toFixed(2)}</span></div>
+    <div style="font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;">${g.size} pcs · ${g.rows}×${g.cols} · ${g.upright_f} ch</div>
+  </div>
+`).join('');
+
+document.getElementById('v4-grid').innerHTML = V4_IMGS.map(src => `
+  <div class="gal-card" onclick="openLB('${esc(src)}')">
+    <img loading="lazy" src="${esc(src)}" alt="${esc(src)}" />
+    <div class="gal-meta"><strong>${esc(src.split('/').pop().replace('.jpg',''))}</strong></div>
+  </div>
+`).join('');
+
+document.getElementById('q').addEventListener('input', e => renderTop10(e.target.value));
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['top10','gallery','seams','v4'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
+}));
+renderTop10();
+</script>
+</body>
+</html>

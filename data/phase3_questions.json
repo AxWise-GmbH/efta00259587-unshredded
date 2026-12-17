@@ -1,0 +1,63 @@
+{
+  "questions": {
+    "stroke_continuity": {
+      "type": "noul",
+      "criteria": {
+        "true_description": "Printed text, ink strokes, or graphic contours visibly continue across the seam from strip A into strip B with consistent thickness, angle, and spacing.",
+        "false_description": "Strokes, letters, or graphic marks break, shift abruptly, or do not correspond across the seam."
+      },
+      "acceptThreshold": 0.9,
+      "rejectThreshold": 0.1
+    },
+    "line_alignment": {
+      "type": "noul",
+      "criteria": {
+        "true_description": "Horizontal text baselines, ruled lines, margins, or fold creases align collinearly across the seam within the red alignment ticks.",
+        "false_description": "Text baselines, ruled lines, or structural edges are visibly offset, skewed, or mismatched across the seam."
+      },
+      "acceptThreshold": 0.9,
+      "rejectThreshold": 0.1
+    },
+    "paper_edge_match": {
+      "type": "noul",
+      "criteria": {
+        "true_description": "Paper color, grain, background shading, and cut/tear profile match continuously across the seam as parts of one physical sheet.",
+        "false_description": "Paper tone, texture, background brightness, or edge geometry clearly come from different sheets or misaligned positions."
+      },
+      "acceptThreshold": 0.9,
+      "rejectThreshold": 0.1
+    }
+  },
+  "evaluate_decisions_call": {
+    "questions": {
+      "stroke_continuity": {
+        "type": "noul",
+        "criteria": {
+          "true_description": "Printed text, ink strokes, or graphic contours visibly continue across the seam from strip A into strip B with consistent thickness, angle, and spacing.",
+          "false_description": "Strokes, letters, or graphic marks break, shift abruptly, or do not correspond across the seam."
+        },
+        "acceptThreshold": 0.9,
+        "rejectThreshold": 0.1
+      },
+      "line_alignment": {
+        "type": "noul",
+        "criteria": {
+          "true_description": "Horizontal text baselines, ruled lines, margins, or fold creases align collinearly across the seam within the red alignment ticks.",
+          "false_description": "Text baselines, ruled lines, or structural edges are visibly offset, skewed, or mismatched across the seam."
+        },
+        "acceptThreshold": 0.9,
+        "rejectThreshold": 0.1
+      },
+      "paper_edge_match": {
+        "type": "noul",
+        "criteria": {
+          "true_description": "Paper color, grain, background shading, and cut/tear profile match continuously across the seam as parts of one physical sheet.",
+          "false_description": "Paper tone, texture, background brightness, or edge geometry clearly come from different sheets or misaligned positions."
+        },
+        "acceptThreshold": 0.9,
+        "rejectThreshold": 0.1
+      }
+    },
+    "context": "Forensic document unshredding seam verification. Each item shows two adjacent paper strips (side-by-side for LR, top-over-bottom for TB) separated by a thin dashed divider with red alignment ticks. Judge stroke continuity, line alignment, and paper edge match across the seam."
+  }
+}
