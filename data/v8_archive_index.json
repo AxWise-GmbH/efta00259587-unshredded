@@ -1,7 +1,7 @@
 {
  "version": "v8-archive-public",
  "summary": {
-  "certified_strips": 304,
+  "certified_strips": 299,
   "panels": 13,
   "tier1": {
    "panels": 5,
@@ -9,7 +9,7 @@
   },
   "tier2": {
    "panels": 4,
-   "strips": 41
+   "strips": 36
   },
   "tier3": {
    "panels": 4,
@@ -19,7 +19,7 @@
   "cold_audit_vetoes_applied": 5,
   "v7_overlap": 1,
   "v75_overlap": 1,
-  "net_new_v8_strips": 302,
+  "net_new_v8_strips": 297,
   "leaked_pii_count": 0
  },
  "excluded_dead_panels": [
@@ -67,7 +67,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p06_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p06_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p06_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p06_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p06_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p06_c00/fbi.png",
+    "crop_dims": [
+     1360,
+     1200
+    ],
+    "fbi_redacted": false
    }
   },
   {
@@ -86,7 +94,7 @@
    },
    "fbi_redaction_boxes": 0,
    "cold_audit_verdict": "CONFIRM_TIER1",
-   "verbatim_front": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [...]D[...]ATE[...] / [...]S[...]EQU[...] / [...]AU[...]TH[...] | [...]02[...] A[...] / [...]MA[...]Y 3[...] / [...]00[...]298[...] / [...]014[...]48[...] | [...]Th[...]",
+   "verbatim_front": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [REDACTED: payment auth/sequence code]",
    "verbatim_back": "[Visually blank thermal receipt backs]",
    "redaction": {
     "redactions": 4,
@@ -94,7 +102,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p12_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p12_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p12_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p12_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p12_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p12_c00/fbi.png",
+    "crop_dims": [
+     1299,
+     1292
+    ],
+    "fbi_redacted": false
    }
   },
   {
@@ -141,7 +157,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p16_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p16_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p16_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p16_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p16_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p16_c00/fbi.png",
+    "crop_dims": [
+     1102,
+     1758
+    ],
+    "fbi_redacted": false
    }
   },
   {
@@ -167,34 +191,51 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p17_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p17_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p17_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p17_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p17_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p17_c00/fbi.png",
+    "crop_dims": [
+     1356,
+     1774
+    ],
+    "fbi_redacted": false
    }
   },
   {
    "panel_id": "fbi_p22_c00",
    "tier": 2,
-   "strip_count": 22,
+   "strip_count": 17,
    "angles": [
     0
    ],
-   "dual_sided_back_strips": 19,
-   "med_corr": 0.7303,
+   "dual_sided_back_strips": 14,
+   "med_corr": 0.7381,
    "provenance": {
     "v7_overlap_count": 0,
     "v75_overlap_count": 0
    },
    "fbi_redaction_boxes": 0,
    "cold_audit_verdict": "CONFIRM_TIER2",
-   "verbatim_front": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | TCXQDE.CFX [inverted] | [...]C:\\W[...] | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...] | C:[...] | C:\\WINDOWS\\[...]",
-   "verbatim_back": "ADDIT. [inverted, idx=9146]; remainder visually blank",
+   "verbatim_front": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...]",
+   "verbatim_back": "[Visually blank]",
    "redaction": {
     "redactions": 2,
     "category": "recipient_name"
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png"
-   }
+    "page_compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p22_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p22_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p22_c00/fbi.png",
+    "crop_dims": [
+     1180,
+     1046
+    ],
+    "fbi_redacted": true
+   },
+   "dual_sided_back_ink_pct": 82.4
   },
   {
    "panel_id": "fbi_p33_c00",
@@ -219,7 +260,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p33_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p33_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p33_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p33_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p33_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p33_c00/fbi.png",
+    "crop_dims": [
+     1131,
+     1757
+    ],
+    "fbi_redacted": false
    }
   },
   {
@@ -288,7 +337,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p54_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p54_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p54_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p54_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p54_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p54_c00/fbi.png",
+    "crop_dims": [
+     1074,
+     1782
+    ],
+    "fbi_redacted": true
    }
   },
   {
@@ -314,7 +371,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p64_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p64_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p64_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p64_c00/fbi.png",
+    "crop_dims": [
+     1276,
+     694
+    ],
+    "fbi_redacted": false
    }
   },
   {
@@ -363,7 +428,15 @@
    },
    "public": {
     "page_clean": "panels/v8_redacted/fbi_p76_c00/page_clean.png",
-    "page_compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png"
+    "page_compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png",
+    "front": "panels/v8_redacted/fbi_p76_c00/front.png",
+    "back": "panels/v8_redacted/fbi_p76_c00/back.png",
+    "fbi": "panels/v8_redacted/fbi_p76_c00/fbi.png",
+    "crop_dims": [
+     1156,
+     692
+    ],
+    "fbi_redacted": true
    }
   }
  ]

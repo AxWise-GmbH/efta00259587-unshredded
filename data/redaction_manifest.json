@@ -576,9 +576,9 @@
      ]
     ]
    },
-   "sha256_unredacted_clean": "2013d289e1e2e6593037e8ff964921233cf4b7a96135df763046fc7e4789a878",
-   "sha256_redacted_clean": "cf8c54425625822fd6fd8e632bce2a7c5d76cb43c922e2eb49c1693dabd8e00c",
-   "sha256_redacted_compare": "2064a9535cc50272bac39ccc99f5911f7976eb74f8c0d419743936188da905f4",
+   "sha256_unredacted_clean": "9f09c4dff04cd60cf248e634db2e7bb8efe3d2897db03959c110555e2760940c",
+   "sha256_redacted_clean": "10243edabfe5b3d09f5ef482785091dee69a8b64087f724babdeaff921de6f6b",
+   "sha256_redacted_compare": "01c83783b302bfc9d1efcacbda13703cc812e81c62045c0bc21df75ab8696fe7",
    "public_paths": {
     "page_clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png",
     "page_compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png"

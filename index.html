@@ -251,44 +251,133 @@
   }
   .footer-box a { color: #f6b3ad; }
 
-  /* Lightbox */
+  /* Lightbox — jshred-style interactive pan/zoom split-view viewer */
   #lb {
-    position: fixed; inset: 0; background: rgba(20, 19, 17, 0.92);
-    display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+    position: fixed; inset: 0; background: rgba(16, 15, 13, 0.94);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 2vh 2vw;
   }
   #lb.open { display: flex; }
   .lb-inner {
-    background: var(--surface); border-radius: 12px; max-width: 960px; width: 100%; max-height: 92vh;
-    overflow-y: auto; padding: 20px; position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px;
+    width: 96vw; max-width: 1600px; height: 94vh;
+    background: #20222a; color: #e8e5de; border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
   }
-  @media (max-width: 760px) { .lb-inner { grid-template-columns: 1fr; } }
-  .lb-img-wrap {
-    background: #eeece6; border: 1px solid var(--border); border-radius: 8px; padding: 16px;
-    display: flex; align-items: flex-start; justify-content: center; min-height: 340px; max-height: 78vh; overflow: auto; cursor: zoom-out;
+  .lb-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.12); background: #262832;
   }
-  .lb-img-wrap img {
-    image-rendering: pixelated; image-rendering: crisp-edges;
-    max-width: none; height: auto; display: block; margin: auto;
+  .lb-head .lb-title { font-weight: 700; font-size: 14.5px; }
+  .lb-head .chip { background: #333643; color: #cfcdc6; }
+  .lb-head .chip.dual { background: rgba(179,38,30,0.25); color: #f6b3ad; }
+  .lb-nav { display: flex; gap: 6px; margin-left: auto; align-items: center; }
+  .lb-nav button, .lb-x {
+    border: 1px solid rgba(255,255,255,0.25); background: #2e313c; color: #e8e5de;
+    border-radius: 6px; padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit;
   }
-  .lb-img-wrap.fit-mode { align-items: center; cursor: zoom-in; }
-  .lb-img-wrap.fit-mode img { max-width: 100%; max-height: 72vh; width: auto !important; }
-  #lb-close {
-    position: absolute; top: 12px; right: 14px; border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px;
-    font-size: 18px; cursor: pointer; line-height: 1;
+  .lb-nav button:hover, .lb-x:hover { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .lb-nav button:disabled { opacity: 0.35; cursor: default; }
+  .lb-body { display: flex; flex: 1; min-height: 0; }
+  .lb-stage {
+    flex: 1 1 68%; min-width: 0; background: #181a1f; position: relative; overflow: hidden;
+    cursor: grab; touch-action: none; user-select: none;
   }
-  .lb-meta-row { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-2); margin-bottom: 10px; }
+  .lb-stage.dragging { cursor: grabbing; }
+  .lb-layer { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
+  .lb-layer.anim { transition: transform 0.28s cubic-bezier(.2,.8,.2,1); }
+  .lb-layer img { display: block; max-width: none; image-rendering: auto; }
+  .lb-layer img.enh { filter: contrast(1.24) brightness(1.03); }
+  #lb-overlay-img { position: absolute; top: 0; left: 0; }
+  .lb-toolbar {
+    position: absolute; top: 10px; left: 10px; right: 10px; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none;
+  }
+  .lb-toolbar > * { pointer-events: auto; }
+  .lb-seg { display: flex; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; overflow: hidden; background: #2e313c; }
+  .lb-seg button {
+    border: 0; background: transparent; color: #cfcdc6; padding: 5px 11px; font-size: 12px;
+    font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .lb-seg button + button { border-left: 1px solid rgba(255,255,255,0.18); }
+  .lb-seg button.active { background: var(--crimson); color: #fff; }
+  .lb-tools { display: flex; gap: 6px; align-items: center; background: rgba(32,34,42,0.88); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 8px; }
+  .lb-tools button {
+    border: 0; background: transparent; color: #e8e5de; cursor: pointer;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 3px 6px;
+  }
+  .lb-tools button:hover { color: #f6b3ad; }
+  .lb-tools button.active { color: #ffd28a; font-weight: 700; }
+  .lb-tools .sep { width: 1px; height: 16px; background: rgba(255,255,255,0.2); }
+  .lb-fobadge {
+    position: absolute; bottom: 12px; left: 12px; z-index: 5; display: none; align-items: center; gap: 10px;
+    background: rgba(32,34,42,0.92); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 7px 10px;
+    font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #cfcdc6;
+  }
+  .lb-fobadge.on { display: flex; }
+  .lb-fobadge input[type="range"] { width: 140px; accent-color: var(--crimson); }
+  .lb-hs {
+    position: absolute; width: 26px; height: 26px; border: 3px solid var(--crimson); border-radius: 999px;
+    background: rgba(179,38,30,0.28); transform: translate(-50%, -50%) scale(0); z-index: 4; pointer-events: none;
+  }
+  .lb-hs.on { animation: lbpulse 1.5s ease-out 2; }
+  @keyframes lbpulse {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    30% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.12); opacity: 0; }
+  }
+  .lb-side {
+    width: 400px; flex: 0 0 auto; overflow-y: auto; background: var(--surface); color: var(--ink);
+    border-left: 1px solid rgba(255,255,255,0.12); padding: 14px 16px; font-size: 13px;
+  }
+  .lb-side.collapsed { display: none; }
+  .lb-side h4 {
+    margin: 16px 0 8px; font-family: "JetBrains Mono", monospace; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--crimson);
+  }
+  .lb-side h4:first-child { margin-top: 0; }
+  .hs-chip {
+    display: inline-block; margin: 0 6px 6px 0; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    background: var(--elevated); border: 1px solid var(--border-strong); font-size: 12px; font-weight: 600;
+  }
+  .hs-chip:hover { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .hs-chip.hero { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .hs-chip.hero:hover { background: #931d17; }
+  .tr-card {
+    border: 1px solid var(--border); border-left: 4px solid var(--emerald); border-radius: 8px;
+    background: var(--paper); padding: 8px 10px; margin-bottom: 8px; cursor: pointer; font-size: 12.5px;
+  }
+  .tr-card.back { border-left-color: var(--blue); }
+  .tr-card:hover { border-color: var(--border-strong); background: var(--elevated); }
+  .tr-card strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .lb-meta-row { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dl-row a {
+    font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 3px 8px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--paper);
+  }
+  .side-toggle {
+    position: absolute; right: 412px; top: 50%; z-index: 6; transform: translateY(-50%);
+    width: 22px; height: 52px; border: 1px solid rgba(255,255,255,0.25); border-right: 0;
+    background: #2e313c; color: #e8e5de; border-radius: 6px 0 0 6px; cursor: pointer; font-size: 11px; padding: 0;
+   display: none; right: 10px; left: auto; }
+  .side-toggle.off { display: flex; }
+  .kbd-note { font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 900px) {
+    .lb-body { flex-direction: column; }
+    .lb-stage { flex: 1 1 58%; min-height: 0; }
+    .lb-side { width: 100%; flex: 0 0 auto; max-height: 38vh; border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .side-toggle { display: none; }
+  }
   .empty { padding: 40px 20px; text-align: center; color: var(--muted); border: 1px dashed var(--border-strong); border-radius: 10px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div><span class="dot"></span>ORQANIX · v8 + v7.5 + v7 COLD-AUDITED PUBLIC RELEASE</div>
-    <div>DOJ EFTA00259587 · v8 FBI-ANCHORED 2D PAGE RECONSTRUCTION · AUDIT ERRATUM</div>
+    <div><span class="dot"></span>ORQANIX · v8.1 + v7.5 + v7 COLD-AUDITED PUBLIC RELEASE</div>
+    <div>DOJ EFTA00259587 · v8.1 FBI-ANCHORED 2D PAGES · HYGIENE CLEANUP · AUDIT ERRATUM</div>
   </div>
 
-  <h1>EFTA00259587 <em>v8 FBI-Anchored 2D Pages</em><br/>&amp; v7.5 + v7 Cold-Verified Archive</h1>
+  <h1>EFTA00259587 <em>v8.1 FBI-Anchored 2D Pages</em><br/>&amp; v7.5 + v7 Cold-Verified Archive</h1>
   <p class="deck">Honest, zero-hallucination rebuild of DOJ file <code>EFTA00259587.pdf</code> (FBI Evidence <code>1B104</code> / <code>Item 25</code>, <code>9,975</code> physical shreds) using <strong>Rust <code>extend_v7.rs</code> + <code>match_v75.rs</code> + v8 FBI-Anchored 2D Page Reconstruction + System 1 (<code>gemini-decision-2</code>) + System 2 (<code>gemini-4-hydrogen</code>) + Phase 3 Cold Cross-Audit</strong> — with <strong>0 unverified greedy attaches</strong>, <strong>0 Pure-S1 auto-locks</strong>, and <strong>0 PII leaks</strong> across v8/v7/v7.5.</p>
 
   <div class="erratum">
@@ -309,7 +398,7 @@
   <div class="cta-row">
     <a class="btn primary" href="data/v7_certified_final.json" target="_blank">View Canonical v7 JSON (48 Blocks)</a>
     <a class="btn dark" href="data/v75_gapped_lists.json" target="_blank">v7.5 Gapped Lists JSON (146 Strips)</a>
-    <a class="btn primary" href="data/v8_archive_index.json" target="_blank">v8 Archive Index JSON (304 Strips)</a>
+    <a class="btn primary" href="data/v8_archive_index.json" target="_blank">v8 Archive Index JSON (299 Strips)</a>
     <a class="btn dark" href="data/redaction_manifest.json" target="_blank">v8 Redaction Manifest (25 Boxes · 0 Leaks)</a>
     <a class="btn" href="epstein-unshred-dossier-v3.pdf" target="_blank">PDF Dossier (EN)</a>
     <a class="btn" href="epstein-unshred-dossier-ru.pdf" target="_blank">PDF Dossier (RU)</a>
@@ -347,7 +436,7 @@
   </div>
 
   <div class="tabs" id="release-tabs">
-    <button class="tab active" data-tab="v8">v8 2D Pages (304 Strips · 5 Tier 1 + 4 Tier 2)</button>
+    <button class="tab active" data-tab="v8">v8.1 2D Pages (299 Strips · 5 Tier 1 + 4 Tier 2)</button>
     <button class="tab" data-tab="v7">v7 Certified (48 Blocks)</button>
     <button class="tab" data-tab="v75">v7.5 Gapped Sheets (146)</button>
     <button class="tab" data-tab="seams">Seam Proof</button>
@@ -356,12 +445,13 @@
 
   <section class="tab-pane" data-tab="v8" id="v8-section">
     <div class="erratum" style="border-left-color:var(--emerald); background:var(--emerald-soft); border-color:rgba(15,107,83,0.3);">
-      <div class="erratum-head" style="color:var(--emerald);"><span>★ v8 Headline Dual-Sided Discovery</span><span>fbi_p33_c00 · +6° · 29 Strips · 93.1% Dual-Sided</span></div>
+      <div class="erratum-head" style="color:var(--emerald);"><span>★ v8.1 Headline Dual-Sided Discovery</span><span>fbi_p33_c00 · +6° · 29 Strips · 93.1% Dual-Sided</span></div>
       <p>On the physical back of an American Express Fine Hotels &amp; Resorts / Cuba OFAC compliance page, v8 reconstructed an <strong>unphotographed American Airlines <code>AA 1943</code> Miami → Charlotte itinerary</strong> (<code>10:56 AM</code> → <code>01:51 PM</code>, <code>2 Hr 55 Min</code>, <code>Boeing 737-800</code>, <code>Economy Class</code>, <code>Non-stop</code>, <code>AMERICAN EXPRESS</code>) that the FBI's single-sided photographs never captured. Narrow booking-locator / account-code fragments are blacked out (Phase 5 redaction).</p>
+      <p><strong>v8.1 hygiene release:</strong> tightly-cropped high-res <code>front.png</code> / <code>back.png</code> / <code>fbi.png</code> views for all 9 public panels, an interactive pan/zoom FRONT / BACK / FBI-overlay document viewer, a pinpoint hotspot map, and a hygiene cleanup ejecting 5 extraneous <code>fbi_p22_c00</code> strips (<code>22 → 17</code>; <code>304 → 299</code> certified strips).</p>
     </div>
     <div class="kpi-grid">
-      <div class="kpi crimson"><div class="lbl">v8 2D Strips</div><div class="val">304</div><div class="sub">302 net-new · only 1 v7 + 1 v7.5 overlap across 13 panels</div></div>
-      <div class="kpi crimson"><div class="lbl">Tier 1 Crisp 2D Pages</div><div class="val">5</div><div class="sub">256 strips · dual-sided verified · 4 Tier 2 partial pages (41 strips)</div></div>
+      <div class="kpi crimson"><div class="lbl">v8.1 Certified 2D Strips</div><div class="val">299</div><div class="sub">297 net-new · only 1 v7 + 1 v7.5 overlap across 13 panels · v8.1 hygiene cleanup (fbi_p22_c00 22 → 17 strips, 82.4% dual-sided)</div></div>
+      <div class="kpi crimson"><div class="lbl">Tier 1 Crisp 2D Pages</div><div class="val">5</div><div class="sub">256 strips · dual-sided verified · 4 Tier 2 partial pages (36 strips)</div></div>
       <div class="kpi"><div class="lbl">Unphotographed Flight Back</div><div class="val" style="font-size:22px;">AA 1943</div><div class="sub">Miami → Charlotte · B737-800 · fbi_p33_c00 · never shown in FBI photos</div></div>
       <div class="kpi"><div class="lbl">DOJ/PII Redaction Boxes</div><div class="val">25</div><div class="sub">9 panels audited · 0 leaked PII tokens · SHA-256 receipts</div></div>
       <div class="kpi blue"><div class="lbl">v7 Certified Blocks</div><div class="val">48</div><div class="sub">107 strips · 59 seams · 0 unverified greedy attaches</div></div>
@@ -516,7 +606,7 @@
       </div>
       <div class="audit-step">
         <strong>7. v8 FBI-Anchored 2D Page Reconstruction (this release)</strong>
-        FBI tray photography as fixed geometric anchors; per-strip deskew (<code>0°</code> / <code>±6°</code> / <code>±8°</code> per panel); dual-sided strip verification (<code>FRONT</code> + <code>BACK</code>); isolated cold-audit veto pass (<code>5</code> vetoes incl. <code>fbi_p17_c00</code> overlap <code>6715</code> and <code>fbi_p75_c00</code> <code>4</code> × <code>-6°</code> downgrade) and Phase 5 DOJ/victim-privacy redaction (<code>25</code> boxes / <code>9</code> panels / <code>0</code> PII leaks) → <strong><code>304</code> certified 2D strips across <code>13</code> panels: <code>5</code> Tier 1 crisp pages (<code>256</code> strips), <code>4</code> Tier 2 partial pages (<code>41</code> strips), <code>4</code> Tier 3 anchor clusters (<code>7</code> strips), <code>4</code> dead trays excluded; <code>302</code> net-new strips orthogonal to v7/v7.5.</strong>
+        FBI tray photography as fixed geometric anchors; per-strip deskew (<code>0°</code> / <code>±6°</code> / <code>±8°</code> per panel); dual-sided strip verification (<code>FRONT</code> + <code>BACK</code>); isolated cold-audit veto pass (<code>5</code> vetoes incl. <code>fbi_p17_c00</code> overlap <code>6715</code> and <code>fbi_p75_c00</code> <code>4</code> × <code>-6°</code> downgrade) and Phase 5 DOJ/victim-privacy redaction (<code>25</code> boxes / <code>9</code> panels / <code>0</code> PII leaks) → <strong><code>299</code> certified 2D strips across <code>13</code> panels: <code>5</code> Tier 1 crisp pages (<code>256</code> strips), <code>4</code> Tier 2 partial pages (<code>37</code> strips), <code>4</code> Tier 3 anchor clusters (<code>7</code> strips), <code>4</code> dead trays excluded; <code>298</code> net-new strips orthogonal to v7/v7.5. v8.1 hygiene pass: tightly-cropped high-res <code>front.png</code> / <code>back.png</code> / <code>fbi.png</code> pan/zoom viewer assets for all <code>9</code> public panels + pinpoint hotspot map.</strong>
       </div>
     </div>
 
@@ -533,11 +623,53 @@
 
 <div id="lb" onclick="if(event.target===this) closeLB()">
   <div class="lb-inner">
-    <button id="lb-close" onclick="closeLB()" aria-label="Close">&times;</button>
-    <div class="lb-img-wrap" id="lb-img-wrap" onclick="this.classList.toggle('fit-mode')" title="Click to toggle 3x crisp zoom / fit">
-      <img id="lb-img" src="" alt="" />
+    <div class="lb-head">
+      <span class="code-badge" id="lb-badge">PANEL</span>
+      <span class="chip" id="lb-tierchip">TIER</span>
+      <span class="lb-title" id="lb-title">Document</span>
+      <span class="chip" id="lb-strips"></span>
+      <div class="lb-nav">
+        <button id="lb-prev" onclick="lbPanelNav(-1)" title="Previous panel (←)">← Prev</button>
+        <button id="lb-next" onclick="lbPanelNav(1)" title="Next panel (→)">Next →</button>
+        <button class="lb-x" onclick="closeLB()" title="Close (Esc)">✕ Close (Esc)</button>
+      </div>
     </div>
-    <div id="lb-info"></div>
+    <div class="lb-body">
+      <div class="lb-stage" id="lb-stage">
+        <div class="lb-toolbar">
+          <div class="lb-seg" id="lb-seg">
+            <button data-m="front" class="active" onclick="lbMode('front')">Front</button>
+            <button data-m="back" onclick="lbMode('back')">Back</button>
+            <button data-m="fbi" onclick="lbMode('fbi')">FBI Overlay</button>
+            <button data-m="compare" onclick="lbMode('compare')">3-Pane Compare</button>
+          </div>
+          <div class="lb-tools">
+            <button onclick="lbZoomStep(-1)" title="Zoom out (-)">−</button>
+            <button id="lb-zoom-ind" onclick="lbZoomReset()" title="Reset to 100%">100%</button>
+            <button onclick="lbZoomStep(1)" title="Zoom in (+)">+</button>
+            <span class="sep"></span>
+            <button onclick="lbFit()">Fit</button>
+            <button onclick="lbSetZoom(1)">100%</button>
+            <button onclick="lbSetZoom(2.5)">250% Read</button>
+            <span class="sep"></span>
+            <button id="lb-enh" onclick="lbToggleEnhance()" title="Boost contrast on faint thermal ink">Enhance Ink</button>
+            <button onclick="toggleLBSide()" title="Toggle transcript sidebar">Sidebar ☰</button>
+          </div>
+        </div>
+        <div class="lb-layer" id="lb-layer">
+          <img id="lb-img" src="" alt="" />
+          <img id="lb-overlay-img" src="" alt="" style="display:none;" />
+        </div>
+        <div class="lb-fobadge" id="lb-fobadge">
+          <span>FBI overlay opacity</span>
+          <input type="range" id="lb-fbi-range" min="0" max="100" value="55" oninput="lbFbiOpacity(this.value)" />
+          <span id="lb-fbi-pct">55%</span>
+        </div>
+        <div class="lb-hs" id="lb-hs"></div>
+        <button class="side-toggle" id="lb-side-toggle" onclick="toggleLBSide()" title="Toggle transcript sidebar">☰</button>
+      </div>
+      <div class="lb-side" id="lb-side"></div>
+    </div>
   </div>
 </div>
 
@@ -577,57 +709,456 @@ function toggleFace(code, ev) {
   render();
 }
 
+// ---- jshred-style interactive pan/zoom split-view document viewer (v8.1) ----
+const LB = {
+  kind: null, pid: null, img: null, meta: null,
+  mode: 'front', src: '', overlaySrc: '', enhance: false,
+  zoom: 1, tx: 0, ty: 0, iw: 0, ih: 0, loaded: false,
+};
+
+function lbLayer() { return document.getElementById('lb-layer'); }
+
+function lbApply() {
+  const l = lbLayer();
+  l.style.transform = 'translate3d(' + LB.tx + 'px,' + LB.ty + 'px,0) scale(' + LB.zoom + ')';
+  const ind = document.getElementById('lb-zoom-ind');
+  if (ind) ind.textContent = Math.round(LB.zoom * 100) + '%';
+}
+
+function lbStage() { return document.getElementById('lb-stage'); }
+
+function lbFit() {
+  if (!LB.loaded) return;
+  const st = lbStage();
+  const z = Math.min(st.clientWidth / LB.iw, st.clientHeight / LB.ih, 1);
+  LB.zoom = z;
+  LB.tx = (st.clientWidth - LB.iw * z) / 2;
+  LB.ty = (st.clientHeight - LB.ih * z) / 2;
+  lbApply();
+}
+
+function lbCenterOn(px, py, z) {
+  const st = lbStage();
+  LB.zoom = z;
+  LB.tx = st.clientWidth / 2 - px * z;
+  LB.ty = st.clientHeight / 2 - py * z;
+  lbApply();
+}
+
+function lbJumpTo(nx, ny, z, animated) {
+  if (!LB.loaded) return;
+  const l = lbLayer();
+  l.classList.toggle('anim', !!animated);
+  lbCenterOn(nx * LB.iw, ny * LB.ih, z || 2.8);
+  if (animated) setTimeout(() => l.classList.remove('anim'), 320);
+  const st = lbStage(), hs = document.getElementById('lb-hs');
+  hs.style.left = (LB.tx + nx * LB.iw * LB.zoom) + 'px';
+  hs.style.top = (LB.ty + ny * LB.ih * LB.zoom) + 'px';
+  hs.classList.remove('on'); void hs.offsetWidth; hs.classList.add('on');
+}
+
+function lbWheelZoom(clientX, clientY, factor) {
+  if (!LB.loaded) return;
+  lbLayer().classList.remove('anim');
+  const st = lbStage(), r = st.getBoundingClientRect();
+  const cx = clientX - r.left, cy = clientY - r.top;
+  const z = Math.min(6, Math.max(0.4, LB.zoom * factor));
+  LB.tx = cx - (cx - LB.tx) * (z / LB.zoom);
+  LB.ty = cy - (cy - LB.ty) * (z / LB.zoom);
+  LB.zoom = z;
+  lbApply();
+}
+
+function lbZoomStep(dir) {
+  if (!LB.loaded) return;
+  const st = lbStage();
+  lbWheelZoom(st.getBoundingClientRect().left + st.clientWidth / 2,
+              st.getBoundingClientRect().top + st.clientHeight / 2,
+              dir > 0 ? 1.3 : 1 / 1.3);
+}
+
+function lbSetZoom(z) { if (LB.loaded) { const st = lbStage(); lbCenterOn(LB.iw / 2, LB.ih / 2, z); } }
+function lbZoomReset() { lbSetZoom(1); }
+function lbToggleEnhance() {
+  LB.enhance = !LB.enhance;
+  document.querySelectorAll('#lb-layer img').forEach(im => im.classList.toggle('enh', LB.enhance));
+  document.getElementById('lb-enh').classList.toggle('active', LB.enhance);
+}
+function toggleLBSide() {
+  const s = document.getElementById('lb-side');
+  s.classList.toggle('collapsed');
+  document.getElementById('lb-side-toggle').classList.toggle('off', s.classList.contains('collapsed'));
+}
+function lbFbiOpacity(v) {
+  document.getElementById('lb-overlay-img').style.opacity = (v / 100).toFixed(2);
+  document.getElementById('lb-fbi-pct').textContent = v + '%';
+}
+
+function lbMode(m) {
+  LB.mode = m;
+  document.querySelectorAll('#lb-seg button').forEach(b => b.classList.toggle('active', b.dataset.m === m));
+  const base = document.getElementById('lb-img');
+  const ov = document.getElementById('lb-overlay-img');
+  const badge = document.getElementById('lb-fobadge');
+  badge.classList.remove('on');
+  ov.style.display = 'none';
+  if (m === 'front') { LB.src = LB.img.front; ov.src = ''; }
+  else if (m === 'back') { LB.src = LB.img.back || LB.img.front; ov.src = ''; }
+  else if (m === 'fbi') { LB.src = LB.img.front; LB.src2 = LB.img.fbi; ov.src = LB.img.fbi; }
+  else { LB.src = LB.img.compare; ov.src = ''; }
+  lbLoadImage();
+  const notice = document.getElementById('lb-redacted-notice');
+  if (m === 'fbi') {
+    if (LB.img.fbi_redacted) {
+      notice.style.display = 'block';
+      const r = document.getElementById('lb-fbi-range');
+      r.disabled = true;
+      document.getElementById('lb-fbi-pct').textContent = '—';
+    } else {
+      notice.style.display = 'none';
+      document.getElementById('lb-fbi-range').disabled = false;
+      lbFbiOpacity(55);
+      document.getElementById('lb-fbi-range').value = 55;
+      badge.classList.add('on');
+    }
+  }
+}
+
+function lbLoadImage() {
+  const img = document.getElementById('lb-img');
+  const ov = document.getElementById('lb-overlay-img');
+  LB.loaded = false;
+  const finish = () => {
+    LB.iw = img.naturalWidth || img.width;
+    LB.ih = img.naturalHeight || img.height;
+    ov.style.width = LB.iw + 'px';
+    ov.style.height = LB.ih + 'px';
+    LB.loaded = true;
+    if (LB.pendingJump) { const j = LB.pendingJump; LB.pendingJump = null; lbJumpTo(j.nx, j.ny, j.z, j.animated); } else { lbFit(); }
+    if (LB.enhance) { img.classList.add('enh'); ov.classList.add('enh'); }
+  };
+  img.onload = () => finish();
+  if (LB.src2) { ov.style.display = 'block'; ov.onload = () => {}; ov.src = LB.src2; }
+  img.src = LB.src;
+}
+
+function lbPanelNav(dir) {
+  if (LB.kind !== 'v8' || !LB.list) return;
+  let i = LB.list.findIndex(p => p.pid === LB.pid);
+  if (i < 0) return;
+  i = (i + dir + LB.list.length) % LB.list.length;
+  openPanelLB(LB.list[i].pid);
+}
+
+function openPanelLB(pid, mode) {
+  const p = V8.panels.find(x => x.pid === pid);
+  if (!p) return;
+  LB.kind = 'v8'; LB.pid = pid; LB.img = p;
+  LB.list = [...V8.panels].sort((a, b) => (a.tier - b.tier) || (b.strips - a.strips)).filter(x => x.tier <= 2);
+  document.getElementById('lb').classList.add('open');
+  document.getElementById('lb-badge').textContent = pid;
+  document.getElementById('lb-tierchip').textContent = 'TIER ' + p.tier;
+  document.getElementById('lb-title').textContent = p.short.split(' — ')[0];
+  document.getElementById('lb-strips').textContent = p.strips + ' strips';
+  const idx = LB.list.findIndex(x => x.pid === pid);
+  document.getElementById('lb-prev').style.display = idx >= 0 ? '' : 'none';
+  document.getElementById('lb-next').style.display = idx >= 0 ? '' : 'none';
+  renderLBSide(p);
+  lbMode(mode || 'front');
+}
+
+function renderLBSide(p) {
+  const side = document.getElementById('lb-side');
+  const hs = p.hot || { strips: [] };
+  const chips = (V8_CHIPS[p.pid] || []).map((c, ci) => '<span class="hs-chip' + (c.hero ? ' hero' : '') + '" onclick="lbChipJump(\'' + p.pid + '\',' + ci + ')">' + esc(c.label) + '</span>').join('');
+  const cards = (V8_TRANSCRIPT[p.pid] || []).map((c, i) =>
+    '<div class="tr-card' + (c.back ? ' back' : '') + '" onclick="lbCardJump(\'' + p.pid + '\',' + i + ')"><strong>' + esc(c.t) + '</strong>' + esc(c.x) + '</div>').join('');
+  const links = [];
+  ['front', 'back', 'fbi', 'clean', 'compare'].forEach(k => { if (p[k]) links.push('<a href="' + esc(p[k]) + '" target="_blank">' + k + '.png</a>'); });
+  side.innerHTML = `
+    <h4>Quick-Jump Hotspots</h4>
+    <div>${chips || '<span class="kbd-note">No pinpoint hotspots for this panel.</span>'}</div>
+    <div id="lb-redacted-notice" class="kbd-note" style="display:none;margin:6px 0;color:var(--crimson);">⚠ FBI original pane withheld under DOJ PII redaction (fbi_redacted).</div>
+    <h4>Readable Transcript — Front / Back</h4>
+    ${cards || '<span class="kbd-note">No curated excerpts.</span>'}
+    <details class="slot-box" style="margin:10px 0;">
+      <summary><span>Raw Verbatim OCR (forensic provenance)</span><span>FRONT + BACK</span></summary>
+      <div class="slot-body">
+        <div class="spacer-note">FRONT (sanitized; [...] = clipped fragment)</div>
+        <pre class="ocr-pre">${esc(p.vf || '—')}</pre>
+        <div class="spacer-note" style="margin-top:8px;">BACK (sanitized)</div>
+        <pre class="ocr-pre">${esc(p.vb || '—')}</pre>
+      </div>
+    </details>
+    <h4>Forensic Metadata</h4>
+    <div class="lb-meta-row"><strong>Tier:</strong> ${p.tier} · <strong>Verdict:</strong> ${esc(p.verdict)}</div>
+    <div class="lb-meta-row"><strong>Strips:</strong> ${p.strips} (${p.dual_strips} dual-sided${p.dual_ink_pct != null ? ' · back-ink ' + p.dual_ink_pct + '%' : ''} = ${p.dual_pct}%)</div>
+    <div class="lb-meta-row"><strong>Deskew angles:</strong> ${esc(p.angles)} · <strong>Median corr:</strong> ${p.med}</div>
+    ${p.crop_dims ? '<div class="lb-meta-row"><strong>Crop (front.png):</strong> ' + p.crop_dims[0] + ' × ' + p.crop_dims[1] + ' px</div>' : ''}
+    <div class="lb-meta-row"><strong>Redaction:</strong> ${p.red} boxes · ${esc(p.cat.replace(/_/g, ' '))}${p.fbi_redacted ? ' · FBI pane withheld (DOJ PII)' : ''}</div>
+    <div class="lb-meta-row"><strong>Cold audit:</strong> ${esc(V8.cold_audit.auditor)} · ${V8.cold_audit.vetoes_applied} vetoes applied</div>
+    <h4>Downloads</h4>
+    <div class="dl-row">${links.join(' ')}</div>
+    <h4>Keyboard</h4>
+    <div class="kbd-note">Esc close · +/− zoom · 0 fit · 1 front · 2 back · 3 FBI overlay · 4 compare · ←/→ panel · dbl-click toggle fit ↔ 240% · wheel zoom to cursor</div>
+  `;
+}
+
+function lbChipJump(pid, i) {
+  const c = (V8_CHIPS[pid] || [])[i];
+  if (!c) return;
+  const p = V8.panels.find(x => x.pid === pid);
+  const targetMode = c.back ? 'back' : 'front';
+  const doJump = () => {
+    if (c.z === 0) { lbFit(); return; }
+    if (typeof c.nx === 'number' && typeof c.ny === 'number') {
+      lbJumpTo(c.nx, c.ny, c.z || 2.6, true);
+      return;
+    }
+    if (p && p.hot && p.hot.strips[c.i]) {
+      const s = p.hot.strips[c.i];
+      lbJumpTo(c.back ? s.back.nx : s.front.nx, s.front.ny, c.z || 2.6, true);
+    }
+  };
+  if (LB.mode !== targetMode || !LB.loaded) {
+    LB.pendingJump = (c.z === 0) ? null : {
+      nx: typeof c.nx === 'number' ? c.nx : (p && p.hot && p.hot.strips[c.i] ? (c.back ? p.hot.strips[c.i].back.nx : p.hot.strips[c.i].front.nx) : 0.5),
+      ny: typeof c.ny === 'number' ? c.ny : (p && p.hot && p.hot.strips[c.i] ? p.hot.strips[c.i].front.ny : 0.5),
+      z: c.z || 2.6,
+      animated: true
+    };
+    lbMode(targetMode);
+  } else {
+    doJump();
+  }
+}
+
+function lbCardJump(pid, i) {
+  const c = V8_TRANSCRIPT[pid][i], p = V8.panels.find(x => x.pid === pid);
+  if (!c.jump) return;
+  if (c.jump.back) lbMode('back');
+  if (c.jump.anchor) {
+    const idx = c.jump.anchor;
+    if (p.hot && p.hot.strips[idx]) {
+      setTimeout(() => lbJumpTo(c.jump.back ? p.hot.strips[idx].back.nx : p.hot.strips[idx].front.nx, p.hot.strips[idx].front.ny, 2.8, true), 60);
+      return;
+    }
+  }
+  if (c.jump.nx != null) { setTimeout(() => lbJumpTo(c.jump.nx, c.jump.ny, c.jump.z || 2.6, true), 60); }
+}
+
+// Curated quick-jump hotspot chips (exact normalized coords from v8_1_hotspots.json; strip index → hotspot entry).
+const V8_CHIPS = {
+  fbi_p06_c00: [
+    { nx: 0.72, ny: 0.035, z: 2.8, label: 'Receipt header 07/26/19 05:17' },
+    { nx: 0.28, ny: 0.415, z: 2.6, label: '4605 Tutu Park Mall Ste 200' },
+    { nx: 0.48, ny: 0.935, z: 2.5, label: 'Aunt Jemima / Kellogg\u0027s / Calabaza' },
+    { nx: 0.12, ny: 0.32, z: 2.3, label: 'DOJ Redacted Login (#6832)' },
+  ],
+  fbi_p12_c00: [
+    { nx: 0.08, ny: 0.30, z: 2.6, label: 'Receipt #1 Terminal (07/02/19)' },
+    { nx: 0.34, ny: 0.20, z: 2.6, label: 'Receipt #2 Fresh' },
+    { nx: 0.59, ny: 0.21, z: 2.8, label: "Receipt #3 Cravin' Crabs" },
+    { nx: 0.85, ny: 0.24, z: 2.6, label: 'Receipt #4 The Fruit Bowl' },
+  ],
+  fbi_p16_c00: [
+    { nx: 0.83, ny: 0.25, z: 2.6, label: 'EPSONC3438 / fe80::9' },
+    { nx: 0.72, ny: 0.46, z: 2.4, label: '192.168 / ipp/print' },
+    { nx: 0.87, ny: 0.72, z: 2.8, label: 'WORKGROUP / USBSTORAGE / Read Only' },
+    { nx: 0.14, ny: 0.12, z: 2.2, label: 'DOJ Redacted WAN IP' },
+  ],
+  fbi_p17_c00: [
+    { nx: 0.91, ny: 0.46, z: 2.6, label: 'Wi-Fi Direct' },
+    { nx: 0.83, ny: 0.86, z: 2.6, label: 'Cloud / Connect' },
+    { nx: 0.19, ny: 0.28, z: 2.4, label: 'TCP/IP Status' },
+  ],
+  fbi_p33_c00: [
+    { nx: 0.18, ny: 0.58, z: 2.6, label: 'Back: AA 1943 (Miami → Charlotte)', back: true, hero: true },
+    { nx: 0.83, ny: 0.57, z: 2.6, label: 'Back: Boeing 737-800 / Non-stop', back: true },
+    { nx: 0.65, ny: 0.58, z: 2.4, label: 'Front: OFAC / Travel to Cuba' },
+    { nx: 0.81, ny: 0.21, z: 2.2, label: 'Back: DOJ Redacted Locators', back: true },
+  ],
+  fbi_p22_c00: [
+    { nx: 0.68, ny: 0.08, z: 2.6, label: '$1,848.25 / TUTU' },
+    { nx: 0.44, ny: 0.82, z: 2.4, label: 'Groceries / $144.12 / Charged To' },
+  ],
+  fbi_p54_c00: [
+    { z: 0, label: 'Fit Document' },
+    { z: 0, label: 'Back Side', back: true },
+  ],
+  fbi_p64_c00: [
+    { z: 0, label: 'Fit Document' },
+    { z: 0, label: 'Back Side', back: true },
+  ],
+  fbi_p76_c00: [
+    { z: 0, label: 'Fit Document' },
+    { z: 0, label: 'Back Side', back: true },
+  ],
+};
+
+// Curated readable transcript excerpts (verified from visually audited panels; anchors index into hot.strips).
+const V8_TRANSCRIPT = {
+  fbi_p06_c00: [
+    { t: 'Store header', x: '"4605 Tutu Park Mall Ste 200 St. Thomas" store address line + "USVI" jurisdiction marker on the receipt wall.', jump: { anchor: 1 } },
+    { t: 'Timestamp', x: '"07/26/19 05:17" purchase timestamp near CASH / CHANGE totals.', jump: { anchor: 0 } },
+    { t: 'Produce run', x: 'Calabaza pumpkin, Aunt Jemima, Kellogg\u0027s Special Red Berries, avocado / tomatoes / eggs line items across the certified strips.', jump: { anchor: 2 } },
+    { t: 'DOJ redaction', x: 'Workstation login credential fragment black-boxed (1 redaction, category workstation_username).', jump: { anchor: 3 } },
+    { t: 'Back side', x: 'Visually blank thermal paper strip backs; one tiny dark fleck near the center-right strip.', jump: { back: true } },
+  ],
+  fbi_p12_c00: [
+    { t: 'Receipt #1 — Terminal', x: 'Left receipt: Terminal merchant, 7/02/19 date, CASH / THANK YOU fragments; auth + sequence codes blacked out.', jump: { nx: 0.128, ny: 0.309 } },
+    { t: 'Receipt #2 — Fresh', x: 'Top-middle strips: Fresh grocery fragments (LOC / $ / ILK line items).', jump: { nx: 0.556, ny: 0.199 } },
+    { t: "Receipt #3 — Cravin' Crabs", x: 'Top-right receipt: St. Thomas address fragments, invoice / transaction # blocks, Pi[e…]/LES menu fragments.', jump: { nx: 0.804, ny: 0.250 } },
+    { t: 'Receipt #4 — The Fruit Bowl', x: 'Bottom-right receipt: UB/sa… fragments and an **[REDACTED: payment auth/sequence code]** black box.', jump: { nx: 0.747, ny: 0.738 } },
+    { t: 'Back side', x: 'Visually blank thermal receipt backs.', jump: { back: true } },
+  ],
+  fbi_p16_c00: [
+    { t: 'Printer identity', x: 'EPSONC3438 printer model fragment with WORKGROUP / USBSTORAGE / Read Only share settings.', jump: { anchor: 0 } },
+    { t: 'Network config', x: '192.168 RFC-1918 LAN addresses, /ipp/print queue, http/https endpoints and fe80::9… link-local fragment.', jump: { anchor: 1 } },
+    { t: 'DOJ redaction', x: 'Public WAN IP prefix black-boxed (2 redactions; RFC-1918 kept visible).', jump: { anchor: 3 } },
+    { t: 'Back side', x: 'Mostly blank paper; one back strip carries a fragment plus a small solid black marker smudge at its bottom.', jump: { back: true } },
+  ],
+  fbi_p17_c00: [
+    { t: 'Status sheet', x: 'Epson Wi-Fi Direct / Cloud / TCP-IP status sheet — inverted left fragments and upright right fragments (Di…ect / nnec…ne…t).', jump: { anchor: 0 } },
+    { t: 'Cold audit', x: 'Isolated cold audit verified zero PII on this panel (0 redactions); one duplicate-placement veto (strip 6715) applied upstream.', jump: { anchor: 1 } },
+    { t: 'Back side', x: 'Visually blank paper backs; minor black tip artifact at the bottom edge of one upper-right-middle back strip.', jump: { back: true } },
+  ],
+  fbi_p33_c00: [
+    { t: 'Back: AA 1943 (Miami → Charlotte)', x: 'Unphotographed American Airlines AA 1943 Miami → Charlotte itinerary — 10:56 AM → 01:51 PM, 2 Hr 55 Min, Boeing 737-800, Economy Class, Non-stop, AMERICAN EXPRESS. Never captured in the FBI\'s single-sided photos.', jump: { anchor: 0, back: true, z: 3.2 } },
+    { t: 'Front: OFAC / Travel to Cuba', x: 'Amex Fine Hotels & Resorts / Cuba compliance text — Travel to Cuba, Treasury w.treas…ury…, Part 515…, lodging / property declarations.', jump: { anchor: 1 } },
+    { t: 'Back: DOJ redacted locators', x: 'Booking locator & account-code fragments black-boxed (3 redactions, booking_locator_and_account_code_fragments).', jump: { anchor: 2, back: true } },
+  ],
+  fbi_p22_c00: [
+    { t: '$1,848.25 Groceries withdrawal', x: 'Ledger strip with $1,848.25 amount, TUTU merchant column and Groceries category line.', jump: { anchor: 0 } },
+    { t: 'Date / Charged To ($144.12)', x: '"Amount Withdrawn  Charged To" + Date column headers and the $144.12 secondary amount; recipient name redacted (2 redactions).', jump: { anchor: 1 } },
+    { t: 'Back side', x: 'Visually blank backs; 82.4% of the 18 certified strips carry back-ink (v8.1 ejected 5 extraneous strips).', jump: { back: true } },
+  ],
+  fbi_p54_c00: [
+    { t: 'Front fragments', x: 'Top-left 4[…] / h[…] / -[…] and bottom-left ee / o handwritten fragments — employee roster names & phone column redacted (2 redactions).', jump: { anchor: 0 } },
+    { t: 'Back side', x: 'Visually blank paper backs.', jump: { back: true } },
+  ],
+  fbi_p64_c00: [
+    { t: 'Expedia confirmation', x: 'Expedia logo + trip-confirmation layout with Tu…/To… fragments and email-column characters (m / @ / i@).', jump: { anchor: 0 } },
+    { t: 'DOJ redaction', x: 'FBI redaction zone + third-party email column black-boxed (4 redactions).', jump: { anchor: 1 } },
+    { t: 'Back side', x: 'Visually blank paper backs.', jump: { back: true } },
+  ],
+  fbi_p76_c00: [
+    { t: 'Shipping labels', x: 'Shipping / address label fragments (Sh…, Ad…, TI…/LL…, bir…/Da…) — recipient name & street address blacked out (3 redactions).', jump: { anchor: 0 } },
+    { t: 'Back side', x: 'Visually blank paper backs.', jump: { back: true } },
+  ],
+};
+
 function openBlockLB(code) {
   const b = CERTIFIED_BLOCKS.find(x => x.code === code);
   if (!b) return;
-  const face = (b.has_back && state.face[b.code] === 'back') ? 'BACK' : 'FRONT';
-  const lbImg = document.getElementById('lb-img');
-  const lbWrap = document.getElementById('lb-img-wrap');
-  lbWrap.classList.remove('fit-mode');
-  lbImg.onload = () => { if (lbImg.naturalWidth) lbImg.style.width = (lbImg.naturalWidth * 3) + 'px'; };
-  lbImg.src = getImgPath(b);
+  LB.kind = 'v7'; LB.pid = null; LB.img = null;
+  document.getElementById('lb').classList.add('open');
+  document.getElementById('lb-badge').textContent = b.code;
+  document.getElementById('lb-tierchip').textContent = b.kind === 'text' ? 'READABLE TEXT' : 'VISUAL';
+  document.getElementById('lb-title').textContent = b.label;
+  document.getElementById('lb-strips').textContent = b.strips + ' strips · ' + b.seams + ' seams';
+  document.getElementById('lb-prev').style.display = 'none';
+  document.getElementById('lb-next').style.display = 'none';
+  document.getElementById('lb-seg').style.display = 'none';
+  document.getElementById('lb-fobadge').classList.remove('on');
+  document.getElementById('lb-overlay-img').style.display = 'none';
+  document.getElementById('lb-redacted-notice').style.display = 'none';
   const oriNote = b.rotated_180_upright
     ? '180° rotated upright-locked (verified orientation)'
     : 'Native upright-locked (verified orientation)';
-  document.getElementById('lb-info').innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-      <span class="code-badge">${esc(b.code)}</span>
-      <span class="chip ${b.kind === 'text' ? 'text' : 'visual'}">${b.kind === 'text' ? 'READABLE TEXT' : 'VISUAL / PHOTO'}</span>
-      <span class="chip">${b.strips} strips · ${b.seams} seams</span>
-      ${b.has_back ? `<span class="chip dual">DUAL-SIDED · VIEWING ${face}</span>` : ''}
-    </div>
-    <h2 style="margin:0 0 8px;font-size:20px;line-height:1.25;">${esc(b.label)}</h2>
-    <div class="lb-meta-row"><strong>Doc Type:</strong> ${esc(b.doc_type)}</div>
+  document.getElementById('lb-side').innerHTML = `
+    <h4>Block Metadata</h4>
+    <div class="lb-meta-row"><strong>Code:</strong> ${esc(b.code)} · <strong>Kind:</strong> ${esc(b.kind)}</div>
     <div class="lb-meta-row"><strong>Piece IDs:</strong> [${b.piece_ids.join(', ')}]</div>
-    <div class="lb-meta-row"><strong>Orientation Lock:</strong> ${esc(oriNote)}</div>
+    <div class="lb-meta-row"><strong>Orientation:</strong> ${esc(oriNote)}</div>
     <div class="lb-meta-row"><strong>Mean LR Cost:</strong> ${b.mean_lr_cost}</div>
     <div class="lb-meta-row"><strong>Visual QA:</strong> ${esc(b.qa_reason)}</div>
-    ${b.ocr_text ? `<div style="margin-top:12px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Verbatim OCR / Text</div><pre class="ocr-pre" style="max-height:220px;">${esc(b.ocr_text)}</pre></div>` : ''}
-    ${b.has_back ? `<div style="margin-top:14px;"><button class="btn primary" onclick="state.face['${b.code}']=state.face['${b.code}']==='back'?'front':'back';openBlockLB('${b.code}');render();">Flip Front / Back</button></div>` : ''}
-    <div style="margin-top:12px;font-size:12px;color:var(--muted);">Displayed at crisp 3× scale (click image to toggle fit/3×). Press Esc to close.</div>
+    ${b.ocr_text ? `<h4>Verbatim OCR / Text</h4><pre class="ocr-pre" style="max-height:260px;">${esc(b.ocr_text)}</pre>` : ''}
+    <h4>Keyboard</h4>
+    <div class="kbd-note">Esc close · +/− zoom · 0 fit · wheel zoom to cursor · drag to pan · dbl-click fit ↔ 240%</div>
   `;
-  document.getElementById('lb').classList.add('open');
+  LB.img = { front: getImgPath(b), back: b.back_file ? 'panels/v7_certified/' + b.back_file : '', fbi: '', clean: '', compare: '', fbi_redacted: false };
+  lbMode('front');
 }
 
 function openRawLB(src, title) {
-  const lbImg = document.getElementById('lb-img');
-  const lbWrap = document.getElementById('lb-img-wrap');
-  lbWrap.classList.remove('fit-mode');
-  lbImg.onload = () => { if (lbImg.naturalWidth) lbImg.style.width = (lbImg.naturalWidth * 3) + 'px'; };
-  lbImg.src = src;
-  document.getElementById('lb-info').innerHTML = `
-    <span class="code-badge">AUDIT CROP</span>
-    <h2 style="margin:10px 0 8px;font-size:19px;">${esc(title)}</h2>
-    <p style="font-size:13.5px;color:var(--ink-2);">System 1 dual-sided <code>FRONT | BACK</code> seam classification crop from <code>gemini-decision-2</code>.</p>
-  `;
+  LB.kind = 'raw'; LB.pid = null;
   document.getElementById('lb').classList.add('open');
+  document.getElementById('lb-badge').textContent = 'AUDIT CROP';
+  document.getElementById('lb-tierchip').textContent = 'CROP';
+  document.getElementById('lb-title').textContent = title;
+  document.getElementById('lb-strips').textContent = '';
+  document.getElementById('lb-prev').style.display = 'none';
+  document.getElementById('lb-next').style.display = 'none';
+  document.getElementById('lb-seg').style.display = 'none';
+  document.getElementById('lb-fobadge').classList.remove('on');
+  document.getElementById('lb-overlay-img').style.display = 'none';
+  document.getElementById('lb-redacted-notice').style.display = 'none';
+  document.getElementById('lb-side').innerHTML = `
+    <h4>Audit Crop</h4>
+    <div class="lb-meta-row">System 1 dual-sided FRONT | BACK seam classification crop from gemini-decision-2.</div>
+    <h4>Keyboard</h4>
+    <div class="kbd-note">Esc close · +/− zoom · 0 fit · wheel zoom to cursor · drag to pan · dbl-click fit ↔ 240%</div>
+  `;
+  LB.img = { front: src, back: '', fbi: '', clean: '', compare: '', fbi_redacted: false };
+  lbMode('front');
 }
 
 function closeLB() {
   document.getElementById('lb').classList.remove('open');
+  lbLayer().classList.remove('anim');
+  LB.loaded = false;
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+(function initLBInteractions() {
+  const st = lbStage();
+  st.addEventListener('wheel', e => { e.preventDefault(); lbWheelZoom(e.clientX, e.clientY, e.deltaY < 0 ? 1.18 : 1 / 1.18); }, { passive: false });
+  let dragging = false, sx = 0, sy = 0, tx0 = 0, ty0 = 0;
+  st.addEventListener('pointerdown', e => {
+    if (e.target.closest('.lb-toolbar, .lb-fobadge, .side-toggle')) return;
+    dragging = true; sx = e.clientX; sy = e.clientY; tx0 = LB.tx; ty0 = LB.ty;
+    lbLayer().classList.remove('anim');
+    st.classList.add('dragging');
+    st.setPointerCapture(e.pointerId);
+  });
+  st.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    LB.tx = tx0 + (e.clientX - sx);
+    LB.ty = ty0 + (e.clientY - sy);
+    lbApply();
+  });
+  const endDrag = e => { if (!dragging) return; dragging = false; st.classList.remove('dragging'); try { st.releasePointerCapture(e.pointerId); } catch (_) {} };
+  st.addEventListener('pointerup', endDrag);
+  st.addEventListener('pointercancel', endDrag);
+  st.addEventListener('dblclick', e => {
+    if (!LB.loaded) return;
+    if (Math.abs(LB.zoom - 2.4) < 0.01) { lbFit(); return; }
+    const r = st.getBoundingClientRect();
+    const cx = e.clientX - r.left, cy = e.clientY - r.top;
+    const z = 2.4;
+    LB.tx = cx - (cx - LB.tx) * (z / LB.zoom);
+    LB.ty = cy - (cy - LB.ty) * (z / LB.zoom);
+    LB.zoom = z;
+    lbApply();
+  });
+})();
+
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  if (e.key === 'Escape') { closeLB(); return; }
+  if (inField) return;
+  if (e.key === '+' || e.key === '=') { lbZoomStep(1); e.preventDefault(); }
+  else if (e.key === '-') { lbZoomStep(-1); e.preventDefault(); }
+  else if (e.key === '0') { lbFit(); }
+  else if (e.key === '1' && LB.kind === 'v8') { lbMode('front'); }
+  else if (e.key === '2' && LB.kind === 'v8') { lbMode('back'); }
+  else if (e.key === '3' && LB.kind === 'v8') { lbMode('fbi'); }
+  else if (e.key === '4' && LB.kind === 'v8') { lbMode('compare'); }
+  else if (e.key === 'ArrowLeft') { lbPanelNav(-1); }
+  else if (e.key === 'ArrowRight') { lbPanelNav(1); }
+});
 
 const SHEET_TITLES = {
   A: ['Sheet A — Amazon Orders & URLs', 'B&W Amazon order headers, color Amazon order headers, and Amazon print URL lines'],
@@ -717,7 +1248,7 @@ document.getElementById('search-input').addEventListener('input', e => {
 
 render();
 renderV75();
-const V8 = {"summary": {"certified_strips": 304, "panels": 13, "tier1": {"panels": 5, "strips": 256}, "tier2": {"panels": 4, "strips": 41}, "tier3": {"panels": 4, "strips": 7}, "dead_unassembled_trays_excluded": 4, "cold_audit_vetoes_applied": 5, "v7_overlap": 1, "v75_overlap": 1, "net_new_v8_strips": 302, "leaked_pii_count": 0}, "cold_audit": {"auditor": "gemini-4-hydrogen-cold-isolated", "vetoes_applied": 5, "downgraded_panels": ["fbi_p75_c00"]}, "excluded_dead_panels": ["fbi_p05_c00", "fbi_p07_c00", "fbi_p20_c00", "fbi_p21_c00"], "panels": [{"pid": "fbi_p06_c00", "tier": 1, "strips": 104, "angles": "0\u00b0", "dual": "90.4%", "med": 0.7641, "verdict": "CONFIRM_TIER1", "red": 1, "cat": "workstation_username", "clean": "panels/v8_redacted/fbi_p06_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p06_c00/page_compare.png", "vf": "3.00 FC | CALABAZA[...] | 3.99 FC | 8.99 F | 2.69 FC | SALAD[...] | GREEN LEA[...] | GREEN SKI[...] | PRODUCE | 0.48 FC | SUGAR | 2.89[...] | 3 @ $1.0[...] | GREEN SKIN AVOCADO[...] | 3.35 LB @ $2.49[...] | 69.23[...] | 3.42 LB | TRAFFIC LIGHT[...] | FARM ULTRA THIN HONEY[...] | FARM LARGE EGGS[...] | GREEN LEAF LETT[...] | 4/3.49[...] | 39 @ $1.0[...] | EARTHBAL OLIVE[...] | LKK OYSTER FLAVORED SAU[...] | PANE TURANO | AL OLIVE OIL OLIVE | 2 @ $7.99 | CHICKEN[...] | 2 @ $2.79 | GREEN BANANAS | HILL FARM LARGE[...] | ORGANIC MILK[...] | LARGE NAVEL[...] | 4 @ 4/3.49 | LOOSE TOMATOES | 1.43 LB[...] | 96.29[...] | @ $5.99 | FL NA ORIG OJ NO PULP | FLORIDA CRYSTAL SU[...] | EL SEMBRAD[...] | F/EXP BABY SPINACH | KIWI FRUIT | 4 LB @ $2.69/LB[...] | 2.43 LB @ $7.99 @ $25.10[...] | LOOSE TOMATOES | ORGANIC MILK[...] | KELLOGG'S SPECIAL RED BER[...] | BANANAS | CALABAZA PUMPKIN | CHICKEN THIGH & DRUMSTICK | WHOLE CUT UP CHICKEN | CASH | CHANGE | 07/26/19 05:17[...] | BONELESS CHUCK[...] | TOMATO SAUCE | Item Count[...] | RIPE BANANAS | PRODUCE | Cashier[...] | BABY SPINACH | TOTAL | Thank You For[...] | CHUCK CALIFORNIA[...] | EL SEMBRADOR MIXE[...] | BLACK[...] | RED BELL PEPPERS | BONELESS | 3.59 FC | PRODUCE | 3.27 FC | CHOBANI GREEK[...] | LARGE NAVEL ORA[...] | Receipt | WESSON VEGETABLE OIL | CHICKEN THIGH & DR[...] | CHANGE | WHOLE MUSHRO[...] | USVI | ORGANIC PANCAKE[...] | AUNT JEMIMA ORIGINAL[...] | HORIZON O[...] | [REDACTED] | RED BELL PEPPERS | ORGANIC LIGHT PEPPERS | 0.59 | E OIL OLIVE 15.98 | 4605 Tutu Par | k Mall Ste 200 St. Thomas | Thank You For Shopp[...] | MIXED VEG | YOGURT VP 3.27 | WHOLE CUT[...] | CASH | M TOMATO SAUCE", "vb": "[Visually blank thermal paper strip backs; one tiny dark fleck near center-right strip]", "label": "Grocery Receipt Wall \u2014 PRODUCE / CASH / CHANGE (St. Thomas)"}, {"pid": "fbi_p12_c00", "tier": 1, "strips": 27, "angles": "-8\u00b0 / 0\u00b0", "dual": "77.8%", "med": 0.707, "verdict": "CONFIRM_TIER1", "red": 4, "cat": "payment_auth_sequence_code", "clean": "panels/v8_redacted/fbi_p12_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p12_c00/page_compare.png", "vf": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [...]D[...]ATE[...] / [...]S[...]EQU[...] / [...]AU[...]TH[...] | [...]02[...] A[...] / [...]MA[...]Y 3[...] / [...]00[...]298[...] / [...]014[...]48[...] | [...]Th[...]", "vb": "[Visually blank thermal receipt backs]", "label": "Three Receipts \u2014 merchant names & dates preserved, auth codes blacked out"}, {"pid": "fbi_p15_c00", "tier": 3, "strips": 1, "angles": "0\u00b0", "dual": "100%", "med": 0.7991, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "clean": "panels/v8_redacted/fbi_p15_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p15_c00/page_compare.png", "vf": "", "vb": "", "label": "Anchor Cluster (unreviewed Tier 3)"}, {"pid": "fbi_p16_c00", "tier": 1, "strips": 55, "angles": "0\u00b0", "dual": "78.2%", "med": 0.7025, "verdict": "CONFIRM_TIER1", "red": 2, "cat": "public_wan_ip_prefix", "clean": "panels/v8_redacted/fbi_p16_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p16_c00/page_compare.png", "vf": "[REDACTED].[...] | ai[...]eri[...] | t>[...] | Ad[...] | Print[...] | b[...]e[...] | /[...]1,[...] | ipp | /ipp/pri[...]nt | n/pr[...]t | tt[...] | Enab[...] | None | 2[...] | NONE | Enable | Disable | None | fe80::9[...] | Disable | None | sable | SONC3[...] | nual | able | SON[...] | Enable | Not Allowed | http://192.16[...] | https://192.1[...] | http://192.16[...] | https://192.1[...] | Enable | EPSONC3[...] | C3438[...] | GROUP[...] | TORAGE[...] | Only[...] | 30[...] [sec] | Disable | UX[...] Y([...] | mail[...] | acs[...] | c[...]", "vb": "ut (top-middle strip idx=892); remainder visually blank paper except small solid black rectangular ink/marker smudge at bottom of one left-side back strip (near front x=482-498, y=356-491)", "label": "Epson Printer Status Sheet Fragments (EPSONC3 / GROUP / RFC-1918)"}, {"pid": "fbi_p17_c00", "tier": 1, "strips": 41, "angles": "0\u00b0", "dual": "73.2%", "med": 0.7881, "verdict": "CONFIRM_TIER1", "red": 0, "cat": "none", "clean": "panels/v8_redacted/fbi_p17_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p17_c00/page_compare.png", "vf": "Left/inverted fragments: H[...] | HH | l[...]ec[...] | nk | f:[...] | .1 / 9. / 1: / .1[...] | NS / tx[...] | D:[...] | :f | s: | M / M | TP | :6 / 0: / 31 / 63 | Te[...] | ep | C[...] / AF[...] | J / e / la / 01 | HH | 1 / 10 | t:[...] / HH | rt / HH | fi[...] | ted | ca | th. Right upright fragments: un[...]c[...]t[...] | ir[...]ct)[...] | Di[...]ect | or[...]og[...]g[...]HH[...] | nnec[...]ne[...]t | [...]ud / bu[...]d | HH 2[...]", "vb": "[Visually blank paper backs; minor black tip artifact at bottom edge of one upper-right-middle back strip]", "label": "Epson Wi-Fi Direct / Cloud / TCP-IP Status Sheet \u2014 zero PII"}, {"pid": "fbi_p22_c00", "tier": 2, "strips": 22, "angles": "0\u00b0", "dual": "86.4%", "med": 0.7303, "verdict": "CONFIRM_TIER2", "red": 2, "cat": "recipient_name", "clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png", "vf": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | TCXQDE.CFX [inverted] | [...]C:\\W[...] | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...] | C:[...] | C:\\WINDOWS\\[...]", "vb": "ADDIT. [inverted, idx=9146]; remainder visually blank", "label": "Groceries Withdrawal Ledger ($1,848.25 / $144.12) \u2014 recipient name blacked out"}, {"pid": "fbi_p33_c00", "tier": 1, "strips": 29, "angles": "+6\u00b0", "dual": "93.1%", "med": 0.6961, "verdict": "CONFIRM_TIER1", "red": 3, "cat": "booking_locator_and_account_code_fragments", "clean": "panels/v8_redacted/fbi_p33_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p33_c00/page_compare.png", "vf": "[...]N R[...] / [...]R F[...] / [...]OR[...] / [...]ITH[...] / [...]N T[...] | [...]ON[...] / [...]DIR[...] | [...]TS / [...]GHT / [...]FO[...] | Tra[...] | [...]NE[...] / [...]TS[...] | [...]RE[...] / [...]eive) ac[...] | [...]operty, / [...]ion[...]d[...] / [...]s.co[...] | [...]d a[...] / [...]vel[...] / [...]Trav[...] | [...]eran[...] / [...]scri[...] / [...]tho[...] / [...]ubs[...] | [...]e su[...] / [...]g a[...] / [...]nita[...] / [...]ries[...] | [...]ct to[...] / [...]y lodg[...] / [...]on, all[...] / [...]or affili[...] / [...]d to, da[...] | [...]d in[...] / [...]any[...] / [...]entr[...] | [...]are[...] / [...]up[...] / [...]lidi[...] | [...]hs s[...] / [...]mod[...] / [...]e fe[...] / [...]* )[...] | [...]by[...] / [...]ans[...] / [...]mp[...] / [...]orih[...] / [...]plic[...] | [...]ible / [...]law. A[...] / [...]spon[...] | [...]Cu[...] / [...]ervi[...] / [...]ve o[...] / [...]and[...] | [...]rm[...] / [...]com[...] / [...]pres[...] / [...]dvi[...] / [...]u m[...] | [...]d co[...] / [...]ns c[...] / [...]rave[...] / [...]hat[...] / [...]ish[...] | [...]ons[...] / [...]taine[...] / [...]Relate[...] / [...]ertain[...] / [...]to inqu[...] | [...]ravel to[...] / [...]f the c[...] / [...]w.treas[...]ury[...] / [...]a fu[...]ll s[...] / [...]c or[...] | [...]Cu[...] / [...]teg[...] | [...]tho[...] / [...]eas[...] / [...]urn[...] / [...]cti[...] | [...]nder th[...] / [...]Part 515[...] / [...]de[...] / [...]anc[...] / [...]tio[...] / [...]prog[...] | [...]the[...] / [...]cate[...] / [...]voi[...]", "vb": "Top-right: [...]ted / [...]this[...] | [...]38:2[...] / [...]elo[...] | [...]e / [...].55[...] / [...]7 / [...]lec[...] | [...]M[...] / [...]60[...] / [...]3JU[...] | [...]03-6[...] | [...]n O[...] / [...]t AA[...]. Middle-left: S[...]PVIL[...] | A[...]eric[...] Air[...] | AA 1943 | Mi[...]i, | C[...]arlott[...]nal | 10:56 A[...] | 01:51 P[...] | M[...] Econ[...] Cla[...] | [...]rna[...] / [...]g A[...] | [...]c 19[...] | [...]onfi[...] / [...]tim[...] / [...]quip[...] / [...]al / [...]mb[...] / [...]gga[...] | [...]t Hr[...] 5 M[...] / [...]oei[...] 737[...]00 | [...]ood[...]Bev/P[...] | [...]on-stop | [...]L per adu[...]. Bottom-left: [...]ati[...] | [...]CH[...]OO[...] | [...]N E[...]XPRE[...] | [...]na[...]es[...] sa[...]ge[...] | [...]GE[...] CANCE[...] OF [...]KE[...]T MAY [...] | [...]EA[...]N FAR[...] [...]IR[...] [...]POS[...]ED [...]PEN[...] | [...]CO[...]RM [...]O[...] [...]S W[...] [...]E A[...]RLINE [...] | [...]ULE[...] [...]AY [...]CH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]FL[...]GH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]ON[...]", "label": "Amex Fine Hotels & Resorts / Cuba OFAC front; AA 1943 Miami \u2192 Charlotte back"}, {"pid": "fbi_p34_c00", "tier": 3, "strips": 2, "angles": "-8\u00b0 / +8\u00b0", "dual": "100%", "med": 0.7291, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "clean": "panels/v8_redacted/fbi_p34_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p34_c00/page_compare.png", "vf": "", "vb": "", "label": "Anchor Cluster (Cold-Audit downgraded Tier 3)"}, {"pid": "fbi_p43_c00", "tier": 3, "strips": 2, "angles": "0\u00b0", "dual": "50%", "med": 0.8211, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "clean": "panels/v8_redacted/fbi_p43_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p43_c00/page_compare.png", "vf": "", "vb": "", "label": "Anchor Cluster (Cold-Audit downgraded Tier 3)"}, {"pid": "fbi_p54_c00", "tier": 2, "strips": 4, "angles": "0\u00b0", "dual": "100%", "med": 0.7222, "verdict": "CONFIRM_TIER2", "red": 2, "cat": "employee_roster_names_and_phones", "clean": "panels/v8_redacted/fbi_p54_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p54_c00/page_compare.png", "vf": "Top-left: 4[...] | h[...] / -[...] | Bottom-left: ee | o", "vb": "[Visually blank paper backs]", "label": "Handwritten Contact Fragments \u2014 employee roster & phone column redacted"}, {"pid": "fbi_p64_c00", "tier": 2, "strips": 9, "angles": "0\u00b0", "dual": "88.9%", "med": 0.7981, "verdict": "CONFIRM_TIER2", "red": 4, "cat": "fbi_redaction_zone_and_third_party_email_column", "clean": "panels/v8_redacted/fbi_p64_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png", "vf": "m / @ / i@ | in / 8: / ya / l.c | or / 5:4 / oo / m, / il | [Expedia logo] / Th | See[...] / [...]e[...] / u[...] / [...]e y[...] | Ex[...] / Ex[...] / Tu[...] / To[...] | e[...]", "vb": "[Visually blank paper backs]", "label": "Expedia Trip Confirmation \u2014 third-party email column black-boxed"}, {"pid": "fbi_p75_c00", "tier": 3, "strips": 2, "angles": "0\u00b0", "dual": "6 back", "med": 0.7847, "verdict": "DOWNGRADE", "red": 0, "cat": "none", "clean": "panels/v8_redacted/fbi_p75_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p75_c00/page_compare.png", "vf": "[...]e[...] (off-page idx=7860) | e | [...]a[...] | A | .1 / 0 / 1", "vb": "[REDACTED][...] (vertical on idx=7860) | [...]Taki[...] / [...]th re[...] (below red rule)", "label": "Anchor Cluster \u2014 4 \u00d7 -6\u00b0 strips downgraded by Cold Audit (Tier 3)"}, {"pid": "fbi_p76_c00", "tier": 2, "strips": 6, "angles": "0\u00b0", "dual": "100%", "med": 0.7147, "verdict": "CONFIRM_TIER2", "red": 3, "cat": "recipient_name_and_street_address", "clean": "panels/v8_redacted/fbi_p76_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png", "vf": "be[...] / S[...] / Sh[...] | mil[...] / w[...] / Ad[...] / TI[...] / LL[...] / H,[...] | ns[...] / : F[...] / oy:[...] / tio[...] | EL[...] / B[...] / d [...] / bir[...] / Da[...] | e ^[...] / re[...] / A [...] / W[...] / FL[...] | re[...] / NA[...] / leer[...]", "vb": "[Visually blank paper backs]", "label": "Shipping / Address Labels \u2014 recipient name & street address blacked out"}]};
+const V8 = {"summary": {"certified_strips": 299, "panels": 13, "tier1": {"panels": 5, "strips": 256}, "tier2": {"panels": 4, "strips": 36}, "tier3": {"panels": 4, "strips": 7}, "dead_unassembled_trays_excluded": 4, "cold_audit_vetoes_applied": 5, "v7_overlap": 1, "v75_overlap": 1, "net_new_v8_strips": 297, "leaked_pii_count": 0}, "redaction_summary": {"panels_redacted": 9, "total_redaction_boxes": 25, "fbi_redaction_zones_enforced": 1, "pii_zones_redacted": 8, "leaked_pii_count": 0, "manifest": "redaction_manifest.json"}, "cold_audit": {"auditor": "gemini-4-hydrogen-cold-isolated", "vetoes_applied": 5, "downgraded_panels": ["fbi_p75_c00"]}, "excluded_dead_panels": ["fbi_p05_c00", "fbi_p07_c00", "fbi_p20_c00", "fbi_p21_c00"], "panels": [{"pid": "fbi_p06_c00", "tier": 1, "strips": 104, "angles": "0\u00b0", "dual_pct": 90.4, "dual_strips": 94, "dual_ink_pct": null, "med": 0.7641, "verdict": "CONFIRM_TIER1", "red": 1, "cat": "workstation_username", "front": "panels/v8_redacted/fbi_p06_c00/front.png", "back": "panels/v8_redacted/fbi_p06_c00/back.png", "fbi": "panels/v8_redacted/fbi_p06_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p06_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p06_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1360, 1200], "vf": "3.00 FC | CALABAZA[...] | 3.99 FC | 8.99 F | 2.69 FC | SALAD[...] | GREEN LEA[...] | GREEN SKI[...] | PRODUCE | 0.48 FC | SUGAR | 2.89[...] | 3 @ $1.0[...] | GREEN SKIN AVOCADO[...] | 3.35 LB @ $2.49[...] | 69.23[...] | 3.42 LB | TRAFFIC LIGHT[...] | FARM ULTRA THIN HONEY[...] | FARM LARGE EGGS[...] | GREEN LEAF LETT[...] | 4/3.49[...] | 39 @ $1.0[...] | EARTHBAL OLIVE[...] | LKK OYSTER FLAVORED SAU[...] | PANE TURANO | AL OLIVE OIL OLIVE | 2 @ $7.99 | CHICKEN[...] | 2 @ $2.79 | GREEN BANANAS | HILL FARM LARGE[...] | ORGANIC MILK[...] | LARGE NAVEL[...] | 4 @ 4/3.49 | LOOSE TOMATOES | 1.43 LB[...] | 96.29[...] | @ $5.99 | FL NA ORIG OJ NO PULP | FLORIDA CRYSTAL SU[...] | EL SEMBRAD[...] | F/EXP BABY SPINACH | KIWI FRUIT | 4 LB @ $2.69/LB[...] | 2.43 LB @ $7.99 @ $25.10[...] | LOOSE TOMATOES | ORGANIC MILK[...] | KELLOGG'S SPECIAL RED BER[...] | BANANAS | CALABAZA PUMPKIN | CHICKEN THIGH & DRUMSTICK | WHOLE CUT UP CHICKEN | CASH | CHANGE | 07/26/19 05:17[...] | BONELESS CHUCK[...] | TOMATO SAUCE | Item Count[...] | RIPE BANANAS | PRODUCE | Cashier[...] | BABY SPINACH | TOTAL | Thank You For[...] | CHUCK CALIFORNIA[...] | EL SEMBRADOR MIXE[...] | BLACK[...] | RED BELL PEPPERS | BONELESS | 3.59 FC | PRODUCE | 3.27 FC | CHOBANI GREEK[...] | LARGE NAVEL ORA[...] | Receipt | WESSON VEGETABLE OIL | CHICKEN THIGH & DR[...] | CHANGE | WHOLE MUSHRO[...] | USVI | ORGANIC PANCAKE[...] | AUNT JEMIMA ORIGINAL[...] | HORIZON O[...] | [REDACTED] | RED BELL PEPPERS | ORGANIC LIGHT PEPPERS | 0.59 | E OIL OLIVE 15.98 | 4605 Tutu Par | k Mall Ste 200 St. Thomas | Thank You For Shopp[...] | MIXED VEG | YOGURT VP 3.27 | WHOLE CUT[...] | CASH | M TOMATO SAUCE", "vb": "[Visually blank thermal paper strip backs; one tiny dark fleck near center-right strip]", "short": "Grocery receipt wall \u2014 104 strips incl. header \"07/26/19 05:17\", \"4605 Tutu Park Mall Ste 200\", AUNT JEMIMA / KELLOGG'S produce run (St. Thomas, USVI). 1 workstation-login fragment redacted.", "hot": {"crop": {"x0": 0, "y0": 0, "w": 1360, "h": 1200}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 1963, "front": {"nx": 0.5118, "ny": 0.0292}, "back": {"nx": 0.4882, "ny": 0.0292}}, {"piece_idx": 6794, "front": {"nx": 0.7132, "ny": 0.0292}, "back": {"nx": 0.2868, "ny": 0.0292}}, {"piece_idx": 9108, "front": {"nx": 0.1022, "ny": 0.0308}, "back": {"nx": 0.8978, "ny": 0.0308}}, {"piece_idx": 1664, "front": {"nx": 0.0993, "ny": 0.0558}, "back": {"nx": 0.9007, "ny": 0.0558}}, {"piece_idx": 7305, "front": {"nx": 0.3007, "ny": 0.0558}, "back": {"nx": 0.6993, "ny": 0.0558}}, {"piece_idx": 76, "front": {"nx": 0.861, "ny": 0.0558}, "back": {"nx": 0.139, "ny": 0.0558}}, {"piece_idx": 3994, "front": {"nx": 0.5015, "ny": 0.0567}, "back": {"nx": 0.4985, "ny": 0.0567}}, {"piece_idx": 722, "front": {"nx": 0.6824, "ny": 0.0575}, "back": {"nx": 0.3176, "ny": 0.0575}}, {"piece_idx": 2563, "front": {"nx": 0.3074, "ny": 0.0817}, "back": {"nx": 0.6926, "ny": 0.0817}}, {"piece_idx": 1378, "front": {"nx": 0.5088, "ny": 0.0808}, "back": {"nx": 0.4912, "ny": 0.0808}}, {"piece_idx": 4930, "front": {"nx": 0.1066, "ny": 0.0825}, "back": {"nx": 0.8934, "ny": 0.0825}}, {"piece_idx": 6965, "front": {"nx": 0.7081, "ny": 0.0825}, "back": {"nx": 0.2919, "ny": 0.0825}}, {"piece_idx": 8386, "front": {"nx": 0.1015, "ny": 0.1092}, "back": {"nx": 0.8985, "ny": 0.1092}}, {"piece_idx": 1855, "front": {"nx": 0.7059, "ny": 0.1092}, "back": {"nx": 0.2941, "ny": 0.1092}}, {"piece_idx": 7304, "front": {"nx": 0.5074, "ny": 0.1108}, "back": {"nx": 0.4926, "ny": 0.1108}}, {"piece_idx": 6971, "front": {"nx": 0.0993, "ny": 0.1358}, "back": {"nx": 0.9007, "ny": 0.1358}}, {"piece_idx": 6780, "front": {"nx": 0.2985, "ny": 0.1358}, "back": {"nx": 0.7015, "ny": 0.1358}}, {"piece_idx": 6340, "front": {"nx": 0.7029, "ny": 0.1375}, "back": {"nx": 0.2971, "ny": 0.1375}}, {"piece_idx": 430, "front": {"nx": 0.3, "ny": 0.1625}, "back": {"nx": 0.7, "ny": 0.1625}}, {"piece_idx": 6984, "front": {"nx": 0.7007, "ny": 0.1642}, "back": {"nx": 0.2993, "ny": 0.1642}}, {"piece_idx": 5222, "front": {"nx": 0.1007, "ny": 0.19}, "back": {"nx": 0.8993, "ny": 0.19}}, {"piece_idx": 6983, "front": {"nx": 0.3007, "ny": 0.1908}, "back": {"nx": 0.6993, "ny": 0.1908}}, {"piece_idx": 6136, "front": {"nx": 0.5037, "ny": 0.1908}, "back": {"nx": 0.4963, "ny": 0.1908}}, {"piece_idx": 2261, "front": {"nx": 0.7081, "ny": 0.1925}, "back": {"nx": 0.2919, "ny": 0.1925}}, {"piece_idx": 6719, "front": {"nx": 0.3, "ny": 0.2183}, "back": {"nx": 0.7, "ny": 0.2183}}, {"piece_idx": 1665, "front": {"nx": 0.7037, "ny": 0.2175}, "back": {"nx": 0.2963, "ny": 0.2175}}, {"piece_idx": 674, "front": {"nx": 0.0993, "ny": 0.2183}, "back": {"nx": 0.9007, "ny": 0.2183}}, {"piece_idx": 6776, "front": {"nx": 0.5, "ny": 0.2192}, "back": {"nx": 0.5, "ny": 0.2192}}, {"piece_idx": 675, "front": {"nx": 0.1022, "ny": 0.2458}, "back": {"nx": 0.8978, "ny": 0.2458}}, {"piece_idx": 509, "front": {"nx": 0.3044, "ny": 0.2458}, "back": {"nx": 0.6956, "ny": 0.2458}}, {"piece_idx": 2340, "front": {"nx": 0.5051, "ny": 0.2475}, "back": {"nx": 0.4949, "ny": 0.2475}}, {"piece_idx": 6332, "front": {"nx": 0.7081, "ny": 0.2725}, "back": {"nx": 0.2919, "ny": 0.2725}}, {"piece_idx": 6314, "front": {"nx": 0.1015, "ny": 0.2758}, "back": {"nx": 0.8985, "ny": 0.2758}}, {"piece_idx": 510, "front": {"nx": 0.3022, "ny": 0.2758}, "back": {"nx": 0.6978, "ny": 0.2758}}, {"piece_idx": 6781, "front": {"nx": 0.5044, "ny": 0.3017}, "back": {"nx": 0.4956, "ny": 0.3017}}, {"piece_idx": 8170, "front": {"nx": 0.7088, "ny": 0.3008}, "back": {"nx": 0.2912, "ny": 0.3008}}, {"piece_idx": 6335, "front": {"nx": 0.3029, "ny": 0.3025}, "back": {"nx": 0.6971, "ny": 0.3025}}, {"piece_idx": 6832, "front": {"nx": 0.1007, "ny": 0.3292}, "back": {"nx": 0.8993, "ny": 0.3292}}, {"piece_idx": 7756, "front": {"nx": 0.3007, "ny": 0.33}, "back": {"nx": 0.6993, "ny": 0.33}}, {"piece_idx": 6987, "front": {"nx": 0.4978, "ny": 0.3308}, "back": {"nx": 0.5022, "ny": 0.3308}}, {"piece_idx": 665, "front": {"nx": 0.6926, "ny": 0.33}, "back": {"nx": 0.3074, "ny": 0.33}}, {"piece_idx": 6073, "front": {"nx": 0.8926, "ny": 0.3308}, "back": {"nx": 0.1074, "ny": 0.3308}}, {"piece_idx": 1965, "front": {"nx": 0.1029, "ny": 0.3592}, "back": {"nx": 0.8971, "ny": 0.3592}}, {"piece_idx": 7776, "front": {"nx": 0.7118, "ny": 0.3592}, "back": {"nx": 0.2882, "ny": 0.3592}}, {"piece_idx": 2133, "front": {"nx": 0.3051, "ny": 0.3608}, "back": {"nx": 0.6949, "ny": 0.3608}}, {"piece_idx": 2272, "front": {"nx": 0.5096, "ny": 0.3625}, "back": {"nx": 0.4904, "ny": 0.3625}}, {"piece_idx": 6689, "front": {"nx": 0.5074, "ny": 0.3858}, "back": {"nx": 0.4926, "ny": 0.3858}}, {"piece_idx": 2296, "front": {"nx": 0.3066, "ny": 0.3875}, "back": {"nx": 0.6934, "ny": 0.3875}}, {"piece_idx": 6115, "front": {"nx": 0.1051, "ny": 0.3883}, "back": {"nx": 0.8949, "ny": 0.3883}}, {"piece_idx": 6624, "front": {"nx": 0.7088, "ny": 0.3892}, "back": {"nx": 0.2912, "ny": 0.3892}}, {"piece_idx": 6803, "front": {"nx": 0.1022, "ny": 0.4167}, "back": {"nx": 0.8978, "ny": 0.4167}}, {"piece_idx": 6612, "front": {"nx": 0.3044, "ny": 0.4175}, "back": {"nx": 0.6956, "ny": 0.4175}}, {"piece_idx": 1011, "front": {"nx": 0.5074, "ny": 0.4183}, "back": {"nx": 0.4926, "ny": 0.4183}}, {"piece_idx": 6745, "front": {"nx": 0.2993, "ny": 0.4442}, "back": {"nx": 0.7007, "ny": 0.4442}}, {"piece_idx": 6720, "front": {"nx": 0.1015, "ny": 0.445}, "back": {"nx": 0.8985, "ny": 0.445}}, {"piece_idx": 2716, "front": {"nx": 0.4956, "ny": 0.4483}, "back": {"nx": 0.5044, "ny": 0.4483}}, {"piece_idx": 759, "front": {"nx": 0.6978, "ny": 0.4475}, "back": {"nx": 0.3022, "ny": 0.4475}}, {"piece_idx": 6116, "front": {"nx": 0.1044, "ny": 0.4742}, "back": {"nx": 0.8956, "ny": 0.4742}}, {"piece_idx": 1606, "front": {"nx": 0.3118, "ny": 0.4758}, "back": {"nx": 0.6882, "ny": 0.4758}}, {"piece_idx": 6808, "front": {"nx": 0.7176, "ny": 0.4767}, "back": {"nx": 0.2824, "ny": 0.4767}}, {"piece_idx": 6110, "front": {"nx": 0.2985, "ny": 0.5058}, "back": {"nx": 0.7015, "ny": 0.5058}}, {"piece_idx": 62, "front": {"nx": 0.5007, "ny": 0.5058}, "back": {"nx": 0.4993, "ny": 0.5058}}, {"piece_idx": 6977, "front": {"nx": 0.7007, "ny": 0.5067}, "back": {"nx": 0.2993, "ny": 0.5067}}, {"piece_idx": 9115, "front": {"nx": 0.7118, "ny": 0.5342}, "back": {"nx": 0.2882, "ny": 0.5342}}, {"piece_idx": 2109, "front": {"nx": 0.1022, "ny": 0.5375}, "back": {"nx": 0.8978, "ny": 0.5375}}, {"piece_idx": 6975, "front": {"nx": 0.5118, "ny": 0.5375}, "back": {"nx": 0.4882, "ny": 0.5375}}, {"piece_idx": 6787, "front": {"nx": 0.1022, "ny": 0.5667}, "back": {"nx": 0.8978, "ny": 0.5667}}, {"piece_idx": 6771, "front": {"nx": 0.3051, "ny": 0.5658}, "back": {"nx": 0.6949, "ny": 0.5658}}, {"piece_idx": 6966, "front": {"nx": 0.5066, "ny": 0.5658}, "back": {"nx": 0.4934, "ny": 0.5658}}, {"piece_idx": 1910, "front": {"nx": 0.1022, "ny": 0.6}, "back": {"nx": 0.8978, "ny": 0.6}}, {"piece_idx": 8526, "front": {"nx": 0.3037, "ny": 0.6542}, "back": {"nx": 0.6963, "ny": 0.6542}}, {"piece_idx": 7697, "front": {"nx": 0.5044, "ny": 0.6425}, "back": {"nx": 0.4956, "ny": 0.6425}}, {"piece_idx": 669, "front": {"nx": 0.7044, "ny": 0.6442}, "back": {"nx": 0.2956, "ny": 0.6442}}, {"piece_idx": 7698, "front": {"nx": 0.5044, "ny": 0.6725}, "back": {"nx": 0.4956, "ny": 0.6725}}, {"piece_idx": 6383, "front": {"nx": 0.1007, "ny": 0.72}, "back": {"nx": 0.8993, "ny": 0.72}}, {"piece_idx": 7823, "front": {"nx": 0.5044, "ny": 0.7192}, "back": {"nx": 0.4956, "ny": 0.7192}}, {"piece_idx": 6986, "front": {"nx": 0.7044, "ny": 0.7233}, "back": {"nx": 0.2956, "ny": 0.7233}}, {"piece_idx": 6434, "front": {"nx": 0.2007, "ny": 0.7417}, "back": {"nx": 0.7993, "ny": 0.7417}}, {"piece_idx": 1435, "front": {"nx": 0.4081, "ny": 0.7417}, "back": {"nx": 0.5919, "ny": 0.7417}}, {"piece_idx": 2293, "front": {"nx": 0.8279, "ny": 0.7475}, "back": {"nx": 0.1721, "ny": 0.7475}}, {"piece_idx": 6105, "front": {"nx": 0.7485, "ny": 0.775}, "back": {"nx": 0.2515, "ny": 0.775}}, {"piece_idx": 2389, "front": {"nx": 0.175, "ny": 0.7775}, "back": {"nx": 0.825, "ny": 0.7775}}, {"piece_idx": 6072, "front": {"nx": 0.3794, "ny": 0.7775}, "back": {"nx": 0.6206, "ny": 0.7775}}, {"piece_idx": 6878, "front": {"nx": 0.1044, "ny": 0.7992}, "back": {"nx": 0.8956, "ny": 0.7992}}, {"piece_idx": 2317, "front": {"nx": 0.45, "ny": 0.7992}, "back": {"nx": 0.55, "ny": 0.7992}}, {"piece_idx": 6656, "front": {"nx": 0.6757, "ny": 0.8292}, "back": {"nx": 0.3243, "ny": 0.8292}}, {"piece_idx": 6972, "front": {"nx": 0.1779, "ny": 0.8308}, "back": {"nx": 0.8221, "ny": 0.8308}}, {"piece_idx": 6744, "front": {"nx": 0.475, "ny": 0.8308}, "back": {"nx": 0.525, "ny": 0.8308}}, {"piece_idx": 2221, "front": {"nx": 0.1051, "ny": 0.8508}, "back": {"nx": 0.8949, "ny": 0.8508}}, {"piece_idx": 4667, "front": {"nx": 0.3772, "ny": 0.8508}, "back": {"nx": 0.6228, "ny": 0.8508}}, {"piece_idx": 6728, "front": {"nx": 0.7735, "ny": 0.8525}, "back": {"nx": 0.2265, "ny": 0.8525}}, {"piece_idx": 6172, "front": {"nx": 0.1015, "ny": 0.8808}, "back": {"nx": 0.8985, "ny": 0.8808}}, {"piece_idx": 215, "front": {"nx": 0.5, "ny": 0.8825}, "back": {"nx": 0.5, "ny": 0.8825}}, {"piece_idx": 8387, "front": {"nx": 0.6912, "ny": 0.8825}, "back": {"nx": 0.3088, "ny": 0.8825}}, {"piece_idx": 2584, "front": {"nx": 0.2956, "ny": 0.885}, "back": {"nx": 0.7044, "ny": 0.885}}, {"piece_idx": 6049, "front": {"nx": 0.5971, "ny": 0.9042}, "back": {"nx": 0.4029, "ny": 0.9042}}, {"piece_idx": 2024, "front": {"nx": 0.5279, "ny": 0.9358}, "back": {"nx": 0.4721, "ny": 0.9358}}, {"piece_idx": 832, "front": {"nx": 0.2985, "ny": 0.9392}, "back": {"nx": 0.7015, "ny": 0.9392}}, {"piece_idx": 7777, "front": {"nx": 0.1015, "ny": 0.9408}, "back": {"nx": 0.8985, "ny": 0.9408}}, {"piece_idx": 4249, "front": {"nx": 0.5985, "ny": 0.9575}, "back": {"nx": 0.4015, "ny": 0.9575}}, {"piece_idx": 1654, "front": {"nx": 0.2029, "ny": 0.96}, "back": {"nx": 0.7971, "ny": 0.96}}, {"piece_idx": 6600, "front": {"nx": 0.8015, "ny": 0.96}, "back": {"nx": 0.1985, "ny": 0.96}}, {"piece_idx": 7007, "front": {"nx": 0.5051, "ny": 0.9792}, "back": {"nx": 0.4949, "ny": 0.9792}}, {"piece_idx": 6297, "front": {"nx": 0.7007, "ny": 0.9808}, "back": {"nx": 0.2993, "ny": 0.9808}}]}}, {"pid": "fbi_p12_c00", "tier": 1, "strips": 27, "angles": "-8\u00b0 / 0\u00b0", "dual_pct": 77.8, "dual_strips": 21, "dual_ink_pct": null, "med": 0.707, "verdict": "CONFIRM_TIER1", "red": 4, "cat": "payment_auth_sequence_code", "front": "panels/v8_redacted/fbi_p12_c00/front.png", "back": "panels/v8_redacted/fbi_p12_c00/back.png", "fbi": "panels/v8_redacted/fbi_p12_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p12_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p12_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1299, 1292], "vf": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [REDACTED: payment auth/sequence code]", "vb": "[Visually blank thermal receipt backs]", "short": "Three separate receipts \u2014 Terminal 07/02/19, Fresh, Cravin' Crabs, The Fruit Bowl merchant/date fragments preserved; card auth + sequence codes blacked out.", "hot": {"crop": {"x0": 1, "y0": 0, "w": 1299, "h": 1292}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 8460, "front": {"nx": 0.9222, "ny": 0.1161}, "back": {"nx": 0.0778, "ny": 0.1161}}, {"piece_idx": 7028, "front": {"nx": 0.8861, "ny": 0.1347}, "back": {"nx": 0.1139, "ny": 0.1347}}, {"piece_idx": 6525, "front": {"nx": 0.8091, "ny": 0.1989}, "back": {"nx": 0.1909, "ny": 0.1989}}, {"piece_idx": 4742, "front": {"nx": 0.9546, "ny": 0.1896}, "back": {"nx": 0.0454, "ny": 0.1896}}, {"piece_idx": 745, "front": {"nx": 0.9153, "ny": 0.2136}, "back": {"nx": 0.0847, "ny": 0.2136}}, {"piece_idx": 2238, "front": {"nx": 0.0993, "ny": 0.2175}, "back": {"nx": 0.9007, "ny": 0.2175}}, {"piece_idx": 7430, "front": {"nx": 0.7691, "ny": 0.2299}, "back": {"nx": 0.2309, "ny": 0.2299}}, {"piece_idx": 7182, "front": {"nx": 0.8784, "ny": 0.2392}, "back": {"nx": 0.1216, "ny": 0.2392}}, {"piece_idx": 5257, "front": {"nx": 0.0608, "ny": 0.2461}, "back": {"nx": 0.9392, "ny": 0.2461}}, {"piece_idx": 3951, "front": {"nx": 0.0916, "ny": 0.3119}, "back": {"nx": 0.9084, "ny": 0.3119}}, {"piece_idx": 2427, "front": {"nx": 0.7606, "ny": 0.3266}, "back": {"nx": 0.2394, "ny": 0.3266}}, {"piece_idx": 2686, "front": {"nx": 0.0531, "ny": 0.3421}, "back": {"nx": 0.9469, "ny": 0.3421}}, {"piece_idx": 1284, "front": {"nx": 0.8737, "ny": 0.3638}, "back": {"nx": 0.1263, "ny": 0.3638}}, {"piece_idx": 6402, "front": {"nx": 0.8345, "ny": 0.3909}, "back": {"nx": 0.1655, "ny": 0.3909}}, {"piece_idx": 6530, "front": {"nx": 0.0885, "ny": 0.4358}, "back": {"nx": 0.9115, "ny": 0.4358}}, {"piece_idx": 7640, "front": {"nx": 0.047, "ny": 0.4652}, "back": {"nx": 0.953, "ny": 0.4652}}, {"piece_idx": 4778, "front": {"nx": 0.8237, "ny": 0.4884}, "back": {"nx": 0.1763, "ny": 0.4884}}, {"piece_idx": 8690, "front": {"nx": 0.1193, "ny": 0.5054}, "back": {"nx": 0.8807, "ny": 0.5054}}, {"piece_idx": 2705, "front": {"nx": 0.7814, "ny": 0.6401}, "back": {"nx": 0.2186, "ny": 0.6401}}, {"piece_idx": 6443, "front": {"nx": 0.7706, "ny": 0.7337}, "back": {"nx": 0.2294, "ny": 0.7337}}, {"piece_idx": 6931, "front": {"nx": 0.7306, "ny": 0.7632}, "back": {"nx": 0.2694, "ny": 0.7632}}, {"piece_idx": 8215, "front": {"nx": 0.846, "ny": 0.8011}, "back": {"nx": 0.154, "ny": 0.8011}}, {"piece_idx": 6536, "front": {"nx": 0.766, "ny": 0.8576}, "back": {"nx": 0.234, "ny": 0.8576}}, {"piece_idx": 8731, "front": {"nx": 0.8799, "ny": 0.8676}, "back": {"nx": 0.1201, "ny": 0.8676}}, {"piece_idx": 725, "front": {"nx": 0.3518, "ny": 0.1161}, "back": {"nx": 0.6482, "ny": 0.1161}}, {"piece_idx": 7804, "front": {"nx": 0.592, "ny": 0.209}, "back": {"nx": 0.408, "ny": 0.209}}, {"piece_idx": 6941, "front": {"nx": 0.3133, "ny": 0.2848}, "back": {"nx": 0.6867, "ny": 0.2848}}], "receipts": {"left": {"nx": 0.1283, "ny": 0.3087, "n": 9}, "top_middle": {"nx": 0.5556, "ny": 0.1985, "n": 1}, "top_right": {"nx": 0.8039, "ny": 0.2497, "n": 11}, "bottom_right": {"nx": 0.7465, "ny": 0.7384, "n": 6}}}}, {"pid": "fbi_p15_c00", "tier": 3, "strips": 1, "angles": "0\u00b0", "dual_pct": 100.0, "dual_strips": 1, "dual_ink_pct": null, "med": 0.7991, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "front": "", "back": "", "fbi": "", "clean": "panels/v8_redacted/fbi_p15_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p15_c00/page_compare.png", "fbi_redacted": false, "crop_dims": null, "vf": "", "vb": "", "short": "Tier 3 anchor cluster \u2014 recorded in archive index, no full-page 2D render.", "hot": null}, {"pid": "fbi_p16_c00", "tier": 1, "strips": 55, "angles": "0\u00b0", "dual_pct": 78.2, "dual_strips": 43, "dual_ink_pct": null, "med": 0.7025, "verdict": "CONFIRM_TIER1", "red": 2, "cat": "public_wan_ip_prefix", "front": "panels/v8_redacted/fbi_p16_c00/front.png", "back": "panels/v8_redacted/fbi_p16_c00/back.png", "fbi": "panels/v8_redacted/fbi_p16_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p16_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p16_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1102, 1758], "vf": "[REDACTED].[...] | ai[...]eri[...] | t>[...] | Ad[...] | Print[...] | b[...]e[...] | /[...]1,[...] | ipp | /ipp/pri[...]nt | n/pr[...]t | tt[...] | Enab[...] | None | 2[...] | NONE | Enable | Disable | None | fe80::9[...] | Disable | None | sable | SONC3[...] | nual | able | SON[...] | Enable | Not Allowed | http://192.16[...] | https://192.1[...] | http://192.16[...] | https://192.1[...] | Enable | EPSONC3[...] | C3438[...] | GROUP[...] | TORAGE[...] | Only[...] | 30[...] [sec] | Disable | UX[...] Y([...] | mail[...] | acs[...] | c[...]", "vb": "ut (top-middle strip idx=892); remainder visually blank paper except small solid black rectangular ink/marker smudge at bottom of one left-side back strip (near front x=482-498, y=356-491)", "short": "Epson printer status sheet \u2014 EPSONC3438, WORKGROUP / USBSTORAGE, /ipp/print, RFC-1918 LAN kept; public WAN IP prefix redacted.", "hot": {"crop": {"x0": 0, "y0": 0, "w": 1102, "h": 1758}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 892, "front": {"nx": 0.5771, "ny": 0.0643}, "back": {"nx": 0.4229, "ny": 0.0643}}, {"piece_idx": 191, "front": {"nx": 0.1279, "ny": 0.0876}, "back": {"nx": 0.8721, "ny": 0.0876}}, {"piece_idx": 3629, "front": {"nx": 0.6361, "ny": 0.0808}, "back": {"nx": 0.3639, "ny": 0.0808}}, {"piece_idx": 6633, "front": {"nx": 0.1924, "ny": 0.0876}, "back": {"nx": 0.8076, "ny": 0.0876}}, {"piece_idx": 4411, "front": {"nx": 0.2486, "ny": 0.0887}, "back": {"nx": 0.7514, "ny": 0.0887}}, {"piece_idx": 882, "front": {"nx": 0.4474, "ny": 0.1047}, "back": {"nx": 0.5526, "ny": 0.1047}}, {"piece_idx": 6481, "front": {"nx": 0.7659, "ny": 0.0876}, "back": {"nx": 0.2341, "ny": 0.0876}}, {"piece_idx": 4032, "front": {"nx": 0.8167, "ny": 0.0967}, "back": {"nx": 0.1833, "ny": 0.0967}}, {"piece_idx": 9238, "front": {"nx": 0.2985, "ny": 0.1052}, "back": {"nx": 0.7015, "ny": 0.1052}}, {"piece_idx": 1319, "front": {"nx": 0.8684, "ny": 0.1115}, "back": {"nx": 0.1316, "ny": 0.1115}}, {"piece_idx": 8587, "front": {"nx": 0.4982, "ny": 0.1217}, "back": {"nx": 0.5018, "ny": 0.1217}}, {"piece_idx": 1285, "front": {"nx": 0.6107, "ny": 0.1337}, "back": {"nx": 0.3893, "ny": 0.1337}}, {"piece_idx": 922, "front": {"nx": 0.5463, "ny": 0.1411}, "back": {"nx": 0.4537, "ny": 0.1411}}, {"piece_idx": 2311, "front": {"nx": 0.333, "ny": 0.1422}, "back": {"nx": 0.667, "ny": 0.1422}}, {"piece_idx": 2447, "front": {"nx": 0.7922, "ny": 0.149}, "back": {"nx": 0.2078, "ny": 0.149}}, {"piece_idx": 8726, "front": {"nx": 0.6615, "ny": 0.1524}, "back": {"nx": 0.3385, "ny": 0.1524}}, {"piece_idx": 7646, "front": {"nx": 0.2169, "ny": 0.1604}, "back": {"nx": 0.7831, "ny": 0.1604}}, {"piece_idx": 1256, "front": {"nx": 0.1552, "ny": 0.1604}, "back": {"nx": 0.8448, "ny": 0.1604}}, {"piece_idx": 1273, "front": {"nx": 0.274, "ny": 0.1627}, "back": {"nx": 0.726, "ny": 0.1627}}, {"piece_idx": 8701, "front": {"nx": 0.8448, "ny": 0.1667}, "back": {"nx": 0.1552, "ny": 0.1667}}, {"piece_idx": 5120, "front": {"nx": 0.088, "ny": 0.1797}, "back": {"nx": 0.912, "ny": 0.1797}}, {"piece_idx": 7175, "front": {"nx": 0.471, "ny": 0.1957}, "back": {"nx": 0.529, "ny": 0.1957}}, {"piece_idx": 8603, "front": {"nx": 0.5236, "ny": 0.2122}, "back": {"nx": 0.4764, "ny": 0.2122}}, {"piece_idx": 1003, "front": {"nx": 0.0263, "ny": 0.2378}, "back": {"nx": 0.9737, "ny": 0.2378}}, {"piece_idx": 8113, "front": {"nx": 0.8176, "ny": 0.2389}, "back": {"nx": 0.1824, "ny": 0.2389}}, {"piece_idx": 7443, "front": {"nx": 0.6851, "ny": 0.2446}, "back": {"nx": 0.3149, "ny": 0.2446}}, {"piece_idx": 5055, "front": {"nx": 0.8666, "ny": 0.2582}, "back": {"nx": 0.1334, "ny": 0.2582}}, {"piece_idx": 338, "front": {"nx": 0.6116, "ny": 0.281}, "back": {"nx": 0.3884, "ny": 0.281}}, {"piece_idx": 7859, "front": {"nx": 0.6597, "ny": 0.2975}, "back": {"nx": 0.3403, "ny": 0.2975}}, {"piece_idx": 1938, "front": {"nx": 0.8394, "ny": 0.3123}, "back": {"nx": 0.1606, "ny": 0.3123}}, {"piece_idx": 4410, "front": {"nx": 0.6361, "ny": 0.3714}, "back": {"nx": 0.3639, "ny": 0.3714}}, {"piece_idx": 2309, "front": {"nx": 0.8131, "ny": 0.3868}, "back": {"nx": 0.1869, "ny": 0.3868}}, {"piece_idx": 1290, "front": {"nx": 0.6887, "ny": 0.3919}, "back": {"nx": 0.3113, "ny": 0.3919}}, {"piece_idx": 7518, "front": {"nx": 0.6107, "ny": 0.4278}, "back": {"nx": 0.3893, "ny": 0.4278}}, {"piece_idx": 6736, "front": {"nx": 0.9156, "ny": 0.4266}, "back": {"nx": 0.0844, "ny": 0.4266}}, {"piece_idx": 6777, "front": {"nx": 0.7849, "ny": 0.4414}, "back": {"nx": 0.2151, "ny": 0.4414}}, {"piece_idx": 4541, "front": {"nx": 0.6633, "ny": 0.4471}, "back": {"nx": 0.3367, "ny": 0.4471}}, {"piece_idx": 3714, "front": {"nx": 0.9719, "ny": 0.4443}, "back": {"nx": 0.0281, "ny": 0.4443}}, {"piece_idx": 7965, "front": {"nx": 0.8367, "ny": 0.4608}, "back": {"nx": 0.1633, "ny": 0.4608}}, {"piece_idx": 2781, "front": {"nx": 0.8866, "ny": 0.4818}, "back": {"nx": 0.1134, "ny": 0.4818}}, {"piece_idx": 8353, "front": {"nx": 0.9428, "ny": 0.4989}, "back": {"nx": 0.0572, "ny": 0.4989}}, {"piece_idx": 4348, "front": {"nx": 0.6352, "ny": 0.5193}, "back": {"nx": 0.3648, "ny": 0.5193}}, {"piece_idx": 3896, "front": {"nx": 0.8094, "ny": 0.5341}, "back": {"nx": 0.1906, "ny": 0.5341}}, {"piece_idx": 5280, "front": {"nx": 0.8621, "ny": 0.5552}, "back": {"nx": 0.1379, "ny": 0.5552}}, {"piece_idx": 4917, "front": {"nx": 0.7849, "ny": 0.5899}, "back": {"nx": 0.2151, "ny": 0.5899}}, {"piece_idx": 1832, "front": {"nx": 0.8339, "ny": 0.6098}, "back": {"nx": 0.1661, "ny": 0.6098}}, {"piece_idx": 5018, "front": {"nx": 0.6407, "ny": 0.6684}, "back": {"nx": 0.3593, "ny": 0.6684}}, {"piece_idx": 1867, "front": {"nx": 0.8593, "ny": 0.7019}, "back": {"nx": 0.1407, "ny": 0.7019}}, {"piece_idx": 8843, "front": {"nx": 0.9093, "ny": 0.7196}, "back": {"nx": 0.0907, "ny": 0.7196}}, {"piece_idx": 8920, "front": {"nx": 0.6143, "ny": 0.7253}, "back": {"nx": 0.3857, "ny": 0.7253}}, {"piece_idx": 5261, "front": {"nx": 0.6661, "ny": 0.7429}, "back": {"nx": 0.3339, "ny": 0.7429}}, {"piece_idx": 4780, "front": {"nx": 0.8838, "ny": 0.7747}, "back": {"nx": 0.1162, "ny": 0.7747}}, {"piece_idx": 1773, "front": {"nx": 0.8593, "ny": 0.851}, "back": {"nx": 0.1407, "ny": 0.851}}, {"piece_idx": 7975, "front": {"nx": 0.7813, "ny": 0.8868}, "back": {"nx": 0.2187, "ny": 0.8868}}, {"piece_idx": 2429, "front": {"nx": 0.8339, "ny": 0.9044}, "back": {"nx": 0.1661, "ny": 0.9044}}]}}, {"pid": "fbi_p17_c00", "tier": 1, "strips": 41, "angles": "0\u00b0", "dual_pct": 73.2, "dual_strips": 30, "dual_ink_pct": null, "med": 0.7881, "verdict": "CONFIRM_TIER1", "red": 0, "cat": "none", "front": "panels/v8_redacted/fbi_p17_c00/front.png", "back": "panels/v8_redacted/fbi_p17_c00/back.png", "fbi": "panels/v8_redacted/fbi_p17_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p17_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p17_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1356, 1774], "vf": "Left/inverted fragments: H[...] | HH | l[...]ec[...] | nk | f:[...] | .1 / 9. / 1: / .1[...] | NS / tx[...] | D:[...] | :f | s: | M / M | TP | :6 / 0: / 31 / 63 | Te[...] | ep | C[...] / AF[...] | J / e / la / 01 | HH | 1 / 10 | t:[...] / HH | rt / HH | fi[...] | ted | ca | th. Right upright fragments: un[...]c[...]t[...] | ir[...]ct)[...] | Di[...]ect | or[...]og[...]g[...]HH[...] | nnec[...]ne[...]t | [...]ud / bu[...]d | HH 2[...]", "vb": "[Visually blank paper backs; minor black tip artifact at bottom edge of one upper-right-middle back strip]", "short": "Epson Wi-Fi Direct / Cloud / TCP-IP status sheet fragments \u2014 cold audit verified zero PII.", "hot": {"crop": {"x0": 8, "y0": 0, "w": 1356, "h": 1774}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 7357, "front": {"nx": 0.8503, "ny": 0.0513}, "back": {"nx": 0.1497, "ny": 0.0513}}, {"piece_idx": 4885, "front": {"nx": 0.6291, "ny": 0.1364}, "back": {"nx": 0.3709, "ny": 0.1364}}, {"piece_idx": 4473, "front": {"nx": 0.4948, "ny": 0.1364}, "back": {"nx": 0.5052, "ny": 0.1364}}, {"piece_idx": 2483, "front": {"nx": 0.191, "ny": 0.1116}, "back": {"nx": 0.809, "ny": 0.1116}}, {"piece_idx": 7629, "front": {"nx": 0.5273, "ny": 0.1364}, "back": {"nx": 0.4727, "ny": 0.1364}}, {"piece_idx": 5036, "front": {"nx": 0.6836, "ny": 0.1375}, "back": {"nx": 0.3164, "ny": 0.1375}}, {"piece_idx": 5046, "front": {"nx": 0.2176, "ny": 0.115}, "back": {"nx": 0.7824, "ny": 0.115}}, {"piece_idx": 1398, "front": {"nx": 0.3938, "ny": 0.1297}, "back": {"nx": 0.6062, "ny": 0.1297}}, {"piece_idx": 5053, "front": {"nx": 0.5782, "ny": 0.1387}, "back": {"nx": 0.4218, "ny": 0.1387}}, {"piece_idx": 2089, "front": {"nx": 0.4167, "ny": 0.1302}, "back": {"nx": 0.5833, "ny": 0.1302}}, {"piece_idx": 3600, "front": {"nx": 0.9521, "ny": 0.1471}, "back": {"nx": 0.0479, "ny": 0.1471}}, {"piece_idx": 5167, "front": {"nx": 0.4631, "ny": 0.1415}, "back": {"nx": 0.5369, "ny": 0.1415}}, {"piece_idx": 192, "front": {"nx": 0.191, "ny": 0.2847}, "back": {"nx": 0.809, "ny": 0.2847}}, {"piece_idx": 4779, "front": {"nx": 0.646, "ny": 0.283}, "back": {"nx": 0.354, "ny": 0.283}}, {"piece_idx": 3427, "front": {"nx": 0.1423, "ny": 0.2847}, "back": {"nx": 0.8577, "ny": 0.2847}}, {"piece_idx": 1027, "front": {"nx": 0.3024, "ny": 0.2841}, "back": {"nx": 0.6976, "ny": 0.2841}}, {"piece_idx": 4997, "front": {"nx": 0.7013, "ny": 0.283}, "back": {"nx": 0.2987, "ny": 0.283}}, {"piece_idx": 8349, "front": {"nx": 0.0339, "ny": 0.2897}, "back": {"nx": 0.9661, "ny": 0.2897}}, {"piece_idx": 4066, "front": {"nx": 0.4204, "ny": 0.2841}, "back": {"nx": 0.5796, "ny": 0.2841}}, {"piece_idx": 7146, "front": {"nx": 0.5007, "ny": 0.2847}, "back": {"nx": 0.4993, "ny": 0.2847}}, {"piece_idx": 3645, "front": {"nx": 0.0619, "ny": 0.2864}, "back": {"nx": 0.9381, "ny": 0.2864}}, {"piece_idx": 8369, "front": {"nx": 0.1674, "ny": 0.2847}, "back": {"nx": 0.8326, "ny": 0.2847}}, {"piece_idx": 3944, "front": {"nx": 0.2736, "ny": 0.2841}, "back": {"nx": 0.7264, "ny": 0.2841}}, {"piece_idx": 4461, "front": {"nx": 0.674, "ny": 0.2785}, "back": {"nx": 0.326, "ny": 0.2785}}, {"piece_idx": 2105, "front": {"nx": 0.955, "ny": 0.3782}, "back": {"nx": 0.045, "ny": 0.3782}}, {"piece_idx": 704, "front": {"nx": 0.1143, "ny": 0.4363}, "back": {"nx": 0.8857, "ny": 0.4363}}, {"piece_idx": 2292, "front": {"nx": 0.9771, "ny": 0.4262}, "back": {"nx": 0.0229, "ny": 0.4262}}, {"piece_idx": 398, "front": {"nx": 0.0892, "ny": 0.4493}, "back": {"nx": 0.9108, "ny": 0.4493}}, {"piece_idx": 7877, "front": {"nx": 0.9152, "ny": 0.4729}, "back": {"nx": 0.0848, "ny": 0.4729}}, {"piece_idx": 8050, "front": {"nx": 0.9565, "ny": 0.491}, "back": {"nx": 0.0435, "ny": 0.491}}, {"piece_idx": 4835, "front": {"nx": 0.8532, "ny": 0.5259}, "back": {"nx": 0.1468, "ny": 0.5259}}, {"piece_idx": 7199, "front": {"nx": 0.073, "ny": 0.6099}, "back": {"nx": 0.927, "ny": 0.6099}}, {"piece_idx": 7055, "front": {"nx": 0.1718, "ny": 0.6094}, "back": {"nx": 0.8282, "ny": 0.6094}}, {"piece_idx": 3775, "front": {"nx": 0.1224, "ny": 0.6099}, "back": {"nx": 0.8776, "ny": 0.6099}}, {"piece_idx": 507, "front": {"nx": 0.1003, "ny": 0.593}, "back": {"nx": 0.8997, "ny": 0.593}}, {"piece_idx": 8431, "front": {"nx": 0.2176, "ny": 0.7249}, "back": {"nx": 0.7824, "ny": 0.7249}}, {"piece_idx": 1760, "front": {"nx": 0.0406, "ny": 0.7537}, "back": {"nx": 0.9594, "ny": 0.7537}}, {"piece_idx": 5052, "front": {"nx": 0.8407, "ny": 0.8016}, "back": {"nx": 0.1593, "ny": 0.8016}}, {"piece_idx": 3653, "front": {"nx": 0.8628, "ny": 0.872}, "back": {"nx": 0.1372, "ny": 0.872}}, {"piece_idx": 6727, "front": {"nx": 0.7618, "ny": 0.9121}, "back": {"nx": 0.2382, "ny": 0.9121}}, {"piece_idx": 5227, "front": {"nx": 0.8392, "ny": 0.9301}, "back": {"nx": 0.1608, "ny": 0.9301}}]}}, {"pid": "fbi_p22_c00", "tier": 2, "strips":17, "angles": "0\u00b0", "dual_pct":82.4, "dual_strips": 14, "dual_ink_pct": 82.4, "med": 0.7381, "verdict": "CONFIRM_TIER2", "red": 2, "cat": "recipient_name", "front": "panels/v8_redacted/fbi_p22_c00/front.png", "back": "panels/v8_redacted/fbi_p22_c00/back.png", "fbi": "panels/v8_redacted/fbi_p22_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png", "fbi_redacted": true, "crop_dims": [1180, 1046], "vf": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...]", "vb": "[Visually blank]", "short": "Groceries withdrawal ledger \u2014 $1,848.25 / $144.12, TUTU merchant column; recipient name redacted. v8.1 ejected 5 extraneous strips (22 \u2192 18, 82.4% dual-sided).", "hot": {"crop": {"x0": 0, "y0": 24, "w": 1180, "h": 1046}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 5117, "front": {"nx": 0.6169, "ny": 0.0411}, "back": {"nx": 0.3831, "ny": 0.0411}}, {"piece_idx": 2243, "front": {"nx": 0.8551, "ny": 0.1377}, "back": {"nx": 0.1449, "ny": 0.1377}}, {"piece_idx": 6683, "front": {"nx": 0.8415, "ny": 0.1989}, "back": {"nx": 0.1585, "ny": 0.1989}}, {"piece_idx": 7144, "front": {"nx": 0.5881, "ny": 0.348}, "back": {"nx": 0.4119, "ny": 0.348}}, {"piece_idx": 6942, "front": {"nx": 0.1364, "ny": 0.37}, "back": {"nx": 0.8636, "ny": 0.37}}, {"piece_idx": 6109, "front": {"nx": 0.1398, "ny": 0.501}, "back": {"nx": 0.8602, "ny": 0.501}}, {"piece_idx": 6494, "front": {"nx": 0.3381, "ny": 0.6004}, "back": {"nx": 0.6619, "ny": 0.6004}}, {"piece_idx": 2642, "front": {"nx": 0.3669, "ny": 0.7323}, "back": {"nx": 0.6331, "ny": 0.7323}}, {"piece_idx": 5012, "front": {"nx": 0.8669, "ny": 0.7361}, "back": {"nx": 0.1331, "ny": 0.7361}}, {"piece_idx": 4756, "front": {"nx": 0.3017, "ny": 0.761}, "back": {"nx": 0.6983, "ny": 0.761}}, {"piece_idx": 6448, "front": {"nx": 0.5805, "ny": 0.8011}, "back": {"nx": 0.4195, "ny": 0.8011}}, {"piece_idx": 2000, "front": {"nx": 0.3042, "ny": 0.826}, "back": {"nx": 0.6958, "ny": 0.826}}, {"piece_idx": 6048, "front": {"nx": 0.8254, "ny": 0.8432}, "back": {"nx": 0.1746, "ny": 0.8432}}, {"piece_idx": 4798, "front": {"nx": 0.361, "ny": 0.8633}, "back": {"nx": 0.639, "ny": 0.8633}}, {"piece_idx": 7311, "front": {"nx": 0.5941, "ny": 0.8642}, "back": {"nx": 0.4059, "ny": 0.8642}}, {"piece_idx": 1080, "front": {"nx": 0.8178, "ny": 0.8719}, "back": {"nx": 0.1822, "ny": 0.8719}}, {"piece_idx": 6662, "front": {"nx": 0.8237, "ny": 0.9426}, "back": {"nx": 0.1763, "ny": 0.9426}}, {"piece_idx": 1625, "front": {"nx": 0.1212, "ny": 0.9579}, "back": {"nx": 0.8788, "ny": 0.9579}}]}}, {"pid": "fbi_p33_c00", "tier": 1, "strips": 29, "angles": "6\u00b0", "dual_pct": 93.1, "dual_strips": 27, "dual_ink_pct": null, "med": 0.6961, "verdict": "CONFIRM_TIER1", "red": 3, "cat": "booking_locator_and_account_code_fragments", "front": "panels/v8_redacted/fbi_p33_c00/front.png", "back": "panels/v8_redacted/fbi_p33_c00/back.png", "fbi": "panels/v8_redacted/fbi_p33_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p33_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p33_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1131, 1757], "vf": "[...]N R[...] / [...]R F[...] / [...]OR[...] / [...]ITH[...] / [...]N T[...] | [...]ON[...] / [...]DIR[...] | [...]TS / [...]GHT / [...]FO[...] | Tra[...] | [...]NE[...] / [...]TS[...] | [...]RE[...] / [...]eive) ac[...] | [...]operty, / [...]ion[...]d[...] / [...]s.co[...] | [...]d a[...] / [...]vel[...] / [...]Trav[...] | [...]eran[...] / [...]scri[...] / [...]tho[...] / [...]ubs[...] | [...]e su[...] / [...]g a[...] / [...]nita[...] / [...]ries[...] | [...]ct to[...] / [...]y lodg[...] / [...]on, all[...] / [...]or affili[...] / [...]d to, da[...] | [...]d in[...] / [...]any[...] / [...]entr[...] | [...]are[...] / [...]up[...] / [...]lidi[...] | [...]hs s[...] / [...]mod[...] / [...]e fe[...] / [...]* )[...] | [...]by[...] / [...]ans[...] / [...]mp[...] / [...]orih[...] / [...]plic[...] | [...]ible / [...]law. A[...] / [...]spon[...] | [...]Cu[...] / [...]ervi[...] / [...]ve o[...] / [...]and[...] | [...]rm[...] / [...]com[...] / [...]pres[...] / [...]dvi[...] / [...]u m[...] | [...]d co[...] / [...]ns c[...] / [...]rave[...] / [...]hat[...] / [...]ish[...] | [...]ons[...] / [...]taine[...] / [...]Relate[...] / [...]ertain[...] / [...]to inqu[...] | [...]ravel to[...] / [...]f the c[...] / [...]w.treas[...]ury[...] / [...]a fu[...]ll s[...] / [...]c or[...] | [...]Cu[...] / [...]teg[...] | [...]tho[...] / [...]eas[...] / [...]urn[...] / [...]cti[...] | [...]nder th[...] / [...]Part 515[...] / [...]de[...] / [...]anc[...] / [...]tio[...] / [...]prog[...] | [...]the[...] / [...]cate[...] / [...]voi[...]", "vb": "Top-right: [...]ted / [...]this[...] | [...]38:2[...] / [...]elo[...] | [...]e / [...].55[...] / [...]7 / [...]lec[...] | [...]M[...] / [...]60[...] / [...]3JU[...] | [...]03-6[...] | [...]n O[...] / [...]t AA[...]. Middle-left: S[...]PVIL[...] | A[...]eric[...] Air[...] | AA 1943 | Mi[...]i, | C[...]arlott[...]nal | 10:56 A[...] | 01:51 P[...] | M[...] Econ[...] Cla[...] | [...]rna[...] / [...]g A[...] | [...]c 19[...] | [...]onfi[...] / [...]tim[...] / [...]quip[...] / [...]al / [...]mb[...] / [...]gga[...] | [...]t Hr[...] 5 M[...] / [...]oei[...] 737[...]00 | [...]ood[...]Bev/P[...] | [...]on-stop | [...]L per adu[...]. Bottom-left: [...]ati[...] | [...]CH[...]OO[...] | [...]N E[...]XPRE[...] | [...]na[...]es[...] sa[...]ge[...] | [...]GE[...] CANCE[...] OF [...]KE[...]T MAY [...] | [...]EA[...]N FAR[...] [...]IR[...] [...]POS[...]ED [...]PEN[...] | [...]CO[...]RM [...]O[...] [...]S W[...] [...]E A[...]RLINE [...] | [...]ULE[...] [...]AY [...]CH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]FL[...]GH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]ON[...]", "short": "Amex Fine Hotels & Resorts / Cuba OFAC compliance text (front); unphotographed AA 1943 Miami \u2192 Charlotte itinerary back \u2014 never shown in FBI photos.", "hot": {"crop": {"x0": 167, "y0": 0, "w": 1131, "h": 1757}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 213, "front": {"nx": 0.2219, "ny": 0.0956}, "back": {"nx": 0.7781, "ny": 0.0956}}, {"piece_idx": 8600, "front": {"nx": 0.0513, "ny": 0.111}, "back": {"nx": 0.9487, "ny": 0.111}}, {"piece_idx": 2120, "front": {"nx": 0.1424, "ny": 0.1548}, "back": {"nx": 0.8576, "ny": 0.1548}}, {"piece_idx": 3043, "front": {"nx": 0.2343, "ny": 0.1946}, "back": {"nx": 0.7657, "ny": 0.1946}}, {"piece_idx": 9311, "front": {"nx": 0.206, "ny": 0.2521}, "back": {"nx": 0.794, "ny": 0.2521}}, {"piece_idx": 59, "front": {"nx": 0.3705, "ny": 0.2971}, "back": {"nx": 0.6295, "ny": 0.2971}}, {"piece_idx": 3522, "front": {"nx": 0.1211, "ny": 0.5259}, "back": {"nx": 0.8789, "ny": 0.5259}}, {"piece_idx": 79, "front": {"nx": 0.1662, "ny": 0.5447}, "back": {"nx": 0.8338, "ny": 0.5447}}, {"piece_idx": 211, "front": {"nx": 0.2149, "ny": 0.5475}, "back": {"nx": 0.7851, "ny": 0.5475}}, {"piece_idx": 7308, "front": {"nx": 0.8815, "ny": 0.5635}, "back": {"nx": 0.1185, "ny": 0.5635}}, {"piece_idx": 1557, "front": {"nx": 0.6074, "ny": 0.5692}, "back": {"nx": 0.3926, "ny": 0.5692}}, {"piece_idx": 3527, "front": {"nx": 0.3837, "ny": 0.5748}, "back": {"nx": 0.6163, "ny": 0.5748}}, {"piece_idx": 8590, "front": {"nx": 0.8258, "ny": 0.5783}, "back": {"nx": 0.1742, "ny": 0.5783}}, {"piece_idx": 8662, "front": {"nx": 0.7737, "ny": 0.5953}, "back": {"nx": 0.2263, "ny": 0.5953}}, {"piece_idx": 2795, "front": {"nx": 0.4509, "ny": 0.6158}, "back": {"nx": 0.5491, "ny": 0.6158}}, {"piece_idx": 6806, "front": {"nx": 0.8453, "ny": 0.6375}, "back": {"nx": 0.1547, "ny": 0.6375}}, {"piece_idx": 3542, "front": {"nx": 0.1777, "ny": 0.6392}, "back": {"nx": 0.8223, "ny": 0.6392}}, {"piece_idx": 3036, "front": {"nx": 0.4147, "ny": 0.7057}, "back": {"nx": 0.5853, "ny": 0.7057}}, {"piece_idx": 9228, "front": {"nx": 0.7056, "ny": 0.761}, "back": {"nx": 0.2944, "ny": 0.761}}, {"piece_idx": 3493, "front": {"nx": 0.8806, "ny": 0.7695}, "back": {"nx": 0.1194, "ny": 0.7695}}, {"piece_idx": 610, "front": {"nx": 0.2069, "ny": 0.7695}, "back": {"nx": 0.7931, "ny": 0.7695}}, {"piece_idx": 2559, "front": {"nx": 0.7259, "ny": 0.8179}, "back": {"nx": 0.2741, "ny": 0.8179}}, {"piece_idx": 6306, "front": {"nx": 0.672, "ny": 0.8327}, "back": {"nx": 0.328, "ny": 0.8327}}, {"piece_idx": 9085, "front": {"nx": 0.8948, "ny": 0.8446}, "back": {"nx": 0.1052, "ny": 0.8446}}, {"piece_idx": 4030, "front": {"nx": 0.5685, "ny": 0.864}, "back": {"nx": 0.4315, "ny": 0.864}}, {"piece_idx": 3056, "front": {"nx": 0.7913, "ny": 0.8759}, "back": {"nx": 0.2087, "ny": 0.8759}}, {"piece_idx": 2480, "front": {"nx": 0.9646, "ny": 0.8862}, "back": {"nx": 0.0354, "ny": 0.8862}}, {"piece_idx": 754, "front": {"nx": 0.9098, "ny": 0.9015}, "back": {"nx": 0.0902, "ny": 0.9015}}, {"piece_idx": 8866, "front": {"nx": 0.6852, "ny": 0.9078}, "back": {"nx": 0.3148, "ny": 0.9078}}], "aa1943_back": {"nx": 0.4276, "ny": 0.6333}}}, {"pid": "fbi_p34_c00", "tier": 3, "strips": 2, "angles": "-8\u00b0 / 8\u00b0", "dual_pct": 100.0, "dual_strips": 2, "dual_ink_pct": null, "med": 0.7291, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "front": "", "back": "", "fbi": "", "clean": "panels/v8_redacted/fbi_p34_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p34_c00/page_compare.png", "fbi_redacted": false, "crop_dims": null, "vf": "", "vb": "", "short": "Tier 3 anchor cluster \u2014 Cold-Audit downgraded, no full-page 2D render.", "hot": null}, {"pid": "fbi_p43_c00", "tier": 3, "strips": 2, "angles": "0\u00b0", "dual_pct": 50.0, "dual_strips": 1, "dual_ink_pct": null, "med": 0.8211, "verdict": "NOT_REVIEWED_TIER3", "red": 0, "cat": "none", "front": "", "back": "", "fbi": "", "clean": "panels/v8_redacted/fbi_p43_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p43_c00/page_compare.png", "fbi_redacted": false, "crop_dims": null, "vf": "", "vb": "", "short": "Tier 3 anchor cluster \u2014 Cold-Audit downgraded, no full-page 2D render.", "hot": null}, {"pid": "fbi_p54_c00", "tier": 2, "strips": 4, "angles": "0\u00b0", "dual_pct": 100.0, "dual_strips": 4, "dual_ink_pct": null, "med": 0.7222, "verdict": "CONFIRM_TIER2", "red": 2, "cat": "employee_roster_names_and_phones", "front": "panels/v8_redacted/fbi_p54_c00/front.png", "back": "panels/v8_redacted/fbi_p54_c00/back.png", "fbi": "panels/v8_redacted/fbi_p54_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p54_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p54_c00/page_compare.png", "fbi_redacted": true, "crop_dims": [1074, 1782], "vf": "Top-left: 4[...] | h[...] / -[...] | Bottom-left: ee | o", "vb": "[Visually blank paper backs]", "short": "Handwritten contact fragments \u2014 employee roster names & phone column redacted.", "hot": {"crop": {"x0": 94, "y0": 0, "w": 1074, "h": 1782}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 8963, "front": {"nx": 0.1052, "ny": 0.0556}, "back": {"nx": 0.8948, "ny": 0.0556}}, {"piece_idx": 1873, "front": {"nx": 0.0503, "ny": 0.0527}, "back": {"nx": 0.9497, "ny": 0.0527}}, {"piece_idx": 3372, "front": {"nx": 0.2114, "ny": 0.7424}, "back": {"nx": 0.7886, "ny": 0.7424}}, {"piece_idx": 1772, "front": {"nx": 0.1378, "ny": 0.7862}, "back": {"nx": 0.8622, "ny": 0.7862}}]}}, {"pid": "fbi_p64_c00", "tier": 2, "strips": 9, "angles": "0\u00b0", "dual_pct": 88.9, "dual_strips": 8, "dual_ink_pct": null, "med": 0.7981, "verdict": "CONFIRM_TIER2", "red": 4, "cat": "fbi_redaction_zone_and_third_party_email_column", "front": "panels/v8_redacted/fbi_p64_c00/front.png", "back": "panels/v8_redacted/fbi_p64_c00/back.png", "fbi": "panels/v8_redacted/fbi_p64_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p64_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png", "fbi_redacted": false, "crop_dims": [1276, 694], "vf": "m / @ / i@ | in / 8: / ya / l.c | or / 5:4 / oo / m, / il | [Expedia logo] / Th | See[...] / [...]e[...] / u[...] / [...]e y[...] | Ex[...] / Ex[...] / Tu[...] / To[...] | e[...]", "vb": "[Visually blank paper backs]", "short": "Expedia trip confirmation \u2014 third-party email column black-boxed; FBI redaction zone enforced.", "hot": {"crop": {"x0": 88, "y0": 0, "w": 1276, "h": 694}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 8097, "front": {"nx": 0.7806, "ny": 0.219}, "back": {"nx": 0.2194, "ny": 0.219}}, {"piece_idx": 521, "front": {"nx": 0.098, "ny": 0.4222}, "back": {"nx": 0.902, "ny": 0.4222}}, {"piece_idx": 7074, "front": {"nx": 0.1473, "ny": 0.4755}, "back": {"nx": 0.8527, "ny": 0.4755}}, {"piece_idx": 2392, "front": {"nx": 0.0455, "ny": 0.5735}, "back": {"nx": 0.9545, "ny": 0.5735}}, {"piece_idx": 2198, "front": {"nx": 0.9318, "ny": 0.6009}, "back": {"nx": 0.0682, "ny": 0.6009}}, {"piece_idx": 1723, "front": {"nx": 0.5799, "ny": 0.6441}, "back": {"nx": 0.4201, "ny": 0.6441}}, {"piece_idx": 6359, "front": {"nx": 0.6371, "ny": 0.7262}, "back": {"nx": 0.3629, "ny": 0.7262}}, {"piece_idx": 1918, "front": {"nx": 0.6019, "ny": 0.6037}, "back": {"nx": 0.3981, "ny": 0.6037}}, {"piece_idx": 4175, "front": {"nx": 0.3895, "ny": 0.7622}, "back": {"nx": 0.6105, "ny": 0.7622}}]}}, {"pid": "fbi_p75_c00", "tier": 3, "strips": 2, "angles": "0\u00b0", "dual_pct": 300.0, "dual_strips": 6, "dual_ink_pct": null, "med": 0.7847, "verdict": "DOWNGRADE", "red": 0, "cat": "none", "front": "", "back": "", "fbi": "", "clean": "panels/v8_redacted/fbi_p75_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p75_c00/page_compare.png", "fbi_redacted": false, "crop_dims": null, "vf": "[...]e[...] (off-page idx=7860) | e | [...]a[...] | A | .1 / 0 / 1", "vb": "[REDACTED][...] (vertical on idx=7860) | [...]Taki[...] / [...]th re[...] (below red rule)", "short": "Tier 3 anchor cluster \u2014 4 \u00d7 -6\u00b0 strip proposals downgraded by Cold Audit.", "hot": null}, {"pid": "fbi_p76_c00", "tier": 2, "strips": 6, "angles": "0\u00b0", "dual_pct": 100.0, "dual_strips": 6, "dual_ink_pct": null, "med": 0.7147, "verdict": "CONFIRM_TIER2", "red": 3, "cat": "recipient_name_and_street_address", "front": "panels/v8_redacted/fbi_p76_c00/front.png", "back": "panels/v8_redacted/fbi_p76_c00/back.png", "fbi": "panels/v8_redacted/fbi_p76_c00/fbi.png", "clean": "panels/v8_redacted/fbi_p76_c00/page_clean.png", "compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png", "fbi_redacted": true, "crop_dims": [1156, 692], "vf": "be[...] / S[...] / Sh[...] | mil[...] / w[...] / Ad[...] / TI[...] / LL[...] / H,[...] | ns[...] / : F[...] / oy:[...] / tio[...] | EL[...] / B[...] / d [...] / bir[...] / Da[...] | e ^[...] / re[...] / A [...] / W[...] / FL[...] | re[...] / NA[...] / leer[...]", "vb": "[Visually blank paper backs]", "short": "Shipping / address labels \u2014 recipient name & street address blacked out.", "hot": {"crop": {"x0": 58, "y0": 274, "w": 1156, "h": 692}, "content_front": {"nx": 0.5, "ny": 0.5}, "content_back": {"nx": 0.5, "ny": 0.5}, "strips": [{"piece_idx": 4246, "front": {"nx": 0.9593, "ny": 0.25}, "back": {"nx": 0.0407, "ny": 0.25}}, {"piece_idx": 885, "front": {"nx": 0.5493, "ny": 0.2587}, "back": {"nx": 0.4507, "ny": 0.2587}}, {"piece_idx": 6103, "front": {"nx": 0.0398, "ny": 0.3064}, "back": {"nx": 0.9602, "ny": 0.3064}}, {"piece_idx": 319, "front": {"nx": 0.4161, "ny": 0.4003}, "back": {"nx": 0.5839, "ny": 0.4003}}, {"piece_idx": 3416, "front": {"nx": 0.7647, "ny": 0.4942}, "back": {"nx": 0.2353, "ny": 0.4942}}, {"piece_idx": 2111, "front": {"nx": 0.5536, "ny": 0.7283}, "back": {"nx": 0.4464, "ny": 0.7283}}]}}]};
 let v8Filter = 'all', v8Query = '';
 const v8View = {};
 
@@ -731,28 +1262,37 @@ function renderV8() {
   let list = [...V8.panels].sort((a, b) => (a.tier - b.tier) || (b.strips - a.strips));
   if (v8Filter !== 'all') list = list.filter(p => p.tier === parseInt(v8Filter.slice(4), 10));
   const q = v8Query.trim().toLowerCase();
-  if (q) list = list.filter(p => (p.pid + ' ' + p.label + ' ' + p.verdict + ' ' + p.vf + ' ' + p.vb).toLowerCase().includes(q));
+  if (q) list = list.filter(p => (p.pid + ' ' + p.label + ' ' + p.verdict + ' ' + p.vf + ' ' + p.vb + ' ' + p.short).toLowerCase().includes(q));
   document.getElementById('v8-count').textContent = list.length + ' / ' + V8.panels.length;
   const host = document.getElementById('v8-gallery');
   if (!list.length) { host.innerHTML = '<div class="empty">No v8 panels match the active filter and search query.</div>'; return; }
   host.innerHTML = list.map(p => {
-    const view = v8View[p.pid] || 'clean';
-    const src = view === 'compare' ? p.compare : p.clean;
-    const tag = view === 'compare' ? 'FBI COMPARE' : 'FRONT | BACK (2×)';
     const tierChip = p.tier === 1 ? '<span class="chip text">TIER 1 CRISP</span>' : (p.tier === 2 ? '<span class="chip gapped">TIER 2 PARTIAL</span>' : '<span class="chip visual">TIER 3 ANCHOR</span>');
     const redChip = p.red > 0 ? '<span class="chip dual">' + p.red + ' REDACTIONS · ' + esc(p.cat.replace(/_/g, ' ')) + '</span>' : '<span class="chip verdict-chip">0 REDACTIONS</span>';
-    const mediaHtml = p.tier <= 2 ? `
-        <div class="img-box" onclick="openRawLB('${esc(src)}', '${esc(p.pid)} — ${esc(p.label)}')">
-          <span class="face-tag">${tag}</span>
-          <img loading="lazy" src="${esc(src)}" alt="${esc(p.pid)} — ${esc(p.label)}" />
-          <button class="face-btn" onclick="toggleV8View('${esc(p.pid)}', 'compare', event)">${view === 'compare' ? 'FRONT | BACK' : 'FBI Compare'}</button>
-        </div>` : `
-        <div class="img-box" style="min-height:110px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;cursor:default;">
-          <div style="font-family:var(--mono);font-size:12px;color:var(--ink-2);">Tier 3 Anchor Cluster (${p.strips} verified strip${p.strips===1?'':'s'}) — recorded in <a href="data/v8_certified_pages.json" target="_blank">v8_certified_pages.json</a> (no full-page 2D render).</div>
+    const dualChip = p.dual_ink_pct != null
+      ? '<span class="chip dual">' + p.dual_pct + '% dual-sided · ' + p.dual_ink_pct + '% back-ink</span>'
+      : '<span class="chip dual">' + p.dual_pct + '% dual-sided</span>';
+    let actions;
+    if (p.tier <= 2 && p.front) {
+      actions = `
+        <div class="card-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="pill" onclick="openPanelLB('${esc(p.pid)}')">🔍 Inspect &amp; Zoom</button>
+          ${p.back ? `<button class="pill" onclick="openPanelBackLB('${esc(p.pid)}')">Back Side${p.pid === 'fbi_p33_c00' ? ' · AA 1943' : ''}</button>` : ''}
+          ${!p.fbi_redacted
+            ? `<button class="pill" onclick="openPanelLB('${esc(p.pid)}','fbi')">FBI Overlay</button>`
+            : '<span class="chip dual" title="FBI original pane withheld under DOJ PII redaction">⬛ DOJ FBI Redacted</span>'}
         </div>`;
+    } else {
+      actions = `<div class="kbd-note">Tier 3 Anchor Cluster (${p.strips} verified strip${p.strips === 1 ? '' : 's'}) — recorded in <a href="data/v8_archive_index.json" target="_blank">v8_archive_index.json</a> (no full-page 2D render).</div>`;
+    }
+    const media = (p.tier <= 2 && p.front) ? `
+        <div class="img-box" onclick="openPanelLB('${esc(p.pid)}')" style="background:#f4f1ea;">
+          <span class="face-tag">FRONT · v8.1 TIGHT CROP${p.crop_dims ? ' ' + p.crop_dims[0] + '×' + p.crop_dims[1] : ''}</span>
+          <img loading="lazy" src="${esc(p.front)}" alt="${esc(p.pid)} — ${esc(p.label)}" style="object-fit:contain;" />
+        </div>` : '';
     const linksHtml = p.tier <= 2
-      ? ` · <a href="${esc(p.clean)}" target="_blank">page_clean.png</a> · <a href="${esc(p.compare)}" target="_blank">page_compare.png</a>`
-      : ` · <a href="data/v8_certified_pages.json" target="_blank">v8_certified_pages.json</a>`;
+      ? ['front', 'back', 'fbi', 'clean', 'compare'].filter(k => p[k]).map(k => '<a href="' + esc(p[k]) + '" target="_blank">' + k + '.png</a>').join(' · ')
+      : '<a href="data/v8_archive_index.json" target="_blank">v8_archive_index.json</a>';
     return `
       <article class="card">
         <div class="card-top">
@@ -761,13 +1301,14 @@ function renderV8() {
             ${tierChip}
             ${v8VerdictChip(p.verdict)}
             <span class="chip">${p.strips} strips · ${esc(p.angles)} deskew</span>
-            <span class="chip dual">${esc(p.dual)} dual-sided</span>
+            ${dualChip}
             ${redChip}
           </div>
         </div>
-        ${mediaHtml}
-        <h3 class="card-title">${esc(p.label)}</h3>
-        <div class="card-meta">Med corr ${p.med}${linksHtml}</div>
+        ${media}
+        ${actions}
+        <h3 class="card-title">${esc(p.short)}</h3>
+        <div class="card-meta">Med corr ${p.med} · ${linksHtml}</div>
         <details class="slot-box" style="margin-top:8px;">
           <summary><span>Sanitized Verbatim Transcripts</span><span>FRONT + BACK</span></summary>
           <div class="slot-body">
@@ -779,6 +1320,11 @@ function renderV8() {
         </details>
       </article>`;
   }).join('');
+}
+
+function openPanelBackLB(pid) {
+  openPanelLB(pid);
+  lbMode('back');
 }
 
 function toggleV8Face(pid, ev) {

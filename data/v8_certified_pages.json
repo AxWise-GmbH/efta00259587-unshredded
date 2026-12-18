@@ -12,11 +12,11 @@
  ],
  "totals": {
   "panels": 13,
-  "strips": 304,
+  "strips": 299,
   "tier1_panels": 5,
   "tier2_panels": 4,
   "tier3_panels": 4,
-  "unique_piece_idx": 304
+  "unique_piece_idx": 299
  },
  "provenance_totals": {
   "v7_overlap_count": 1,
@@ -4620,15 +4620,15 @@
    "panel_id": "fbi_p22_c00",
    "page": 22,
    "tier": 2,
-   "strip_count": 22,
+   "strip_count": 17,
    "horiz": true,
    "scale": 0.8,
    "angles": [
     0
    ],
-   "dual_sided_back_strips": 19,
-   "dual_sided_back_ink_pct": 86.4,
-   "med_corr": 0.7303,
+   "dual_sided_back_strips": 14,
+   "dual_sided_back_ink_pct": 82.4,
+   "med_corr": 0.7381,
    "provenance": {
     "v7_overlap_count": 0,
     "v75_overlap_count": 0
@@ -4828,24 +4828,6 @@
      "has_back_ink": true
     },
     {
-     "piece_idx": 2646,
-     "x": 12,
-     "y": 419,
-     "w_s": 130,
-     "h_s": 12,
-     "ori": 4,
-     "corr": 0.7266,
-     "margin": 1.0,
-     "board": 16,
-     "tier": "F",
-     "corr_rgb": 0.4671,
-     "rgb_l1": 23.73,
-     "source": "slot_fill_s2",
-     "angle": 0,
-     "has_front": true,
-     "has_back_ink": true
-    },
-    {
      "piece_idx": 6448,
      "x": 281,
      "y": 425,
@@ -4862,25 +4844,6 @@
      "angle": 0,
      "has_front": true,
      "has_back_ink": false
-    },
-    {
-     "piece_idx": 2000,
-     "x": 145,
-     "y": 438,
-     "w_s": 69,
-     "h_s": 12,
-     "ori": 4,
-     "corr": 0.6726,
-     "margin": 0.0756,
-     "board": 12,
-     "tier": "B",
-     "corr_rgb": 0.3991,
-     "rgb_l1": 22.21,
-     "verification": "S2_KEEP",
-     "s1_noul": 0.7179,
-     "angle": 0,
-     "has_front": true,
-     "has_back_ink": true
     },
     {
      "piece_idx": 6048,
@@ -4993,80 +4956,11 @@
      "angle": 0,
      "has_front": true,
      "has_back_ink": true
-    },
-    {
-     "piece_idx": 9146,
-     "x": 348,
-     "y": 717,
-     "w_s": 75,
-     "h_s": 12,
-     "ori": 6,
-     "corr": 0.8315,
-     "margin": 0.0705,
-     "board": 55,
-     "tier": "A",
-     "corr_rgb": 0.6917,
-     "rgb_l1": 14.18,
-     "verification": "S1_ACCEPTED_TIER_A",
-     "s1_noul": 0.7909,
-     "angle": 0,
-     "has_front": false,
-     "has_back_ink": true
-    },
-    {
-     "piece_idx": 1278,
-     "x": 252,
-     "y": 760,
-     "w_s": 59,
-     "h_s": 11,
-     "ori": 5,
-     "corr": 0.7094,
-     "margin": 1.0,
-     "board": 8,
-     "tier": "F",
-     "corr_rgb": 0.4073,
-     "rgb_l1": 18.9,
-     "source": "slot_fill_s2",
-     "angle": 0,
-     "has_front": true,
-     "has_back_ink": true
-    },
-    {
-     "piece_idx": 6406,
-     "x": 255,
-     "y": 787,
-     "w_s": 114,
-     "h_s": 12,
-     "ori": 4,
-     "corr": 0.612,
-     "margin": 1.0,
-     "board": 37,
-     "tier": "F",
-     "corr_rgb": 0.3897,
-     "rgb_l1": 27.84,
-     "source": "slot_fill_s2",
-     "angle": 0,
-     "has_front": true,
-     "has_back_ink": true
     }
    ],
    "renders": {
     "page_clean": "/tmp/unshred-efta/v8/v8_final_renders/fbi_p22_c00/page_clean.png",
-    "page_compare": "/tmp/unshred-efta/v8/v8_final_renders/fbi_p22_c00/page_compare.png",
-    "clean_shape": [
-     1662,
-     2796,
-     3
-    ],
-    "compare_shape": [
-     1662,
-     4186,
-     3
-    ],
-    "painted_front_px": 109697,
-    "painted_back_px": 95884,
-    "dual_sided_back_ink_px": 95884,
-    "nonblank": true
+    "page_compare": "/tmp/unshred-efta/v8/v8_final_renders/fbi_p22_c00/page_compare.png"
    }
   },
   {
@@ -6598,5 +6492,16 @@
   "downgraded_panels": [
    "fbi_p75_c00"
   ]
+ },
+ "v8_1_hygiene_ejections": {
+  "panel_id": "fbi_p22_c00",
+  "piece_ids": [
+   1278,
+   2000,
+   2646,
+   6406,
+   9146
+  ],
+  "reason": "v8.1 hygiene: 5 extraneous strips (C:\\WINDOWS / C:\\W / TCXQDE.CFX / inverted ADDIT. fragments) ejected; 22 -> 17 strips"
  }
 }
