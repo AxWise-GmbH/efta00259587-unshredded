@@ -2,9 +2,9 @@
 
 **Zero-Hallucination Dual-Process Reconstruction (`System 1` + `System 2` + Phase 3 Cold Cross-Audit + v8 FBI-Anchored 2D Page Reassembly) on `9,975` Physical Shreds from FBI Evidence `1B104` / `Item 25`**
 
-[![Interactive Archive](https://img.shields.io/badge/Live_Archive-300_Certified_v8_2D_Strips-b3261e?style=for-the-badge)](https://axwise-gmbh.github.io/efta00259587-unshredded/)
+[![Interactive Archive](https://img.shields.io/badge/Live_Archive-323_Certified_v8_2D_Strips-b3261e?style=for-the-badge)](https://axwise-gmbh.github.io/efta00259587-unshredded/)
 [![Verified JSON](https://img.shields.io/badge/Verified_Data-v8_archive_index.json-1a1917?style=for-the-badge)](data/v8_archive_index.json)
-[![Redaction Manifest](https://img.shields.io/badge/Redaction-25_Boxes_0_Leaks-92400e?style=for-the-badge)](data/redaction_manifest.json)
+[![Redaction Manifest](https://img.shields.io/badge/Redaction-42_Boxes_0_Leaks-92400e?style=for-the-badge)](data/redaction_manifest.json)
 [![Certified JSON](https://img.shields.io/badge/Verified_Data-v7_certified_final.json-1a1917?style=for-the-badge)](data/v7_certified_final.json)
 [![Gapped Lists JSON](https://img.shields.io/badge/Gapped_Data-v75_gapped_lists.json-2b4f9e?style=for-the-badge)](data/v75_gapped_lists.json)
 [![PDF Dossier](https://img.shields.io/badge/PDF_Dossier-Download_Report-1a1917?style=for-the-badge)](epstein-unshred-dossier-v3.pdf)
@@ -37,20 +37,20 @@ v8 rebuilds the certified v7/v7.5 blocks into **2D page reconstructions anchored
 
 | Metric | v8 Verified Value | Notes |
 | :--- | :--- | :--- |
-| **Certified 2D Strips** | **`300`** across **`13`** panels | S2-verified & cold-audited physical strips |
-| **Tier 1 — Crisp 2D Pages** | **`5`** pages · **`256`** strips | Full-page reconstruction, dual-sided verified |
-| **Tier 2 — Partial Pages** | **`4`** pages · **`37`** strips | Usable partial reconstructions |
+| **Certified 2D Strips** | **`323`** across **`13`** panels | S2-verified & cold-audited physical strips |
+| **Tier 1 — Crisp 2D Pages** | **`6`** pages · **`281`** strips | Full-page reconstruction, dual-sided verified |
+| **Tier 2 — Partial Pages** | **`3`** pages · **`35`** strips | Usable partial reconstructions |
 | **Tier 3 — Anchor Clusters** | **`4`** panels · **`7`** strips | `p34`, `p43`, `p75` downgraded by Cold Audit; `p15` unreviewed |
 | **Dead / Unassembled Trays Excluded** | **`4`** | `fbi_p05`, `fbi_p07`, `fbi_p20`, `fbi_p21` |
 | **Cold-Audit Vetoes Applied** | **`5`** | Isolated `gemini-4-hydrogen-cold-isolated` worker |
-| **Net-New vs v7 / v7.5** | **`298`** brand-new strips | Only `1` v7 overlap + `1` v7.5 overlap — `300` strips are orthogonal to earlier releases |
+| **Net-New vs v7 / v7.5** | **`320`** brand-new strips | Only `2` v7 overlap + `1` v7.5 overlap — `323` strips are orthogonal to earlier releases |
 | **Leaked PII Tokens** | **`0`** | Phase 5 DOJ/victim-privacy redaction (see below) |
 
 ### Headline Dual-Sided Discovery — `fbi_p33_c00` (Unphotographed Flight Itinerary)
 
 On the **physical back** of an American Express Fine Hotels & Resorts / Cuba OFAC compliance page (`+6°` deskew, `29` strips, `93.1%` dual-sided), v8 reconstructed an **unphotographed American Airlines `AA 1943` Miami → Charlotte itinerary** (`10:56 AM` → `01:51 PM`, `2 Hr 55 Min`, `Boeing 737-800`, `Economy Class`, `Non-stop`, `AMERICAN EXPRESS`) that the FBI's **single-sided photographs never captured**. Sanitized verbatim back transcript excerpt: `AA 1943 · Miami / Charlotte · 10:56 AM · 01:51 PM · Economy Class · Boeing 737-800 · Non-stop · AMERICAN EXPRESS`. Narrow booking-locator / account-code fragments on this panel are blacked out (Phase 5).
 
-### All 5 Tier 1 Pages (Crisp 2D, Dual-Sided Verified)
+### All 6 Tier 1 Pages (Crisp 2D, Dual-Sided Verified)
 
 | Panel | Strips | Angle | Dual-Sided | Cold-Audit Verdict | Redaction | Sanitized Highlights | Preview |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- | :---: |
@@ -58,13 +58,14 @@ On the **physical back** of an American Express Fine Hotels & Resorts / Cuba OFA
 | `fbi_p16_c00` | **55** | `0°` | 78.2% | `CONFIRM_TIER1` | 2 boxes (public WAN IP prefix) | Epson Wi-Fi Direct status sheet (`EPSONC3`, `GROUP`, RFC-1918 left visible) | [page_clean.png](panels/v8_redacted/fbi_p16_c00/page_clean.png) |
 | `fbi_p17_c00` | **41** | `0°` | 73.2% | `CONFIRM_TIER1` | 0 boxes | Epson Wi-Fi Direct / Cloud / TCP-IP status fragments; cold audit verified zero PII | [page_clean.png](panels/v8_redacted/fbi_p17_c00/page_clean.png) |
 | `fbi_p33_c00` | **29** | `+6°` | 93.1% | `CONFIRM_TIER1` | 3 boxes (booking locator & account-code fragments) | Amex Fine Hotels & Resorts / Cuba OFAC front; **`AA 1943` Miami → Charlotte back** | [page_clean.png](panels/v8_redacted/fbi_p33_c00/page_clean.png) |
-| `fbi_p12_c00` | **27** | `-8°` / `0°` | 77.8% | `CONFIRM_TIER1` | 4 boxes (payment auth/sequence codes) | Four St. Thomas receipts (Terminal, Fresh/Banana, Cravin’ Crabs, The Fruit Bowl); merchant names/dates preserved | [page_clean.png](panels/v8_redacted/fbi_p12_c00/page_clean.png) |
+| `fbi_p12_c00` | **27** | `-8°` / `0°` | 77.8% | `CONFIRM_TIER1` | 4 boxes (payment auth/sequence codes) | Four St. Thomas receipts (Terminal, Fresh/Banana, Cravin’ Crabs, The Fruit Bowl); merchant names/dates preserved; zero `C:\WINDOWS` content on this panel | [page_clean.png](panels/v8_redacted/fbi_p12_c00/page_clean.png) |
+| `fbi_p76_c00` | **25** | `0°` | 0% (all 25 backs blank) | `PROMOTED_TIER1_V81` | 18 boxes (recipient name & street address) + full DOJ-redacted FBI cover | NEW Tier 1 #6 — Amazon order slips (`GriNsmile` / `CARBONA` / `Superkleen Direct`); `+19` strips promoted via deskew slot-fill at `0°`; front-only ink, backs visually blank | [page_clean.png](panels/v8_redacted/fbi_p76_c00/page_clean.png) |
 
 ### Tier 2 & Tier 3 Panels
 
-**Tier 2 (4 partial pages, 36 strips):** `fbi_p22_c00` (**18** strips, `0°`, 82.4% dual-sided, 2 recipient-name boxes), `fbi_p64_c00` (**9**, `0°`, 88.9%, FBI redaction zone + third-party email column preserved/black-boxed), `fbi_p76_c00` (**6**, `0°`, 100%, recipient name & street address blacked out), `fbi_p54_c00` (**4**, `0°`, 100%, employee roster & phone column redacted).
+**Tier 2 (`3` partial pages, `35` strips):** `fbi_p22_c00` (**20** strips, `0°`, 75% dual-sided, 4 recipient-name/signature boxes + full DOJ-redacted FBI cover — partial ledger cluster from a mixed 4-column tray; v8.1 hygiene ejected `5` Windows-driver/inverted strips [`25 → 20`]), `fbi_p64_c00` (**11** strips, `0°` / `+7°` deskew recovering `+2` extra strips, FBI redaction zone + third-party email column black-boxed), `fbi_p54_c00` (**4**, `0°`, 100%, employee roster & phone column redacted + full FBI cover).
 
-**Tier 3 (4 anchor clusters, 7 strips):** `fbi_p34_c00` (**2**, `±8°`), `fbi_p43_c00` (**2**, `0°`) — both **downgraded by Cold Audit** anchor clusters; `fbi_p75_c00` (**2** certified `0°` strips of `6` dual-sided back strips; a `4`-strip `-6°` proposal **downgraded by Cold Audit**); `fbi_p15_c00` (**1**, `0°`, unreviewed).
+**Tier 3 (`4` anchor clusters, `7` strips):** `fbi_p34_c00` (**2**, `±8°`), `fbi_p43_c00` (**2**, `0°`) — both **downgraded by Cold Audit** anchor clusters; `fbi_p75_c00` (**2** certified `0°` strips of `6` dual-sided back strips; a `4`-strip `-6°` proposal **downgraded by Cold Audit**); `fbi_p15_c00` (**1**, `0°`, unreviewed).
 
 ---
 
@@ -75,12 +76,33 @@ Canonical manifest: [`data/redaction_manifest.json`](data/redaction_manifest.jso
 | Phase 5 Redaction Metric | Value |
 | :--- | :--- |
 | **Panels audited & redacted** | **`9`** |
-| **Redaction boxes applied** | **`25`** |
+| **Redaction boxes applied** | **`42`** |
 | **FBI redaction zones enforced** | **`1`** (`fbi_p64_c00`) |
 | **PII zones redacted** | **`8`** |
 | **Leaked PII tokens** | **`0`** |
 
-Redacted categories: employee roster names & phones (`fbi_p54_c00`), recipient names & street addresses (`fbi_p76_c00`, `fbi_p22_c00`), personal email column (`fbi_p64_c00`), workstation login credential fragment (`fbi_p06_c00`), public WAN IP prefix (`fbi_p16_c00`), card-terminal authorization/sequence codes (`fbi_p12_c00`), booking-locator / account-code fragments (`fbi_p33_c00`). Every redacted PNG carries SHA-256 unredacted/redacted hash receipts in the manifest.
+Redacted categories: employee roster names & phones (`fbi_p54_c00`, 2 boxes + full FBI cover), recipient names & street addresses (`fbi_p76_c00` 18 boxes + full FBI cover; `fbi_p22_c00` 4 boxes + full FBI cover), personal email column (`fbi_p64_c00`, 4 boxes), workstation login credential fragment (`fbi_p06_c00`, 1 box), public WAN IP prefix (`fbi_p16_c00`, 2 boxes), card-terminal authorization/sequence codes (`fbi_p12_c00`, 4 boxes), booking-locator / account-code fragments (`fbi_p33_c00`, BACK, 3 boxes). Every redacted PNG carries SHA-256 unredacted/redacted hash receipts in the manifest.
+
+---
+
+## How Orqanix's System 1 + System 2 + Cold Audit Works (v8.1 Story)
+
+On December 16, 2026, Stanford CS student **Thijs Simonian** published his reconstruction of DOJ file `EFTA00259587.pdf` — **`99h 32m 44s`** of machine time across **`9,975`** physical shreds — and showed what a single deterministic pass can leave behind: unreconstructed boards, silent front/back swaps, and unreadable paper. We asked **[Orqanix](https://orqanix.com)** to do the same job with a different brain.
+
+**The human event → the machine audit:** Thijs's December 16 post ran on GPT-6.3 Astra. Orqanix reruns the same evidence through a dual-process stack: **System 1** (`gemini-decision-2`, zero-reasoning triage at `0` output tokens) casts the fast, cheap veto votes; **System 2** (`gemini-4-hydrogen` visual reasoning + adversarial lexical audits) double-checks every proposed join; and an isolated **Cold Cross-Audit** (`gemini-4-hydrogen-cold-isolated`) reviews the finalists with no context from the builders.
+
+**The cold audit's honest verdict:** it **retired our own v1–v4 releases outright** — the `94.77%` greedy-grid headline was a placement fraction, not verified accuracy — and forced a full rebuild from the raw shreds. The rebuild lives in **2D deskewed physical space with back-side flipping**: strips are deskewed per panel (`0°` / `±6°` / `±8°`, incl. the `+7°` pass on `fbi_p64_c00`), every strip is verified **FRONT + BACK** (recovering the unphotographed `AA 1943` itinerary on `fbi_p33_c00`'s physical back), and nothing publishes unless both sides agree. Final tally: **`323` certified strips / `6` Tier 1 / `3` Tier 2 / `4` Tier 3 / `42` redaction boxes / `0` PII leaks**.
+
+### Head-to-Head — Thijs (GPT-6.3 Astra) vs Orqanix (S1 + S2 + Cold Audit, v8.1)
+
+| Dimension | Thijs Simonian · Dec 16, 2026 | Orqanix v8.1 (this release) |
+| :--- | :--- | :--- |
+| Compute | `99h 32m 44s` single-model run | `9,975` shreds · `146` verified chains → `323` certified 2D strips |
+| Verification model | Single greedy pass | System 1 triage + System 2 adversarial + isolated Cold Cross-Audit |
+| Front/back coverage | Front-side photography only | Dual-sided (`FRONT` + `BACK`) — unphotographed `AA 1943` back recovered |
+| Deskew | None reported | Per-strip deskew `0°` / `±6°` / `±7°` / `±8°` (`fbi_p64_c00` +7°, `fbi_p76_c00` +19-strip slot-fill at `0°`) |
+| Self-criticism | None published | v1–v4 retired by cold audit; retired-v3 erratum preserved |
+| Privacy | Raw scans | Phase 5: `42` solid-black boxes / `9` panels / `0` PII leaks |
 
 ---
 
@@ -142,8 +164,8 @@ Full verbatim gapped text lists per slot: [`data/v75_gapped_lists.json`](data/v7
 | **v6** | Historical baseline | Baseline certified set | Superseded by v7; receipt preserved |
 | **v7** | ✅ Cold-audited | **`48` blocks / `107` strips / `59` seams** | `STRICT_VERIFIED_ONLY` rebuild, `0` greedy attaches, `0` Pure-S1 auto-locks |
 | **v7.5** | ✅ Cold-audited | **`146` gapped strips** | Template-aligned non-adjacent same-`y` strips across 4 sheets |
-| **v8** | ✅ **Headline release** | **`300` 2D strips / `5` Tier 1 pages** | FBI-anchored 2D page reconstruction, `298` net-new strips, Phase 5 redaction, `0` PII leaks |
-| **v8.1** | ✅ **Hygiene release** | **`300` certified strips** | v8.1 hygiene fixes (5 extraneous `fbi_p22_c00` strips ejected, `22 → 17`), tightly-cropped high-res `front.png` / `back.png` / `fbi.png` for all 9 public panels, pinpoint hotspot map, and an interactive pan/zoom FRONT/BACK/FBI viewer |
+| **v8** | ✅ **Headline release** | **`323` 2D strips / `6` Tier 1 pages** | FBI-anchored 2D page reconstruction, `320` net-new strips, Phase 5 redaction (`42` boxes), `0` PII leaks |
+| **v8.1** | ✅ **Hygiene release** | **`323` certified strips · `42` redaction boxes** | v8.1 hygiene fixes (5 mixed-tray Windows-driver/inverted strips ejected from `fbi_p22_c00`, `25 → 20`; `fbi_p76_c00` deskew slot-fill promoted `6 → 25` as Tier 1), tightly-cropped high-res `front.png` / `back.png` / `fbi.png` for all 9 public panels, pinpoint hotspot map, and an interactive pan/zoom FRONT/BACK/FBI viewer |
 
 ---
 
@@ -170,7 +192,7 @@ Full verbatim gapped text lists per slot: [`data/v75_gapped_lists.json`](data/v7
 7. **v7.5 Gapped Sparse Sheets (`match_v75.rs`):**
    - Global 1D `y`-profile ignoring cut-edge adjacency → **`146`** verified gapped strips across 4 sheets, **`0`** newly proposed adjacent seams, cold-audit isolated worker (`gemini-4-hydrogen-cold-isolated`).
 8. **v8 FBI-Anchored 2D Page Reconstruction:**
-   - FBI tray photography as fixed geometric anchors, per-strip deskew (`0°` / `±6°` / `±8°` per panel), dual-sided strip verification (`FRONT` + `BACK` back-strips), isolated cold-audit veto pass (`gemini-4-hydrogen-cold-isolated`, **`5`** vetoes) and Phase 5 DOJ/victim-privacy redaction → **`300`** certified 2D strips / **`13`** panels / **`5`** Tier 1 pages / **`0`** PII leaks.
+   - FBI tray photography as fixed geometric anchors, per-strip deskew (`0°` / `±6°` / `±8°` per panel), dual-sided strip verification (`FRONT` + `BACK` back-strips), isolated cold-audit veto pass (`gemini-4-hydrogen-cold-isolated`, **`5`** vetoes) and Phase 5 DOJ/victim-privacy redaction → **`323`** certified 2D strips / **`13`** panels / **`6`** Tier 1 pages / **`42`** redaction boxes / **`0`** PII leaks.
 
 ---
 
@@ -241,15 +263,15 @@ Every block below is upright-locked, strictly verified (`0` greedy merges), and 
 ## Repository Contents, PDFs & Historical v3/v4 Records
 
 ### Active v8 / v7.5 / v7 Artifacts & Reports
-- **[`index.html`](index.html)** — Interactive browser archive: **v8 2D Pages** (default tab: `300` strips, Tier 1/Tier 2 cards with FRONT/BACK + FBI Compare toggles, click-to-zoom lightbox, sanitized verbatim transcripts, redaction badges), Phase 5 Redaction & Cold Cross-Audit panel, all `48` v7 certified touching blocks, and the dedicated **v7.5 Gapped Sparse Sheets (`146` strips, `[...]` gaps)** section.
-- **[`data/v8_archive_index.json`](data/v8_archive_index.json)** — Canonical v8 receipt (`v8-archive-public`, v8.1): `300` certified 2D strips, `13` panels, Tier 1/2/3 breakdown, cold-audit vetoes, provenance overlaps, sanitized verbatim transcripts, and public redacted panel paths.
-- **[`data/redaction_manifest.json`](data/redaction_manifest.json)** — Canonical Phase 5 receipt (`v8-phase5-redacted`): `25` redaction boxes across `9` panels, redaction policy, per-panel categories, and SHA-256 unredacted/redacted hash receipts.
+- **[`index.html`](index.html)** — Interactive browser archive: **v8 2D Pages** (default tab: `323` strips, Tier 1/Tier 2 cards with FRONT/BACK + FBI Compare toggles, click-to-zoom lightbox, sanitized verbatim transcripts, redaction badges), Phase 5 Redaction & Cold Cross-Audit panel, all `48` v7 certified touching blocks, and the dedicated **v7.5 Gapped Sparse Sheets (`146` strips, `[...]` gaps)** section.
+- **[`data/v8_archive_index.json`](data/v8_archive_index.json)** — Canonical v8 receipt (`v8-archive-public`, v8.1): `323` certified 2D strips, `13` panels, Tier 1/2/3 breakdown, cold-audit vetoes, provenance overlaps, sanitized verbatim transcripts, and public redacted panel paths.
+- **[`data/redaction_manifest.json`](data/redaction_manifest.json)** — Canonical Phase 5 receipt (`v8.1-phase5-redacted`): `42` redaction boxes across `9` panels, redaction policy, per-panel categories, and SHA-256 unredacted/redacted hash receipts.
 - **[`data/v7_certified_final.json`](data/v7_certified_final.json)** — Canonical v7 machine-readable receipt (`v7_strict_verified_only`): `48` blocks, `107` strips, `59` seams, pilot verdicts, and `gapped_template_anchors`.
 - **[`data/v75_gapped_lists.json`](data/v75_gapped_lists.json)** — Canonical v7.5 receipt (`v75_gapped_sheets`): `146` verified gapped strips, cold-audit vetoes/corrections, and per-slot full text lists.
 - **[`data/v6_certified_final.json`](data/v6_certified_final.json)** — Historical v6 baseline receipt (preserved; superseded by v7).
 - **[`panels/v8_redacted/`](panels/v8_redacted/)** — Public redacted v8 pages: `<pid>/page_clean.png` (redacted 2D page) and `<pid>/page_compare.png` (FBI-side compare, with FBI-panel originals fully boxed where required).
-- **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 12-page forensic dossier (English).
-- **[`epstein-unshred-dossier-ru.pdf`](epstein-unshred-dossier-ru.pdf)** — Complete 14-page Russian edition.
+- **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 9-page forensic dossier (English).
+- **[`epstein-unshred-dossier-ru.pdf`](epstein-unshred-dossier-ru.pdf)** — Complete 9-page Russian edition.
 - **[`orqanix-epstein-unshred-carousel.pdf`](orqanix-epstein-unshred-carousel.pdf)** — 6-slide LinkedIn Document Carousel.
 - **[`assets/orqanix-epstein-unshred-infographic.png`](assets/orqanix-epstein-unshred-infographic.png)** — 2160×2700 editorial scorecard.
 

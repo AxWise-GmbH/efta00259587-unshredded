@@ -1,15 +1,15 @@
 {
- "version": "v8-archive-public",
+ "version": "v8.1-archive-public",
  "summary": {
-  "certified_strips": 299,
+  "certified_strips": 323,
   "panels": 13,
   "tier1": {
-   "panels": 5,
-   "strips": 256
+   "panels": 6,
+   "strips": 281
   },
   "tier2": {
-   "panels": 4,
-   "strips": 36
+   "panels": 3,
+   "strips": 35
   },
   "tier3": {
    "panels": 4,
@@ -17,9 +17,9 @@
   },
   "dead_unassembled_trays_excluded": 4,
   "cold_audit_vetoes_applied": 5,
-  "v7_overlap": 1,
+  "v7_overlap": 2,
   "v75_overlap": 1,
-  "net_new_v8_strips": 297,
+  "net_new_v8_strips": 320,
   "leaked_pii_count": 0
  },
  "excluded_dead_panels": [
@@ -36,12 +36,11 @@
   ]
  },
  "redaction_summary": {
-  "panels_redacted": 9,
-  "total_redaction_boxes": 25,
+  "panels_audited": 9,
+  "total_redaction_boxes": 42,
   "fbi_redaction_zones_enforced": 1,
   "pii_zones_redacted": 8,
-  "leaked_pii_count": 0,
-  "manifest": "redaction_manifest.json"
+  "leaked_pii_count": 0
  },
  "panels": [
   {
@@ -94,7 +93,7 @@
    },
    "fbi_redaction_boxes": 0,
    "cold_audit_verdict": "CONFIRM_TIER1",
-   "verbatim_front": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [REDACTED: payment auth/sequence code]",
+   "verbatim_front": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [REDACTED: payment credential code]",
    "verbatim_back": "[Visually blank thermal receipt backs]",
    "redaction": {
     "redactions": 4,
@@ -205,22 +204,22 @@
   {
    "panel_id": "fbi_p22_c00",
    "tier": 2,
-   "strip_count": 17,
+   "strip_count": 20,
    "angles": [
     0
    ],
-   "dual_sided_back_strips": 14,
-   "med_corr": 0.7381,
+   "dual_sided_back_strips": 15,
+   "med_corr": 0.7335,
    "provenance": {
     "v7_overlap_count": 0,
-    "v75_overlap_count": 0
+    "v75_overlap_count": 1
    },
    "fbi_redaction_boxes": 0,
    "cold_audit_verdict": "CONFIRM_TIER2",
-   "verbatim_front": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...]",
+   "verbatim_front": "Cash Expenses ledger header | Groceries | [REDACTED] recipient first names | 7/19/19 | $1,848.25 | Amount Withdrawn / Charged To / Date columns | Groceries/Misc expense rows",
    "verbatim_back": "[Visually blank]",
    "redaction": {
-    "redactions": 2,
+    "redactions": 4,
     "category": "recipient_name"
    },
    "public": {
@@ -230,12 +229,12 @@
     "back": "panels/v8_redacted/fbi_p22_c00/back.png",
     "fbi": "panels/v8_redacted/fbi_p22_c00/fbi.png",
     "crop_dims": [
-     1180,
-     1046
+     1358,
+     1070
     ],
     "fbi_redacted": true
    },
-   "dual_sided_back_ink_pct": 82.4
+   "dual_sided_back_ink_pct": 75.0
   },
   {
    "panel_id": "fbi_p33_c00",
@@ -351,19 +350,20 @@
   {
    "panel_id": "fbi_p64_c00",
    "tier": 2,
-   "strip_count": 9,
+   "strip_count": 11,
    "angles": [
-    0
+    0,
+    7
    ],
    "dual_sided_back_strips": 8,
    "med_corr": 0.7981,
    "provenance": {
-    "v7_overlap_count": 0,
+    "v7_overlap_count": 1,
     "v75_overlap_count": 0
    },
    "fbi_redaction_boxes": 2,
    "cold_audit_verdict": "CONFIRM_TIER2",
-   "verbatim_front": "m / @ / i@ | in / 8: / ya / l.c | or / 5:4 / oo / m, / il | [Expedia logo] / Th | See[...] / [...]e[...] / u[...] / [...]e y[...] | Ex[...] / Ex[...] / Tu[...] / To[...] | e[...]",
+   "verbatim_front": "[REDACTED] third-party email column | printed letter rows at +7deg tilt | [REDACTED] FBI black-box zones",
    "verbatim_back": "[Visually blank paper backs]",
    "redaction": {
     "redactions": 4,
@@ -376,11 +376,12 @@
     "back": "panels/v8_redacted/fbi_p64_c00/back.png",
     "fbi": "panels/v8_redacted/fbi_p64_c00/fbi.png",
     "crop_dims": [
-     1276,
+     1364,
      694
     ],
     "fbi_redacted": false
-   }
+   },
+   "dual_sided_back_ink_pct": 72.7
   },
   {
    "panel_id": "fbi_p75_c00",
@@ -407,23 +408,23 @@
   },
   {
    "panel_id": "fbi_p76_c00",
-   "tier": 2,
-   "strip_count": 6,
+   "tier": 1,
+   "strip_count": 25,
    "angles": [
     0
    ],
-   "dual_sided_back_strips": 6,
-   "med_corr": 0.7147,
+   "dual_sided_back_strips": 0,
+   "med_corr": 0.7329,
    "provenance": {
     "v7_overlap_count": 0,
     "v75_overlap_count": 0
    },
    "fbi_redaction_boxes": 0,
-   "cold_audit_verdict": "CONFIRM_TIER2",
-   "verbatim_front": "be[...] / S[...] / Sh[...] | mil[...] / w[...] / Ad[...] / TI[...] / LL[...] / H,[...] | ns[...] / : F[...] / oy:[...] / tio[...] | EL[...] / B[...] / d [...] / bir[...] / Da[...] | e ^[...] / re[...] / A [...] / W[...] / FL[...] | re[...] / NA[...] / leer[...]",
+   "cold_audit_verdict": "PROMOTED_TIER1_V81",
+   "verbatim_front": "GriNsmile | CARBONA | Superkleen Direct | [REDACTED] recipient name & street address | Amazon shipment packing-slip columns (Item / Total / Subtotal / Shipments) | [REDACTED] DOJ solid-black",
    "verbatim_back": "[Visually blank paper backs]",
    "redaction": {
-    "redactions": 3,
+    "redactions": 18,
     "category": "recipient_name_and_street_address"
    },
    "public": {
@@ -433,11 +434,12 @@
     "back": "panels/v8_redacted/fbi_p76_c00/back.png",
     "fbi": "panels/v8_redacted/fbi_p76_c00/fbi.png",
     "crop_dims": [
-     1156,
-     692
+     1198,
+     1082
     ],
     "fbi_redacted": true
-   }
+   },
+   "dual_sided_back_ink_pct": 0.0
   }
  ]
 }

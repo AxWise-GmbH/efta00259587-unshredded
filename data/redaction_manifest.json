@@ -1,9 +1,9 @@
 {
- "version": "v8-phase5-redacted",
+ "version": "v8.1-phase5-redacted",
  "policy": "DOJ / victim-privacy mandatory redaction: solid-black boxes (+12px 2x padding, pane-clipped) over FBI redaction zones, third-party email columns, employee roster, workstation credentials, public WAN IP, payment auth/sequence codes, recipient names/addresses, booking-locator fragments. Back pane boxes are mirrored (x_back = W2 - (x2 + w2)).",
  "totals": {
   "panels_audited": 9,
-  "total_redaction_boxes": 25,
+  "total_redaction_boxes": 42,
   "fbi_redaction_zones_enforced": 1,
   "pii_zones_redacted": 8,
   "leaked_pii_count": 0
@@ -221,9 +221,9 @@
      ]
     ]
    },
-   "sha256_unredacted_clean": "b7544841daec2790815cbee4db8ec3e8b26430d9ea2472920e063969da0cb67e",
-   "sha256_redacted_clean": "90e53773ed31c61ba4e7b07a96c43f3c83d37cd5d45a098ba4a5cfa791905156",
-   "sha256_redacted_compare": "43e24f634f47bc61ea56a7572f2a64ad6113e53ac456c2d5594d8d8a4c272218",
+   "sha256_unredacted_clean": "cae23794bdd27921ee44c36fe7497fe1b7e90fbc062a76aa3652aa7907efdbed",
+   "sha256_redacted_clean": "6cfef29478d6bdf88a6164d4aab504fbdf2c32d345a04e5775229ed1d83b55cd",
+   "sha256_redacted_compare": "5a53e79cc858364a8264eea18bd57db401f4b48da0f8052fdd7d6470aadc590b",
    "public_paths": {
     "page_clean": "panels/v8_redacted/fbi_p64_c00/page_clean.png",
     "page_compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png"
@@ -360,11 +360,26 @@
   {
    "panel_id": "fbi_p76_c00",
    "category": "recipient_name_and_street_address",
-   "reason": "Recipient name + street address strips (319, 3416, 2111); full FBI-panel original redacted on compare pane to prevent unrecovered address-block leaks",
+   "reason": "Recipient name + street address strips (319, 3416, 2111) + 15 PII-flagged deskew-slot-fill strips; full FBI-panel original redacted on compare pane to prevent unrecovered address-block leaks",
    "piece_ids": [
     319,
     3416,
-    2111
+    2111,
+    8783,
+    4177,
+    9012,
+    3402,
+    36,
+    8229,
+    8809,
+    8075,
+    7991,
+    8800,
+    7735,
+    1230,
+    7287,
+    4892,
+    9027
    ],
    "clean_boxes": {
     "clean_front": [
@@ -385,6 +400,96 @@
       650,
       724,
       962
+     ],
+     [
+      438,
+      334,
+      490,
+      632
+     ],
+     [
+      356,
+      414,
+      408,
+      698
+     ],
+     [
+      142,
+      436,
+      192,
+      732
+     ],
+     [
+      170,
+      442,
+      222,
+      714
+     ],
+     [
+      414,
+      446,
+      466,
+      738
+     ],
+     [
+      610,
+      446,
+      662,
+      746
+     ],
+     [
+      858,
+      466,
+      910,
+      762
+     ],
+     [
+      224,
+      468,
+      276,
+      760
+     ],
+     [
+      1104,
+      540,
+      1156,
+      836
+     ],
+     [
+      244,
+      570,
+      296,
+      866
+     ],
+     [
+      762,
+      584,
+      814,
+      876
+     ],
+     [
+      1172,
+      690,
+      1224,
+      986
+     ],
+     [
+      734,
+      716,
+      786,
+      1012
+     ],
+     [
+      888,
+      716,
+      940,
+      1006
+     ],
+     [
+      1104,
+      1092,
+      1156,
+      1384
      ]
     ],
     "clean_back": [
@@ -405,6 +510,96 @@
       650,
       2064,
       962
+     ],
+     [
+      2246,
+      334,
+      2298,
+      632
+     ],
+     [
+      2328,
+      414,
+      2380,
+      698
+     ],
+     [
+      2544,
+      436,
+      2594,
+      732
+     ],
+     [
+      2514,
+      442,
+      2566,
+      714
+     ],
+     [
+      2270,
+      446,
+      2322,
+      738
+     ],
+     [
+      2074,
+      446,
+      2126,
+      746
+     ],
+     [
+      1826,
+      466,
+      1878,
+      762
+     ],
+     [
+      2460,
+      468,
+      2512,
+      760
+     ],
+     [
+      1580,
+      540,
+      1632,
+      836
+     ],
+     [
+      2440,
+      570,
+      2492,
+      866
+     ],
+     [
+      1922,
+      584,
+      1974,
+      876
+     ],
+     [
+      1512,
+      690,
+      1564,
+      986
+     ],
+     [
+      1950,
+      716,
+      2002,
+      1012
+     ],
+     [
+      1796,
+      716,
+      1848,
+      1006
+     ],
+     [
+      1580,
+      1092,
+      1632,
+      1384
      ]
     ]
    },
@@ -427,6 +622,96 @@
       650,
       724,
       962
+     ],
+     [
+      438,
+      334,
+      490,
+      632
+     ],
+     [
+      356,
+      414,
+      408,
+      698
+     ],
+     [
+      142,
+      436,
+      192,
+      732
+     ],
+     [
+      170,
+      442,
+      222,
+      714
+     ],
+     [
+      414,
+      446,
+      466,
+      738
+     ],
+     [
+      610,
+      446,
+      662,
+      746
+     ],
+     [
+      858,
+      466,
+      910,
+      762
+     ],
+     [
+      224,
+      468,
+      276,
+      760
+     ],
+     [
+      1104,
+      540,
+      1156,
+      836
+     ],
+     [
+      244,
+      570,
+      296,
+      866
+     ],
+     [
+      762,
+      584,
+      814,
+      876
+     ],
+     [
+      1172,
+      690,
+      1224,
+      986
+     ],
+     [
+      734,
+      716,
+      786,
+      1012
+     ],
+     [
+      888,
+      716,
+      940,
+      1006
+     ],
+     [
+      1104,
+      1092,
+      1156,
+      1384
      ]
     ],
     "cmp_front": [
@@ -447,6 +732,96 @@
       650,
       2092,
       962
+     ],
+     [
+      1806,
+      334,
+      1858,
+      632
+     ],
+     [
+      1724,
+      414,
+      1776,
+      698
+     ],
+     [
+      1510,
+      436,
+      1560,
+      732
+     ],
+     [
+      1538,
+      442,
+      1590,
+      714
+     ],
+     [
+      1782,
+      446,
+      1834,
+      738
+     ],
+     [
+      1978,
+      446,
+      2030,
+      746
+     ],
+     [
+      2226,
+      466,
+      2278,
+      762
+     ],
+     [
+      1592,
+      468,
+      1644,
+      760
+     ],
+     [
+      2472,
+      540,
+      2524,
+      836
+     ],
+     [
+      1612,
+      570,
+      1664,
+      866
+     ],
+     [
+      2130,
+      584,
+      2182,
+      876
+     ],
+     [
+      2540,
+      690,
+      2592,
+      986
+     ],
+     [
+      2102,
+      716,
+      2154,
+      1012
+     ],
+     [
+      2256,
+      716,
+      2308,
+      1006
+     ],
+     [
+      2472,
+      1092,
+      2524,
+      1384
      ]
     ],
     "cmp_back": [
@@ -467,6 +842,96 @@
       650,
       3424,
       962
+     ],
+     [
+      3606,
+      334,
+      3658,
+      632
+     ],
+     [
+      3688,
+      414,
+      3740,
+      698
+     ],
+     [
+      3904,
+      436,
+      3954,
+      732
+     ],
+     [
+      3874,
+      442,
+      3926,
+      714
+     ],
+     [
+      3630,
+      446,
+      3682,
+      738
+     ],
+     [
+      3434,
+      446,
+      3486,
+      746
+     ],
+     [
+      3186,
+      466,
+      3238,
+      762
+     ],
+     [
+      3820,
+      468,
+      3872,
+      760
+     ],
+     [
+      2940,
+      540,
+      2992,
+      836
+     ],
+     [
+      3800,
+      570,
+      3852,
+      866
+     ],
+     [
+      3282,
+      584,
+      3334,
+      876
+     ],
+     [
+      2872,
+      690,
+      2924,
+      986
+     ],
+     [
+      3310,
+      716,
+      3362,
+      1012
+     ],
+     [
+      3156,
+      716,
+      3208,
+      1006
+     ],
+     [
+      2940,
+      1092,
+      2992,
+      1384
      ]
     ],
     "extra_compare": [
@@ -478,9 +943,9 @@
      ]
     ]
    },
-   "sha256_unredacted_clean": "815a241837fd2505d4eb4003fb8932414ddaaf0b615c6f1ed11ee68df69607f0",
-   "sha256_redacted_clean": "be06a756e31436300312ba0e6750e84dd25009bfce99e1c7d9c40a9edf6776e7",
-   "sha256_redacted_compare": "0b659049a0fa5f342f5202d7cbcd49279e7b2fb61ddc07b129e8f57f8c74ee91",
+   "sha256_unredacted_clean": "1f5b062d2318e370486533467c692976c7802d4a889758939db36671654bc38e",
+   "sha256_redacted_clean": "96fd70f5a036a8cbefdf6cfceb781f6d41b27fe7cb016942d90091f80ebfa882",
+   "sha256_redacted_compare": "ed26ab462e4011ed5435bdba12a604dab3f89e5bac2e077dd863cf38c5a6d233",
    "public_paths": {
     "page_clean": "panels/v8_redacted/fbi_p76_c00/page_clean.png",
     "page_compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png"
@@ -489,10 +954,12 @@
   {
    "panel_id": "fbi_p22_c00",
    "category": "recipient_name",
-   "reason": "Recipient first-name strips (6942, 7144); full FBI-panel original redacted on compare pane to prevent unrecovered staff-name/phone leaks",
+   "reason": "Recipient first-name strips (6942, 7144) + newly-caught private individual (6662) and cursive signature (6687); full FBI-panel original redacted on compare pane to prevent unrecovered staff-name/phone leaks",
    "piece_ids": [
     6942,
-    7144
+    7144,
+    6662,
+    6687
    ],
    "clean_boxes": {
     "clean_front": [
@@ -507,6 +974,18 @@
       392,
       830,
       440
+     ],
+     [
+      832,
+      1014,
+      1112,
+      1062
+     ],
+     [
+      300,
+      98,
+      582,
+      146
      ]
     ],
     "clean_back": [
@@ -521,6 +1000,18 @@
       392,
       2238,
       440
+     ],
+     [
+      1684,
+      1014,
+      1964,
+      1062
+     ],
+     [
+      2214,
+      98,
+      2496,
+      146
      ]
     ]
    },
@@ -537,6 +1028,18 @@
       392,
       830,
       440
+     ],
+     [
+      832,
+      1014,
+      1112,
+      1062
+     ],
+     [
+      300,
+      98,
+      582,
+      146
      ]
     ],
     "cmp_front": [
@@ -551,6 +1054,18 @@
       392,
       2228,
       440
+     ],
+     [
+      2230,
+      1014,
+      2510,
+      1062
+     ],
+     [
+      1698,
+      98,
+      1980,
+      146
      ]
     ],
     "cmp_back": [
@@ -565,6 +1080,18 @@
       392,
       3628,
       440
+     ],
+     [
+      3074,
+      1014,
+      3354,
+      1062
+     ],
+     [
+      3604,
+      98,
+      3886,
+      146
      ]
     ],
     "extra_compare": [
@@ -576,9 +1103,9 @@
      ]
     ]
    },
-   "sha256_unredacted_clean": "9f09c4dff04cd60cf248e634db2e7bb8efe3d2897db03959c110555e2760940c",
-   "sha256_redacted_clean": "10243edabfe5b3d09f5ef482785091dee69a8b64087f724babdeaff921de6f6b",
-   "sha256_redacted_compare": "01c83783b302bfc9d1efcacbda13703cc812e81c62045c0bc21df75ab8696fe7",
+   "sha256_unredacted_clean": "7704352e61f4a67dfd12174500510dfd2f394efc74ae8bf0655717393329c82e",
+   "sha256_redacted_clean": "2c4fb11e728053cde6fd55a045b6793fcf7b76f28eaa2f977ab639244f4a75df",
+   "sha256_redacted_compare": "477a82855807c390fb8b3a73d7a38108ccc0b43429d984a53d2350043464e516",
    "public_paths": {
     "page_clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png",
     "page_compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png"
