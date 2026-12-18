@@ -285,7 +285,7 @@ Every block below is upright-locked, strictly verified (`0` greedy merges), and 
 Release v8.1 certifies **`323` / `9,975` strips** (**`3.24%`** of the corpus, cold-audited & DOJ/PII-redacted; **`320`** net-new strips orthogonal to v7/v7.5).
 
 **Done & Validated in Release v8.1 (`323` strips):**
-- **`6` Tier 1 reconstructed pages (`281` strips):** `fbi_p18_c00` (`69`), `fbi_p12_c00` (`66`), `fbi_p07_c00` (`47`), `fbi_p33_c00` (`39` — with the `AA 1943` back-side discovery), `fbi_p02_c00` (`35`), and newly promoted `fbi_p76_c00` (`25` — Amazon order).
+- **`6` Tier 1 reconstructed pages (`281` strips):** `fbi_p06_c00` (`104`), `fbi_p16_c00` (`55`), `fbi_p17_c00` (`41`), `fbi_p33_c00` (`29` — with the `AA 1943` back-side discovery), `fbi_p12_c00` (`27`), and newly promoted `fbi_p76_c00` (`25` — Amazon order slips).
 - **`3` Tier 2 partial panels (`35` strips):** `fbi_p22_c00` (`20` clean ledger strips — mixed tray; Windows-driver strips rejected), `fbi_p64_c00` (`11` strips at `+7°` deskew), `fbi_p54_c00` (`4` strips).
 - **`4` Tier 3 verified micro-fragments (`7` strips)** retained in `data/` + manifest only (`4` dead unassembled sorting trays excluded; `5` cold-audit vetoes applied).
 - **`42` Phase-5 solid-black DOJ/PII redaction boxes** across `9` audited public panels — `0` PII leaks verified visually and programmatically across HTML, JSON, and all PDFs.
