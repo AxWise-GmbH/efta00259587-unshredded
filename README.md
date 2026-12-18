@@ -7,7 +7,7 @@
 [![Redaction Manifest](https://img.shields.io/badge/Redaction-42_Boxes_0_Leaks-92400e?style=for-the-badge)](data/redaction_manifest.json)
 [![Certified JSON](https://img.shields.io/badge/Verified_Data-v7_certified_final.json-1a1917?style=for-the-badge)](data/v7_certified_final.json)
 [![Gapped Lists JSON](https://img.shields.io/badge/Gapped_Data-v75_gapped_lists.json-2b4f9e?style=for-the-badge)](data/v75_gapped_lists.json)
-[![PDF Dossier](https://img.shields.io/badge/PDF_Dossier-Download_Report-1a1917?style=for-the-badge)](epstein-unshred-dossier-v3.pdf)
+[![PDF Dossier](https://img.shields.io/badge/PDF_Dossier-Download_Report-1a1917?style=for-the-badge)](epstein-unshred-dossier-v8.1.pdf)
 [![Orqanix](https://img.shields.io/badge/Built_with-Orqanix_S1%2BS2%2BCold-2b4f9e?style=for-the-badge)](https://orqanix.com)
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 > ## ⚠️ Retired-v3 Erratum Notice (Corrected Greedy-Grid Denominator)
 >
-> We audited and retired our earlier v3 headline claim of **`94.77%`**. The exact retired-v3 greedy grid-placement fraction is **`7,544 / 7,960`** (`94.77%`, matching the PDF dossiers) — `9,975` remains only the **total shreds extracted** across the 109-page DOJ PDF. That v3 metric measured *greedy grid attachment* inside Rust, **not** verified true-neighbor accuracy.
+> We audited and retired our earlier v3 headline claim of **`94.77%`**. The actually-published Dec 17 v3 headline was **`9,453 / 9,975`** (**`94.77%`** — matching the original Dec 17 LinkedIn post, PDF v3 page 1, and `data/ocr_orientation_report.json`); an intermediate draft of this erratum had misquoted the denominator as `7,544 / 7,960`, contradicting the published v3 release — corrected here. `9,975` remains the **total shreds extracted** across the 109-page DOJ PDF. That v3 metric measured *greedy grid attachment* inside Rust, **not** verified true-neighbor accuracy.
 >
 > Deep visual QA across the v1–v4 assemblies exposed **5 concrete failure modes**:
 > 1. **Renderer `ori >= 2` front/back swap bug:** Certain rotated orientations swapped front and back faces during panel rendering.
@@ -27,7 +27,7 @@
 > 4. **1 px-only edge matching & duplicate clones:** Single-pixel boundary matching missed inter-letter whitespace and cloned duplicate Amazon printouts across unrelated regions.
 > 5. **99.8% unaudited greedy merges:** Unaudited greedy attachment chained unrelated documents into unreadable 64-piece jumbles — and quoted roster terms like `Plumber` / `1st Captain` appeared inside **single intact strips**, not multi-strip joins.
 >
-> **v7 `STRICT_VERIFIED_ONLY` Fix:** We rebuilt the entire pipeline from the raw `9,975` shreds, enforced **0 unverified greedy attaches** and **0 Pure-S1 auto-locks** in v7/v7.5, ran exhaustive System 1 (`gemini-decision-2`) + System 2 (`gemini-4-hydrogen`) + adversarial audits, added the Phase 3 **Cold Cross-Audit**, and individually inspected all certified chains by eye — certifying **`48` publishable touching blocks (`107` strips, `59` verified seams, `0` TB multi-row locks)**.
+> **v7 `STRICT_VERIFIED_ONLY` Fix:** We rebuilt the entire pipeline from the raw `9,975` shreds, enforced **0 unverified greedy attaches** and **0 Pure-S1 auto-locks** in v7/v7.5, ran exhaustive System 1 (`gemini-decision-2`) + System 2 (`gemini-4-hydrogen`) + adversarial audits, added the Phase 3 **Cold Cross-Audit**, and individually inspected all certified chains by eye — certifying **`48` publishable touching blocks (`107` strips, `59` verified seams, `0` TB multi-row locks)**. v8.1's **`323`** certified strips (**`3.24%`** of `9,975`) are anchored to public FBI Matchmaker tray photos, whereas strictly blind zero-FBI verification (v7) certified `107` strips across `48` blocks (`59` seams).
 
 ---
 
@@ -270,13 +270,13 @@ Every block below is upright-locked, strictly verified (`0` greedy merges), and 
 - **[`data/v75_gapped_lists.json`](data/v75_gapped_lists.json)** — Canonical v7.5 receipt (`v75_gapped_sheets`): `146` verified gapped strips, cold-audit vetoes/corrections, and per-slot full text lists.
 - **[`data/v6_certified_final.json`](data/v6_certified_final.json)** — Historical v6 baseline receipt (preserved; superseded by v7).
 - **[`panels/v8_redacted/`](panels/v8_redacted/)** — Public redacted v8 pages: `<pid>/page_clean.png` (redacted 2D page) and `<pid>/page_compare.png` (FBI-side compare, with FBI-panel originals fully boxed where required).
-- **[`epstein-unshred-dossier-v3.pdf`](epstein-unshred-dossier-v3.pdf)** — Complete 9-page forensic dossier (English).
+- **[`epstein-unshred-dossier-v8.1.pdf`](epstein-unshred-dossier-v8.1.pdf)** — Complete 9-page forensic dossier (English). (The legacy `epstein-unshred-dossier-v3.pdf` is kept on disk for old external links.)
 - **[`epstein-unshred-dossier-ru.pdf`](epstein-unshred-dossier-ru.pdf)** — Complete 9-page Russian edition.
 - **[`orqanix-epstein-unshred-carousel.pdf`](orqanix-epstein-unshred-carousel.pdf)** — 6-slide LinkedIn Document Carousel.
 - **[`assets/orqanix-epstein-unshred-infographic.png`](assets/orqanix-epstein-unshred-infographic.png)** — 2160×2700 editorial scorecard.
 
 ### Historical v3/v4 Greedy-Attachment Archive (Preserved for Reproducibility Only)
-> **Legacy Notice:** The directories `panels/top10/`, `panels/gallery_top16/`, `panels/v4_split/`, and files `data/*v3*` (`data/transcripts_v3.json`, `data/tier1_panels_v3.json`, `data/gallery_top16.json`, `data/ocr_orientation_report.json`, `data/stage3_triage_summary.json`, `data/stage4_split_report.json`, `data/phase3_questions.json`) are preserved **strictly as historical v3/v4 greedy-attachment records** so independent researchers can reproduce and inspect the failure modes documented in our erratum. Do **not** cite the retired-v3 `94.77%` (`7,544 / 7,960`) as verified neighbor accuracy.
+> **Legacy Notice:** The directories `panels/top10/`, `panels/gallery_top16/`, `panels/v4_split/`, and files `data/*v3*` (`data/transcripts_v3.json`, `data/tier1_panels_v3.json`, `data/gallery_top16.json`, `data/ocr_orientation_report.json`, `data/stage3_triage_summary.json`, `data/stage4_split_report.json`, `data/phase3_questions.json`) are preserved **strictly as historical v3/v4 greedy-attachment records** so independent researchers can reproduce and inspect the failure modes documented in our erratum. Do **not** cite the retired-v3 `94.77%` (`9,453 / 9,975`) as verified neighbor accuracy.
 
 ---
 

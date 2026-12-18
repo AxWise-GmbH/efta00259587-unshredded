@@ -6321,7 +6321,7 @@
    "angles": [
     0
    ],
-   "dual_sided_back_strips": 6,
+   "dual_sided_back_strips": 2,
    "dual_sided_back_ink_pct": 100.0,
    "med_corr": 0.7847,
    "provenance": {
