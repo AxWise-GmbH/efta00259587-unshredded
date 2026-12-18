@@ -1,0 +1,370 @@
+{
+ "version": "v8-archive-public",
+ "summary": {
+  "certified_strips": 304,
+  "panels": 13,
+  "tier1": {
+   "panels": 5,
+   "strips": 256
+  },
+  "tier2": {
+   "panels": 4,
+   "strips": 41
+  },
+  "tier3": {
+   "panels": 4,
+   "strips": 7
+  },
+  "dead_unassembled_trays_excluded": 4,
+  "cold_audit_vetoes_applied": 5,
+  "v7_overlap": 1,
+  "v75_overlap": 1,
+  "net_new_v8_strips": 302,
+  "leaked_pii_count": 0
+ },
+ "excluded_dead_panels": [
+  "fbi_p05_c00",
+  "fbi_p07_c00",
+  "fbi_p20_c00",
+  "fbi_p21_c00"
+ ],
+ "cold_audit": {
+  "auditor": "gemini-4-hydrogen-cold-isolated",
+  "vetoes_applied": 5,
+  "downgraded_panels": [
+   "fbi_p75_c00"
+  ]
+ },
+ "redaction_summary": {
+  "panels_redacted": 9,
+  "total_redaction_boxes": 25,
+  "fbi_redaction_zones_enforced": 1,
+  "pii_zones_redacted": 8,
+  "leaked_pii_count": 0,
+  "manifest": "redaction_manifest.json"
+ },
+ "panels": [
+  {
+   "panel_id": "fbi_p06_c00",
+   "tier": 1,
+   "strip_count": 104,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 94,
+   "med_corr": 0.7641,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER1",
+   "verbatim_front": "3.00 FC | CALABAZA[...] | 3.99 FC | 8.99 F | 2.69 FC | SALAD[...] | GREEN LEA[...] | GREEN SKI[...] | PRODUCE | 0.48 FC | SUGAR | 2.89[...] | 3 @ $1.0[...] | GREEN SKIN AVOCADO[...] | 3.35 LB @ $2.49[...] | 69.23[...] | 3.42 LB | TRAFFIC LIGHT[...] | FARM ULTRA THIN HONEY[...] | FARM LARGE EGGS[...] | GREEN LEAF LETT[...] | 4/3.49[...] | 39 @ $1.0[...] | EARTHBAL OLIVE[...] | LKK OYSTER FLAVORED SAU[...] | PANE TURANO | AL OLIVE OIL OLIVE | 2 @ $7.99 | CHICKEN[...] | 2 @ $2.79 | GREEN BANANAS | HILL FARM LARGE[...] | ORGANIC MILK[...] | LARGE NAVEL[...] | 4 @ 4/3.49 | LOOSE TOMATOES | 1.43 LB[...] | 96.29[...] | @ $5.99 | FL NA ORIG OJ NO PULP | FLORIDA CRYSTAL SU[...] | EL SEMBRAD[...] | F/EXP BABY SPINACH | KIWI FRUIT | 4 LB @ $2.69/LB[...] | 2.43 LB @ $7.99 @ $25.10[...] | LOOSE TOMATOES | ORGANIC MILK[...] | KELLOGG'S SPECIAL RED BER[...] | BANANAS | CALABAZA PUMPKIN | CHICKEN THIGH & DRUMSTICK | WHOLE CUT UP CHICKEN | CASH | CHANGE | 07/26/19 05:17[...] | BONELESS CHUCK[...] | TOMATO SAUCE | Item Count[...] | RIPE BANANAS | PRODUCE | Cashier[...] | BABY SPINACH | TOTAL | Thank You For[...] | CHUCK CALIFORNIA[...] | EL SEMBRADOR MIXE[...] | BLACK[...] | RED BELL PEPPERS | BONELESS | 3.59 FC | PRODUCE | 3.27 FC | CHOBANI GREEK[...] | LARGE NAVEL ORA[...] | Receipt | WESSON VEGETABLE OIL | CHICKEN THIGH & DR[...] | CHANGE | WHOLE MUSHRO[...] | USVI | ORGANIC PANCAKE[...] | AUNT JEMIMA ORIGINAL[...] | HORIZON O[...] | [REDACTED] | RED BELL PEPPERS | ORGANIC LIGHT PEPPERS | 0.59 | E OIL OLIVE 15.98 | 4605 Tutu Par | k Mall Ste 200 St. Thomas | Thank You For Shopp[...] | MIXED VEG | YOGURT VP 3.27 | WHOLE CUT[...] | CASH | M TOMATO SAUCE",
+   "verbatim_back": "[Visually blank thermal paper strip backs; one tiny dark fleck near center-right strip]",
+   "redaction": {
+    "redactions": 1,
+    "category": "workstation_username"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p06_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p06_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p12_c00",
+   "tier": 1,
+   "strip_count": 27,
+   "angles": [
+    -8,
+    0
+   ],
+   "dual_sided_back_strips": 21,
+   "med_corr": 0.707,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER1",
+   "verbatim_front": "Left receipt: er[...]al# | 7/0[...]9 | 7/0[...]9 | #0[...]83[...] | TO[...]AL[...] | CASH[...] | THANK YO[...]U | HAVE A N[...] | [...]I[...] P[...]OR[...] | [...]RM[...] V[...] FR[...] | [...]AR[...] [...]ER[...] | [...]AR[...] [...]RAN[...]P. Top-middle strips: [...]lco[...] / [...]Fre[...] / [...]ith[...] / [...]-69[...] / [...]P[...] | [...]hie[...] / [...] $ [...] / [...] $2[...] / [...]LOC[...] / [...] $1[...] / [...]ILK[...] | N[...] / [...]RAB[...] / [...]G M[...] / [...]SU[...] / [...]ISL[...] / [...]067[...]. Top-right receipt: [...]e[...]rui[...]t | [...]St. [...]ho[...]ss[...] | [...]Wh[...] | [...]ho[...]pp[...]ng Is[...] A[...] | [...]C[...]en[...]er[...] St.[...] | [...]40[...] 774[...] 65[...] | [...]Bes[...] Fru[...] &[...] | [...]Sh[...]vin[...]ith[...] | [...]The[...]sla[...] / [...]Tha[...] Yo[...] | [...]0[...]01[...] / [...]In[...]v#[...] | [...]2[...]20[...] / [...]Tr[...]s#[...] | [...]20[...]19[...] | [...]T:1[...] | [...]1.2[...] / [...]ash[...] / [...].19[...] / [...]mo[...] | [...]1 $[...] / [...]aw[...] / [...] $[...] | [...]95[...] / [...]99[...] | [...]@ $1[...] / [...]Pi[...]ec[...] / [...]s[...] / [...]LES[...]. Bottom-right receipt: [...]UB[...] / [...]sa[...] / [...]**[...]/ [...]n [...] / [...]YPE[...] / [...]END[...]ER[...] / [...]RD[...] / [...]OUN[...] / [...]RES[...]UL[...] / [...]D[...]ATE[...] / [...]S[...]EQU[...] / [...]AU[...]TH[...] | [...]02[...] A[...] / [...]MA[...]Y 3[...] / [...]00[...]298[...] / [...]014[...]48[...] | [...]Th[...]",
+   "verbatim_back": "[Visually blank thermal receipt backs]",
+   "redaction": {
+    "redactions": 4,
+    "category": "payment_auth_sequence_code"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p12_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p12_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p15_c00",
+   "tier": 3,
+   "strip_count": 1,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 1,
+   "med_corr": 0.7991,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "NOT_REVIEWED_TIER3",
+   "redaction": null,
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p15_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p15_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p16_c00",
+   "tier": 1,
+   "strip_count": 55,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 43,
+   "med_corr": 0.7025,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER1",
+   "verbatim_front": "[REDACTED].[...] | ai[...]eri[...] | t>[...] | Ad[...] | Print[...] | b[...]e[...] | /[...]1,[...] | ipp | /ipp/pri[...]nt | n/pr[...]t | tt[...] | Enab[...] | None | 2[...] | NONE | Enable | Disable | None | fe80::9[...] | Disable | None | sable | SONC3[...] | nual | able | SON[...] | Enable | Not Allowed | http://192.16[...] | https://192.1[...] | http://192.16[...] | https://192.1[...] | Enable | EPSONC3[...] | C3438[...] | GROUP[...] | TORAGE[...] | Only[...] | 30[...] [sec] | Disable | UX[...] Y([...] | mail[...] | acs[...] | c[...]",
+   "verbatim_back": "ut (top-middle strip idx=892); remainder visually blank paper except small solid black rectangular ink/marker smudge at bottom of one left-side back strip (near front x=482-498, y=356-491)",
+   "redaction": {
+    "redactions": 2,
+    "category": "public_wan_ip_prefix"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p16_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p16_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p17_c00",
+   "tier": 1,
+   "strip_count": 41,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 30,
+   "med_corr": 0.7881,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER1",
+   "verbatim_front": "Left/inverted fragments: H[...] | HH | l[...]ec[...] | nk | f:[...] | .1 / 9. / 1: / .1[...] | NS / tx[...] | D:[...] | :f | s: | M / M | TP | :6 / 0: / 31 / 63 | Te[...] | ep | C[...] / AF[...] | J / e / la / 01 | HH | 1 / 10 | t:[...] / HH | rt / HH | fi[...] | ted | ca | th. Right upright fragments: un[...]c[...]t[...] | ir[...]ct)[...] | Di[...]ect | or[...]og[...]g[...]HH[...] | nnec[...]ne[...]t | [...]ud / bu[...]d | HH 2[...]",
+   "verbatim_back": "[Visually blank paper backs; minor black tip artifact at bottom edge of one upper-right-middle back strip]",
+   "redaction": {
+    "redactions": 0,
+    "category": "none"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p17_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p17_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p22_c00",
+   "tier": 2,
+   "strip_count": 22,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 19,
+   "med_corr": 0.7303,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER2",
+   "verbatim_front": "$1,848.25 | F[...]7/2[...] | TUTU | [REDACTED]/[REDACTED] | [REDACTED] [inverted] | [...]K[...]p[...] | [...]de[...] | [...]2019 [inverted] | Groceries | TCXQDE.CFX [inverted] | [...]C:\\W[...] | $144.12 | Amount Withdrawn  Charged To | Date | Groceries/M[...] | [...]s[...] | [...]2[...] | C:[...] | C:\\WINDOWS\\[...]",
+   "verbatim_back": "ADDIT. [inverted, idx=9146]; remainder visually blank",
+   "redaction": {
+    "redactions": 2,
+    "category": "recipient_name"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p22_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p22_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p33_c00",
+   "tier": 1,
+   "strip_count": 29,
+   "angles": [
+    6
+   ],
+   "dual_sided_back_strips": 27,
+   "med_corr": 0.6961,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER1",
+   "verbatim_front": "[...]N R[...] / [...]R F[...] / [...]OR[...] / [...]ITH[...] / [...]N T[...] | [...]ON[...] / [...]DIR[...] | [...]TS / [...]GHT / [...]FO[...] | Tra[...] | [...]NE[...] / [...]TS[...] | [...]RE[...] / [...]eive) ac[...] | [...]operty, / [...]ion[...]d[...] / [...]s.co[...] | [...]d a[...] / [...]vel[...] / [...]Trav[...] | [...]eran[...] / [...]scri[...] / [...]tho[...] / [...]ubs[...] | [...]e su[...] / [...]g a[...] / [...]nita[...] / [...]ries[...] | [...]ct to[...] / [...]y lodg[...] / [...]on, all[...] / [...]or affili[...] / [...]d to, da[...] | [...]d in[...] / [...]any[...] / [...]entr[...] | [...]are[...] / [...]up[...] / [...]lidi[...] | [...]hs s[...] / [...]mod[...] / [...]e fe[...] / [...]* )[...] | [...]by[...] / [...]ans[...] / [...]mp[...] / [...]orih[...] / [...]plic[...] | [...]ible / [...]law. A[...] / [...]spon[...] | [...]Cu[...] / [...]ervi[...] / [...]ve o[...] / [...]and[...] | [...]rm[...] / [...]com[...] / [...]pres[...] / [...]dvi[...] / [...]u m[...] | [...]d co[...] / [...]ns c[...] / [...]rave[...] / [...]hat[...] / [...]ish[...] | [...]ons[...] / [...]taine[...] / [...]Relate[...] / [...]ertain[...] / [...]to inqu[...] | [...]ravel to[...] / [...]f the c[...] / [...]w.treas[...]ury[...] / [...]a fu[...]ll s[...] / [...]c or[...] | [...]Cu[...] / [...]teg[...] | [...]tho[...] / [...]eas[...] / [...]urn[...] / [...]cti[...] | [...]nder th[...] / [...]Part 515[...] / [...]de[...] / [...]anc[...] / [...]tio[...] / [...]prog[...] | [...]the[...] / [...]cate[...] / [...]voi[...]",
+   "verbatim_back": "Top-right: [...]ted / [...]this[...] | [...]38:2[...] / [...]elo[...] | [...]e / [...].55[...] / [...]7 / [...]lec[...] | [...]M[...] / [...]60[...] / [...]3JU[...] | [...]03-6[...] | [...]n O[...] / [...]t AA[...]. Middle-left: S[...]PVIL[...] | A[...]eric[...] Air[...] | AA 1943 | Mi[...]i, | C[...]arlott[...]nal | 10:56 A[...] | 01:51 P[...] | M[...] Econ[...] Cla[...] | [...]rna[...] / [...]g A[...] | [...]c 19[...] | [...]onfi[...] / [...]tim[...] / [...]quip[...] / [...]al / [...]mb[...] / [...]gga[...] | [...]t Hr[...] 5 M[...] / [...]oei[...] 737[...]00 | [...]ood[...]Bev/P[...] | [...]on-stop | [...]L per adu[...]. Bottom-left: [...]ati[...] | [...]CH[...]OO[...] | [...]N E[...]XPRE[...] | [...]na[...]es[...] sa[...]ge[...] | [...]GE[...] CANCE[...] OF [...]KE[...]T MAY [...] | [...]EA[...]N FAR[...] [...]IR[...] [...]POS[...]ED [...]PEN[...] | [...]CO[...]RM [...]O[...] [...]S W[...] [...]E A[...]RLINE [...] | [...]ULE[...] [...]AY [...]CH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]FL[...]GH[...] | [...]PRI[...] [...]O DE[...] [...]OR [...] [...]ON[...]",
+   "redaction": {
+    "redactions": 3,
+    "category": "booking_locator_and_account_code_fragments"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p33_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p33_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p34_c00",
+   "tier": 3,
+   "strip_count": 2,
+   "angles": [
+    -8,
+    8
+   ],
+   "dual_sided_back_strips": 2,
+   "med_corr": 0.7291,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "NOT_REVIEWED_TIER3",
+   "redaction": null,
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p34_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p34_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p43_c00",
+   "tier": 3,
+   "strip_count": 2,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 1,
+   "med_corr": 0.8211,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "NOT_REVIEWED_TIER3",
+   "redaction": null,
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p43_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p43_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p54_c00",
+   "tier": 2,
+   "strip_count": 4,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 4,
+   "med_corr": 0.7222,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 1,
+   "cold_audit_verdict": "CONFIRM_TIER2",
+   "verbatim_front": "Top-left: 4[...] | h[...] / -[...] | Bottom-left: ee | o",
+   "verbatim_back": "[Visually blank paper backs]",
+   "redaction": {
+    "redactions": 2,
+    "category": "employee_roster_names_and_phones"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p54_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p54_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p64_c00",
+   "tier": 2,
+   "strip_count": 9,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 8,
+   "med_corr": 0.7981,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 2,
+   "cold_audit_verdict": "CONFIRM_TIER2",
+   "verbatim_front": "m / @ / i@ | in / 8: / ya / l.c | or / 5:4 / oo / m, / il | [Expedia logo] / Th | See[...] / [...]e[...] / u[...] / [...]e y[...] | Ex[...] / Ex[...] / Tu[...] / To[...] | e[...]",
+   "verbatim_back": "[Visually blank paper backs]",
+   "redaction": {
+    "redactions": 4,
+    "category": "fbi_redaction_zone_and_third_party_email_column"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p64_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p64_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p75_c00",
+   "tier": 3,
+   "strip_count": 2,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 6,
+   "med_corr": 0.7847,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "DOWNGRADE",
+   "verbatim_front": "[...]e[...] (off-page idx=7860) | e | [...]a[...] | A | .1 / 0 / 1",
+   "verbatim_back": "[REDACTED][...] (vertical on idx=7860) | [...]Taki[...] / [...]th re[...] (below red rule)",
+   "redaction": null,
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p75_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p75_c00/page_compare.png"
+   }
+  },
+  {
+   "panel_id": "fbi_p76_c00",
+   "tier": 2,
+   "strip_count": 6,
+   "angles": [
+    0
+   ],
+   "dual_sided_back_strips": 6,
+   "med_corr": 0.7147,
+   "provenance": {
+    "v7_overlap_count": 0,
+    "v75_overlap_count": 0
+   },
+   "fbi_redaction_boxes": 0,
+   "cold_audit_verdict": "CONFIRM_TIER2",
+   "verbatim_front": "be[...] / S[...] / Sh[...] | mil[...] / w[...] / Ad[...] / TI[...] / LL[...] / H,[...] | ns[...] / : F[...] / oy:[...] / tio[...] | EL[...] / B[...] / d [...] / bir[...] / Da[...] | e ^[...] / re[...] / A [...] / W[...] / FL[...] | re[...] / NA[...] / leer[...]",
+   "verbatim_back": "[Visually blank paper backs]",
+   "redaction": {
+    "redactions": 3,
+    "category": "recipient_name_and_street_address"
+   },
+   "public": {
+    "page_clean": "panels/v8_redacted/fbi_p76_c00/page_clean.png",
+    "page_compare": "panels/v8_redacted/fbi_p76_c00/page_compare.png"
+   }
+  }
+ ]
+}
