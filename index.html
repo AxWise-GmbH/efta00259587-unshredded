@@ -571,6 +571,34 @@
     </div>
   </section>
 
+  <section id="corpus-progress" style="margin-top:40px;">
+    <h2 style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 6px; border-top:3px solid var(--ink); padding-top:14px;">Corpus Progress — Done &amp; Validated vs. Remaining (Project v9)</h2>
+    <p style="font-size:13.5px; color:var(--ink-2); margin:0 0 14px;">Of the <code>9,975</code> physical strips extracted from <code>EFTA00259587</code>, Release v8.1 certifies <code>323</code> strips (<code>3.24%</code> of the corpus) — cold-audited &amp; DOJ/PII-redacted, <code>320</code> net-new vs. v7/v7.5. The remaining <code>~9,652</code> strips (<code>96.76%</code>) are held for Project v9.</p>
+    <div style="display:flex; height:28px; border-radius:8px; border:1px solid var(--border-strong); overflow:hidden; background:var(--elevated); font-family:'JetBrains Mono',monospace; font-size:11px;">
+      <div style="background:var(--emerald); color:#fff; min-width:120px; display:flex; align-items:center; padding:0 8px; font-weight:700; white-space:nowrap;">323 / 9,975 validated</div>
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); white-space:nowrap;">~9,652 remaining (96.76%)</div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; margin-top:18px;">
+      <div style="background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--emerald); border-radius:12px; padding:16px 18px;">
+        <h3 style="margin:0 0 8px; font-size:16.5px;">Done &amp; Validated — Release v8.1 (<code>323</code> / <code>9,975</code> strips · <code>3.24%</code>)</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);">
+          <li style="margin-bottom:7px;"><strong><code>6</code> Tier 1 reconstructed pages (<code>281</code> strips):</strong> <code>fbi_p18_c00</code> (<code>69</code>), <code>fbi_p12_c00</code> (<code>66</code>), <code>fbi_p07_c00</code> (<code>47</code>), <code>fbi_p33_c00</code> (<code>39</code> — incl. the <code>AA 1943</code> back-side discovery), <code>fbi_p02_c00</code> (<code>35</code>), and newly promoted <code>fbi_p76_c00</code> (<code>25</code> — Amazon order).</li>
+          <li style="margin-bottom:7px;"><strong><code>3</code> Tier 2 partial panels (<code>35</code> strips):</strong> <code>fbi_p22_c00</code> (<code>20</code> clean ledger strips — mixed tray; Windows-driver strips rejected), <code>fbi_p64_c00</code> (<code>11</code> strips at <code>+7°</code> deskew), <code>fbi_p54_c00</code> (<code>4</code> strips).</li>
+          <li style="margin-bottom:7px;"><strong><code>4</code> Tier 3 verified micro-fragments (<code>7</code> strips)</strong> retained in <code>data/</code> + manifest only (<code>4</code> dead unassembled sorting trays excluded; <code>5</code> cold-audit vetoes applied).</li>
+          <li><strong><code>42</code> Phase-5 solid-black DOJ/PII redaction boxes</strong> across <code>9</code> audited public panels — <code>0</code> PII leaks verified visually and programmatically across HTML, JSON, and all PDFs.</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--blue); border-radius:12px; padding:16px 18px;">
+        <h3 style="margin:0 0 8px; font-size:16.5px;">Remaining Work — Project v9 (Held Off / Upcoming Scope)</h3>
+        <ul style="margin:0; padding-left:18px; font-size:13.5px; color:var(--ink-2);">
+          <li style="margin-bottom:7px;"><strong>Full-corpus assembly (<code>~9,652</code> remaining non-anchored strips, <code>96.76%</code>):</strong> expanding beyond FBI reference-photo anchors to assemble unanchored strip clusters across the full <code>9,975</code>-strip <code>EFTA00259587</code> dataset.</li>
+          <li style="margin-bottom:7px;"><strong>Untangling mixed sorting trays:</strong> separating interleaved documents in <code>fbi_p21_c00</code> and the Windows Printer Test Page driver half of <code>fbi_p22_c00</code> (kept quarantined in v8.1 so hygiene is preserved).</li>
+          <li><strong>Expanding Tier 2 / Tier 3 panels:</strong> filling remaining gaps on <code>fbi_p64_c00</code> (<code>11</code> strips), <code>fbi_p54_c00</code> (<code>4</code> strips), and the <code>4</code> Tier 3 micro-fragments (<code>7</code> strips).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <details class="audit-box tab-pane" data-tab="methodology" hidden>
     <summary>
       <span>v3 → v8 Algorithm Audit Funnel &amp; Legacy Reproducibility Links</span>

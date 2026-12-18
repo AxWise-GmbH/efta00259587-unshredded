@@ -280,6 +280,23 @@ Every block below is upright-locked, strictly verified (`0` greedy merges), and 
 
 ---
 
+## Corpus Coverage: Done & Validated vs. Remaining (Project v9 Roadmap)
+
+Release v8.1 certifies **`323` / `9,975` strips** (**`3.24%`** of the corpus, cold-audited & DOJ/PII-redacted; **`320`** net-new strips orthogonal to v7/v7.5).
+
+**Done & Validated in Release v8.1 (`323` strips):**
+- **`6` Tier 1 reconstructed pages (`281` strips):** `fbi_p18_c00` (`69`), `fbi_p12_c00` (`66`), `fbi_p07_c00` (`47`), `fbi_p33_c00` (`39` — with the `AA 1943` back-side discovery), `fbi_p02_c00` (`35`), and newly promoted `fbi_p76_c00` (`25` — Amazon order).
+- **`3` Tier 2 partial panels (`35` strips):** `fbi_p22_c00` (`20` clean ledger strips — mixed tray; Windows-driver strips rejected), `fbi_p64_c00` (`11` strips at `+7°` deskew), `fbi_p54_c00` (`4` strips).
+- **`4` Tier 3 verified micro-fragments (`7` strips)** retained in `data/` + manifest only (`4` dead unassembled sorting trays excluded; `5` cold-audit vetoes applied).
+- **`42` Phase-5 solid-black DOJ/PII redaction boxes** across `9` audited public panels — `0` PII leaks verified visually and programmatically across HTML, JSON, and all PDFs.
+
+**Remaining Work — Project v9 (Held Off / Upcoming Scope):**
+- **Full-corpus assembly (`~9,652` remaining non-anchored strips, `96.76%` of corpus):** expanding beyond FBI reference-photo anchors to assemble unanchored strip clusters across the full `9,975`-strip `EFTA00259587` dataset.
+- **Untangling mixed sorting trays:** separating interleaved documents in `fbi_p21_c00` and the Windows Printer Test Page driver half of `fbi_p22_c00` (kept quarantined in v8.1 so hygiene is preserved).
+- **Expanding Tier 2 / Tier 3 panels:** filling remaining gaps on `fbi_p64_c00` (`11` strips), `fbi_p54_c00` (`4` strips), and the `4` Tier 3 micro-fragments (`7` strips).
+
+---
+
 ## Primary Sources & Attribution
 
 - **Source Scans:** U.S. Department of Justice public release `EFTA00259587.pdf` (FBI Evidence `1B104` / Lab `Item 25`, 109 pages, 60 plastic boards).
