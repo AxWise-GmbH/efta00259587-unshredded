@@ -37,8 +37,8 @@ At **1,000,000 documents per year**, Orqanix Mass costs **$1,629/year** vs **$21
 
 | Artifact | Size | SHA-256 |
 | --- | ---: | --- |
-| `orqanix-v15-showcase-static.tar.gz` | 139 MiB (900 files) | `cfe002aa06aaac105fae1be0598efb449b0718a99ce0db4e4d81f6b0fd9812d2` |
+| `orqanix-v15-showcase-static.tar.gz` | 139 MiB (900 files) | `256a36ece637c607858481c76a3eafa4456eb5bf024f594a723fef1df6d8f646` |
 | `orqanix-v16-postmortem-fbi98-bundle.tar.gz` | 5.64 MiB (18 files) | `51124139ce7725972b535b1a0119614fa0a8c979ba97e5e584d2d9b0fa6886b7` |
 | `orqanix-220x-ai-efficiency-whitepaper-en.pdf` | 2.3 MiB (8 pages) | `266ff5d1b6025090fdd479b172c2a53514e2536e13084ecae5e5037fb6d9ed00` |
-| `orqanix-220x-ai-efficiency-carousel-en.pdf` | 1.5 MiB (6 slides) | `c022c30035852644b68702d6f9c69862ed73e710bdb8ed756bc8bf070a8ac1a2` |
+| `orqanix-220x-ai-efficiency-carousel-en.pdf` | 1.5 MiB (6 slides) | `d1fb73a4b1ce014362b2bf9f67d4007df5b426a75a04403664d4a79d5a950b02` |
 | `orqanix-system1-system2-unshred-whitepaper-ru.pdf` | 2.4 MiB (8 pages) | `40dbec50a3d7929b71713649b7458d5260c7fe3d34f161b181d713bad58cc603` |
