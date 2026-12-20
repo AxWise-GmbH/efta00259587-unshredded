@@ -1,4 +1,4 @@
-/* ORQANIX v15 (dark #26282B) · EFTA00259587 — interactive comparison showcase.
+/* ORQANIX v15 (dark #26282B) · EFTA00259587 - interactive comparison showcase.
    Data contract: ./data/showcase_data.json (parallel worker). */
 "use strict";
 
@@ -7,27 +7,27 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
   const fmt = (n) => {
-    if (n === null || n === undefined) return "—";
+    if (n === null || n === undefined) return "-";
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
   };
   const pct = (a, b) => (b ? Math.round((100 * a) / b * 10) / 10 : 0);
 
   const CAT_LABELS = {
-    financial_billing: "Финансы",
-    receipts_petty_cash: "Чеки",
-    redacted_form: "Цензура",
-    flight_travel: "Авиа",
-    printer_it: "Принтеры/IT",
-    staff_maintenance: "Персонал",
-    photo_graphic: "Фото",
-    mixed_document: "Смешанные",
-    sparse_fragment: "Фрагменты",
+    financial_billing: "Finances",
+    receipts_petty_cash: "Receipts",
+    redacted_form: "Redactions",
+    flight_travel: "Aviation",
+    printer_it: "Printers/IT",
+    staff_maintenance: "Staff",
+    photo_graphic: "Photos",
+    mixed_document: "Mixed",
+    sparse_fragment: "Fragments",
   };
   const QUICK_CHIPS = ["EPSON", "83 Esters", "Spirit", "Irrigation", "AA 943", "SPINACH", "Jan Notes", "sheet_004"];
   const BOOL_DEFS = [
-    { key: "redaction", label: "Цензура FBI" },
-    { key: "duplex", label: "Дуплекс" },
-    { key: "rotate", label: "Автоповорот" },
+    { key: "redaction", label: "FBI Redactions" },
+    { key: "duplex", label: "Duplex" },
+    { key: "rotate", label: "Auto-rotated" },
   ];
 
   const state = {
@@ -63,7 +63,7 @@
       return r.json();
     })
     .then((data) => {
-      if (!data || !Array.isArray(data.sheets)) throw new Error("Некорректный формат данных");
+      if (!data || !Array.isArray(data.sheets)) throw new Error("Invalid data format");
       state.data = data;
       state.sheets = data.sheets;
       boot.hidden = true;
@@ -76,7 +76,7 @@
       initLightbox();
       applyFilters();
     })
-    .catch((err) => showBootError("Не удалось загрузить ./data/showcase_data.json — " + (err && err.message ? err.message : err)));
+    .catch((err) => showBootError("Failed to load ./data/showcase_data.json: " + (err && err.message ? err.message : err)));
 
   /* ---------------- tier + pose helpers ---------------- */
   const POSE_LABELS = { "0": "F 0\u00B0", "1": "F 180\u00B0", "2": "B 0\u00B0", "3": "B 180\u00B0" };
@@ -97,7 +97,7 @@
     const total = a.n_sheets_total || state.sheets.length;
     const dups = t.duplex_sheets_count || 0;
 
-    $("#navBadge").textContent = fmt(total) + " листа · " + fmt(a.duplicates || 0) + " дублей";
+    $("#navBadge").textContent = fmt(total) + " sheets · " + fmt(a.duplicates || 0) + " duplicates";
     $("#kpiSheets").textContent = fmt(total);
     $("#kpiDups").textContent = fmt(a.duplicates || 0);
     $("#kpiDuplex").textContent = pct(dups, total).toFixed(1) + "%";
@@ -121,13 +121,13 @@
     $("#tierBN").textContent = fmt(cB);
     $("#tierCN").textContent = fmt(cC);
     $("#honestCallout").innerHTML =
-      "Честность: <strong>" + fmt(a.n_orphans || 0) + "</strong> одиночек вынесены в " +
-      '<span class="mono">unassigned_orphans</span> — без натяжки дублями ради красивых цифр.';
+      "Honesty: <strong>" + fmt(a.n_orphans || 0) + "</strong> singletons kept in " +
+      '<span class="mono">unassigned_orphans</span>, no forced duplicate pairing for prettier numbers.';
 
     $("#cmpSheets").textContent = fmt(total);
     $("#cmpDups").textContent = fmt(a.duplicates || 0);
     $("#cmpDuplex").textContent = pct(dups, total).toFixed(1) + "%";
-    $("#cmpCover").textContent = fmt(a.n_placed) + " в листах + " + fmt(a.n_orphans) + " orphans = " +
+    $("#cmpCover").textContent = fmt(a.n_placed) + " in sheets + " + fmt(a.n_orphans) + " orphans = " +
       fmt(a.total_accounted) + "/" + fmt(a.total_accounted);
     $("#cmpRotate").textContent = fmt(t.rotated_count || 0) + " lossless transpose";
     $("#cmpTiers").textContent = "A=" + cA + " / B=" + cB + " / C=" + cC;
@@ -221,9 +221,9 @@
     const row = document.createElement("div");
     row.className = "tele-row";
     const cells = [
-      ["Лист", f.sheet_id], ["Tier", f.tier],
-      ["Полоски Orqanix", fmt(f.orqanix_strips)], ["Полоски JShred", fmt(f.jshred_strips)],
-      ["GT precision", f.precision_label || "—"], ["Дуплекс", f.duplex_label || "—"],
+      ["Sheet", f.sheet_id], ["Tier", f.tier],
+      ["Orqanix strips", fmt(f.orqanix_strips)], ["JShred strips", fmt(f.jshred_strips)],
+      ["GT precision", f.precision_label || "-"], ["Duplex", f.duplex_label || "-"],
     ];
     cells.forEach(([lab, val]) => {
       const s = document.createElement("span");
@@ -297,8 +297,8 @@
     if (!list.length) { $("#horiz-v15").hidden = true; return; }
     const g = state.data.v15_horiz_global || {};
     $("#horizBadge").textContent =
-      g.badge_ru || (fmt(g.displayed_strips) + " горизонтальные полоски · 0 дублей · 0 пересечений") +
-      " · " + fmt(g.unique_strips || 0) + "/" + fmt(g.total_strips || 0) + " уникальных полосок (Win240+Epson+H1–H4)";
+      g.badge_ru || (fmt(g.displayed_strips) + " horizontal strips · 0 duplicates · 0 overlaps") +
+      " · " + fmt(g.unique_strips || 0) + "/" + fmt(g.total_strips || 0) + " unique strips (Win240+Epson+H1-H4)";
     const grid = $("#horizGrid");
     list.forEach((s, i) => {
       const card = el("article", "v15-card");
@@ -312,9 +312,9 @@
       card.appendChild(media);
 
       const badges = el("div", "vc-badges");
-      badges.appendChild(el("span", "vc-badge", fmt(s.strips) + " полосок"));
-      badges.appendChild(el("span", "vc-badge", fmt(s.back_strips) + " на обороте"));
-      badges.appendChild(el("span", "vc-badge", s.pct_has_back + "% дуплекс"));
+      badges.appendChild(el("span", "vc-badge", fmt(s.strips) + " strips"));
+      badges.appendChild(el("span", "vc-badge", fmt(s.back_strips) + " on back"));
+      badges.appendChild(el("span", "vc-badge", s.pct_has_back + "% duplex"));
       badges.appendChild(el("span", "vc-badge", s.size[0] + "×" + s.size[1] + " px"));
       badges.appendChild(el("span", "vc-badge", s.background));
       card.appendChild(badges);
@@ -326,7 +326,7 @@
       if (s.note_ru) card.appendChild(el("p", "vc-note", s.note_ru));
 
       const foot = el("div", "vc-foot");
-      const bFlip = el("button", "btn btn-ink", "Лицо / Оборот");
+      const bFlip = el("button", "btn btn-ink", "Front / Back");
       bFlip.type = "button";
       let back = false;
       bFlip.addEventListener("click", () => {
@@ -334,7 +334,7 @@
         img.src = back ? (s.back_jpg || s.front_jpg) : (s.front_jpg || "");
       });
       foot.appendChild(bFlip);
-      const bFull = el("button", "btn btn-ghost", "Полноразмерный просмотр");
+      const bFull = el("button", "btn btn-ghost", "Full-size view");
       bFull.type = "button";
       bFull.addEventListener("click", () => openV15Modal(list, i, false));
       foot.appendChild(bFull);
@@ -360,8 +360,8 @@
       view.appendChild(media);
 
       const m = el("div", "v81-metrics");
-      const jsDesc = (p.jshred || []).map((j) => "#" + j.panel_id + " (" + fmt(j.pieces) + ")").join(" + ") || "—";
-      [["Панель", p.key], ["Полоски Orqanix", fmt(p.strips)], ["Куски JShred", jsDesc], ["Габарит", p.size[0] + "×" + p.size[1]], ["Фон", p.background || "#26282B"]]
+      const jsDesc = (p.jshred || []).map((j) => "#" + j.panel_id + " (" + fmt(j.pieces) + ")").join(" + ") || "-";
+      [["Panel", p.key], ["Orqanix strips", fmt(p.strips)], ["JShred pieces", jsDesc], ["Dimensions", p.size[0] + "×" + p.size[1]], ["Background", p.background || "#26282B"]]
         .forEach(([lab, val]) => {
           const w = el("span");
           w.appendChild(el("span", "lab", lab + ": "));
@@ -378,7 +378,7 @@
       view.appendChild(link);
     }
     pairs.forEach((p, i) => {
-      const b = el("button", "seg-btn" + (i === 0 ? " is-active" : ""), p.key + " · " + p.strips + " полосок");
+      const b = el("button", "seg-btn" + (i === 0 ? " is-active" : ""), p.key + " · " + p.strips + " strips");
       b.type = "button"; b.setAttribute("role", "tab");
       b.addEventListener("click", () => select(i));
       tabs.appendChild(b);
@@ -392,18 +392,18 @@
     if (!d) { $("#dpi-barrier").hidden = true; return; }
     const s = d.source_pdf, o = d.orqanix_cut, j = d.jshred_cut, e = d.epson_v15_4 || {};
     const rows = [
-      ["Источник", "EFTA00259587.pdf · 75.25 МБ · 109 стр. · один 96-DPI слой", "—"],
-      ["Разрешение страницы", s.page_px[0] + "×" + s.page_px[1] + " px · 96 DPI · " + s.mode + " · has-mask: " + s.has_mask, "~300 DPI"],
-      ["Полоска реза", o.strip_px[0] + "×" + o.strip_px[1] + " px", j.strip_px[0] + "×" + j.strip_px[1] + " px · " + j.area_ratio + "× больше пикселей"],
-      ["Градиент p98", o.gradient_p98[0] + " / " + o.gradient_p98[1] + " (" + (o.scale_note || "") + ")", j.gradient_p98[0] + " / " + j.gradient_p98[1]],
-      ["Лапласиан", String(o.laplacian), String(j.laplacian)],
-      ["Epson v15.4", fmt(e.p1_strips) + " стр. 1/4 + " + fmt(e.p2_4_strips) + " стр. 2/4–4/4 = " + fmt(e.total) + " полосок · " + fmt(e.duplicates) + " дублей · " + (e.precision || ""), "—"],
+      ["Source", "EFTA00259587.pdf · 75.25 MB · 109 pages · single 96-DPI layer", "-"],
+      ["Page resolution", s.page_px[0] + "×" + s.page_px[1] + " px · 96 DPI · " + s.mode + " · has-mask: " + s.has_mask, "~300 DPI"],
+      ["Cut strip", o.strip_px[0] + "×" + o.strip_px[1] + " px", j.strip_px[0] + "×" + j.strip_px[1] + " px · " + j.area_ratio + "x more pixels"],
+      ["Gradient p98", o.gradient_p98[0] + " / " + o.gradient_p98[1] + " (" + (o.scale_note || "") + ")", j.gradient_p98[0] + " / " + j.gradient_p98[1]],
+      ["Laplacian", String(o.laplacian), String(j.laplacian)],
+      ["Epson v15.4", fmt(e.p1_strips) + " pages 1/4 + " + fmt(e.p2_4_strips) + " pages 2/4-4/4 = " + fmt(e.total) + " strips · " + fmt(e.duplicates) + " duplicates · " + (e.precision || ""), "-"],
     ];
     const table = $("#dpiTable");
     table.innerHTML = "";
     const thead = el("thead");
     const htr = el("tr");
-    ["Метрика", "Orqanix (скан 96 DPI)", "JShred (~300 DPI)"].forEach((t) => htr.appendChild(el("th", null, t)));
+    ["Metric", "Orqanix (96 DPI scan)", "JShred (~300 DPI)"].forEach((t) => htr.appendChild(el("th", null, t)));
     thead.appendChild(htr);
     table.appendChild(thead);
     const tb = el("tbody");
@@ -437,7 +437,7 @@
     });
     const dmTh = el("thead");
     const dmHtr = el("tr");
-    ["Зеркало", "URL", "Размер", "Дата", "Статус / паритет"].forEach((t) => dmHtr.appendChild(el("th", null, t)));
+    ["Mirror", "URL", "Size", "Date", "Status / parity"].forEach((t) => dmHtr.appendChild(el("th", null, t)));
     dmTh.appendChild(dmHtr);
     dm.appendChild(dmTh);
     dm.appendChild(dmTb);
@@ -482,7 +482,7 @@
     const s = v15m.list[v15m.idx];
     if (!s) return;
     $("#v15mImg").src = v15m.back ? (s.back_jpg || s.front_jpg || "") : (s.front_jpg || "");
-    $("#v15mTitle").textContent = (s.title_ru || s.key || "") + " · " + (v15m.back ? "ОБОРОТ" : "ЛИЦО");
+    $("#v15mTitle").textContent = (s.title_ru || s.key || "") + " · " + (v15m.back ? "BACK" : "FRONT");
     const full = v15m.back ? s.back_full : s.front_full;
     const a = $("#v15mFull");
     if (full) { a.href = full; a.hidden = false; } else { a.hidden = true; }
@@ -509,7 +509,7 @@
 
     // Category pills
     const pills = $("#catPills");
-    const cats = [["all", "Все", state.sheets.length]].concat(
+    const cats = [["all", "All", state.sheets.length]].concat(
       Object.keys(CAT_LABELS).map((k) => [k, CAT_LABELS[k], cc[k] || 0])
     );
     cats.forEach(([key, label, n]) => {
@@ -635,7 +635,7 @@
     else list.sort(byId);
 
     state.filtered = list;
-    $("#liveStatus").textContent = "Показано " + fmt(list.length) + " из " + fmt(state.sheets.length) + " листов";
+    $("#liveStatus").textContent = "Showing " + fmt(list.length) + " of " + fmt(state.sheets.length) + " sheets";
     $("#emptyState").hidden = list.length > 0;
     renderGrid();
   }
@@ -689,12 +689,12 @@
     tier.className = "tier-badge t-" + tierKey(s.quality_tier);
     tier.textContent = tierShort(s.quality_tier); head.appendChild(tier);
     const strips = document.createElement("span");
-    strips.className = "mini-stat"; strips.textContent = fmt(s.n_strips) + " пол."; head.appendChild(strips);
+    strips.className = "mini-stat"; strips.textContent = fmt(s.n_strips) + " strips"; head.appendChild(strips);
     const dup = document.createElement("span");
     dup.className = "mini-stat"; dup.textContent = Math.round(s.pct_has_back || 0) + "% B"; head.appendChild(dup);
     if (s.has_redaction) {
       const st = document.createElement("span");
-      st.className = "stamp"; st.textContent = "ЦЕНЗУРА"; head.appendChild(st);
+      st.className = "stamp"; st.textContent = "REDACTED"; head.appendChild(st);
     }
     if ((s.applied_rotate_deg || 0) > 0) {
       const rb = document.createElement("span");
@@ -711,8 +711,8 @@
       flip.innerHTML =
         '<div class="mini-flip-inner">' +
         '<div class="mf-face mf-front"></div><div class="mf-face mf-back"></div></div>';
-      frontImg(flip.querySelector(".mf-front"), s.front || s.thumb, "Лицо " + s.sheet_id);
-      frontImg(flip.querySelector(".mf-back"), s.back || s.front || s.thumb, "Оборот " + s.sheet_id);
+      frontImg(flip.querySelector(".mf-front"), s.front || s.thumb, "Front " + s.sheet_id);
+      frontImg(flip.querySelector(".mf-back"), s.back || s.front || s.thumb, "Back " + s.sheet_id);
       flip.addEventListener("click", () => flip.classList.toggle("is-flipped"));
       media.appendChild(flip);
     } else {
@@ -754,12 +754,12 @@
     foot.className = "card-foot";
     const bFlip = document.createElement("button");
     bFlip.type = "button"; bFlip.className = "btn btn-ink";
-    bFlip.textContent = "3D Flip · Лицо ↔ Оборот";
+    bFlip.textContent = "3D Flip · Front ↔ Back";
     bFlip.addEventListener("click", () => openLightbox(s.sheet_id, false));
     foot.appendChild(bFlip);
     const bBack = document.createElement("button");
     bBack.type = "button"; bBack.className = "btn btn-ghost";
-    bBack.textContent = "Оборот";
+    bBack.textContent = "Back";
     bBack.addEventListener("click", () => openLightbox(s.sheet_id, true));
     foot.appendChild(bBack);
     card.appendChild(foot);
@@ -785,9 +785,9 @@
       const cell = document.createElement("div");
       cell.className = "audit-cell";
       const lab = document.createElement("div");
-      lab.className = "lab"; lab.textContent = "GT-панель #" + k;
+      lab.className = "lab"; lab.textContent = "GT panel #" + k;
       const val = document.createElement("div");
-      val.className = "val"; val.textContent = typeof gt[k] === "number" ? fmt(gt[k]) : String(gt[k] ?? "—");
+      val.className = "val"; val.textContent = typeof gt[k] === "number" ? fmt(gt[k]) : String(gt[k] ?? "-");
       cell.appendChild(lab); cell.appendChild(val); grid.appendChild(cell);
     });
     $("#auditErrors").textContent = fmt(t.errors || 0);
@@ -896,7 +896,7 @@
     $("#lbBack").src = s.back || s.front || s.thumb || "";
     $("#lbBothFront").src = s.front || s.thumb || "";
     $("#lbBothBack").src = s.back || s.front || s.thumb || "";
-    $("#lbCount").textContent = "#" + (state.lb.idx + 1) + " из " + state.lb.list.length;
+    $("#lbCount").textContent = "#" + (state.lb.idx + 1) + " of " + state.lb.list.length;
     renderLbStage();
     applyLbZoom();
     renderDossier(s);
@@ -908,7 +908,7 @@
     $("#lbPan").hidden = both;
     $("#flipInner").classList.toggle("is-flipped", state.lb.flipped);
     const pill = $("#lbFacePill");
-    pill.textContent = state.lb.flipped ? "ОБОРОТ (BACK)" : "ЛИЦО (FRONT)";
+    pill.textContent = state.lb.flipped ? "Back (BACK)" : "Front (FRONT)";
     pill.classList.toggle("is-back", state.lb.flipped);
   }
 
@@ -930,10 +930,10 @@
     d.appendChild(titleRow);
     d.appendChild(el("h3", "doss-title", s.title_ru || s.title || ""));
 
-    if (s.has_redaction) d.appendChild(el("div", "red-banner", "⚠ Цензура FBI — часть документа затемнена"));
+    if (s.has_redaction) d.appendChild(el("div", "red-banner", "⚠ FBI redaction: part of the document is blacked out"));
 
     const meta = el("div", "doss-row");
-    meta.appendChild(el("span", "doss-lab", "Читаемость"));
+    meta.appendChild(el("span", "doss-lab", "Readability"));
     const dots = el("span", "dots");
     for (let i = 1; i <= 5; i++) {
       const dot = el("span", "dot" + ((s.readability || 0) >= i ? " on" : ""));
@@ -946,10 +946,10 @@
     // geometry
     const geo = el("div");
     const pairs = [
-      ["Полоски", fmt(s.n_strips)], ["Габарит", fmt(s.bbox_w) + "×" + fmt(s.bbox_h)],
-      ["Связи L→R", fmt(s.n_lr)], ["Связи T→B", fmt(s.n_tb)],
-      ["Углы", fmt(s.n_corners)], ["Скор шва", s.mean_edge_score !== undefined ? Number(s.mean_edge_score).toFixed(3) : "—"],
-      ["Есть оборот %", Math.round(s.pct_has_back || 0) + "%"],
+      ["Strips", fmt(s.n_strips)], ["Dimensions", fmt(s.bbox_w) + "×" + fmt(s.bbox_h)],
+      ["L→R links", fmt(s.n_lr)], ["T→B links", fmt(s.n_tb)],
+      ["Corners", fmt(s.n_corners)], ["Seam score", s.mean_edge_score !== undefined ? Number(s.mean_edge_score).toFixed(3) : "-"],
+      ["Has back %", Math.round(s.pct_has_back || 0) + "%"],
     ];
     pairs.forEach(([lab, val]) => {
       const r = el("div", "doss-row");
@@ -981,11 +981,11 @@
     }
 
     // OCR blocks
-    [["ЛИЦО (FRONT)", s.front_text], ["ОБОРОТ (BACK)", s.back_text]].forEach(([lab, txt]) => {
+    [["FRONT", s.front_text], ["BACK", s.back_text]].forEach(([lab, txt]) => {
       const blk = el("div", "ocr-block");
       const h4 = el("h4", null, lab);
       const cp = document.createElement("button");
-      cp.type = "button"; cp.className = "btn btn-ghost"; cp.textContent = "Копировать OCR";
+      cp.type = "button"; cp.className = "btn btn-ghost"; cp.textContent = "Copy OCR";
       cp.addEventListener("click", () => {
         const v = txt || "";
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v);
@@ -998,26 +998,26 @@
       });
       h4.appendChild(cp);
       blk.appendChild(h4);
-      blk.appendChild(el("pre", null, txt && String(txt).trim() ? String(txt) : "— нет извлечённого текста —"));
+      blk.appendChild(el("pre", null, txt && String(txt).trim() ? String(txt) : "no extracted text"));
       d.appendChild(blk);
     });
 
     if (s.summary_ru) d.appendChild(el("p", "card-sum", s.summary_ru));
     if (Array.isArray(s.sample_strip_ids) && s.sample_strip_ids.length) {
-      d.appendChild(el("p", "mini-stat", "Полоски: " + s.sample_strip_ids.join(", ")));
+      d.appendChild(el("p", "mini-stat", "Strips: " + s.sample_strip_ids.join(", ")));
     }
 
     const links = el("div", "doss-links");
     if (s.front) {
       const a = document.createElement("a");
       a.href = s.front; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Открыть full-res Лицо ↗";
+      a.textContent = "Open full-res Front ↗";
       links.appendChild(a); links.appendChild(document.createTextNode(" · "));
     }
     if (s.back) {
       const a = document.createElement("a");
       a.href = s.back; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Открыть full-res Оборот ↗";
+      a.textContent = "Open full-res Back ↗";
       links.appendChild(a);
     }
     d.appendChild(links);
