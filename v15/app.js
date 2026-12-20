@@ -57,7 +57,7 @@
     $("#app").setAttribute("aria-busy", "false");
   }
 
-  fetch("./data/showcase_data.json")
+  fetch("./data/showcase_data.json?v=20261220-en2")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -626,7 +626,7 @@
     const byId = (a, b) => {
       const fa = a.is_flagship ? 0 : 1, fb = b.is_flagship ? 0 : 1;
       if (fa !== fb) return fa - fb;
-      return String(a.sheet_id).localeCompare(String(b.sheet_id), "ru");
+      return String(a.sheet_id).localeCompare(String(b.sheet_id), "en");
     };
     if (state.sort === "strips") list.sort((a, b) => (b.n_strips || 0) - (a.n_strips || 0) || byId(a, b));
     else if (state.sort === "readability") list.sort((a, b) => (b.readability || 0) - (a.readability || 0) || byId(a, b));
@@ -781,14 +781,25 @@
     const t = state.data.triage_stats || {};
     const gt = (state.data.post_hoc_audit || {}).gt_panels || {};
     const grid = $("#auditGrid");
-    Object.keys(gt).forEach((k) => {
+    Object.keys(gt).sort((a, b) => Number(a) - Number(b)).forEach((k) => {
       const cell = document.createElement("div");
       cell.className = "audit-cell";
       const lab = document.createElement("div");
       lab.className = "lab"; lab.textContent = "GT panel #" + k;
       const val = document.createElement("div");
-      val.className = "val"; val.textContent = typeof gt[k] === "number" ? fmt(gt[k]) : String(gt[k] ?? "-");
-      cell.appendChild(lab); cell.appendChild(val); grid.appendChild(cell);
+      val.className = "val";
+      const info = gt[k];
+      if (info && typeof info === "object") {
+        val.textContent = info.page_precision_pct != null ? Number(info.page_precision_pct).toFixed(1) + "%" : "-";
+        const sub = document.createElement("div");
+        sub.className = "sub";
+        sub.textContent = `${info.gt_pages_hit || "-"} GT pages · ${info.gt_page_hits_strips ?? "-"}/${info.blind_sheet_strips ?? "-"} strips (${info.best_blind_sheet || "-"})`;
+        cell.appendChild(lab); cell.appendChild(val); cell.appendChild(sub);
+      } else {
+        val.textContent = typeof info === "number" ? fmt(info) : String(info ?? "-");
+        cell.appendChild(lab); cell.appendChild(val);
+      }
+      grid.appendChild(cell);
     });
     $("#auditErrors").textContent = fmt(t.errors || 0);
     $("#auditRot").textContent = fmt(t.rotated_count || 0);
