@@ -1,0 +1,178 @@
+{
+  "archive": "orqanix-v16-postmortem-fbi98-bundle",
+  "version": "v16_fbi_guided+v17_pilot_addendum",
+  "generated_at": "2026-12-20",
+  "pairs_with": "orqanix-v15-showcase-static.tar.gz (untouched, sha256 cfe002aa06aaac105fae1be0598efb449b0718a99ce0db4e4d81f6b0fd9812d2)",
+  "key_metrics": {
+    "epson_v16_repack_strips": "61/61 (page 1/4), 42/42 (page 2/4)",
+    "epson_v16_repack_overlaps": 0,
+    "epson_v16_repack_duplicates": 0,
+    "max_back_ink": 0.0099,
+    "overlap_win240_h1_h4": 0,
+    "p1_4_vs_jshred356": {
+      "precision": 1.0,
+      "pages": "31/31",
+      "recall": "0.312 -> 0.646"
+    },
+    "combined_103_strips_vs_jshred356": {
+      "precision": 0.973,
+      "pages": "36/37",
+      "recall": 0.75
+    },
+    "fbi_panels": 98
+  },
+  "files": [
+    {
+      "path": "POSTMORTEM_V8_TO_V16_RU.md",
+      "bytes": 17851,
+      "sha256": "f2b939a08d4191540bd3b1ae2e1a95b7f6563abacb77b0cbdbc9bc1536f5abe7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2779,
+      "sha256": "a943cb678d64e38ee59e377253904b6e48fc89259c54c3ec15d79c948d7019e2"
+    },
+    {
+      "path": "epson_v16_pilot/epson_v16_repack_manifest.json",
+      "bytes": 16805,
+      "sha256": "158abb21bc590ef59372e26594c586a194e1fd2b685ab5258911f583b0ef6e93"
+    },
+    {
+      "path": "epson_v16_pilot/epson_v16_repack_vs_v16_vs_jshred_dark.png",
+      "bytes": 2046373,
+      "sha256": "40cfcbe16386f574e7094ab657c6c71d4af40cf10014b4d247aa51571df70f9b"
+    },
+    {
+      "path": "epson_v16_pilot/epson_v16_vlm_manifest.json",
+      "bytes": 9797,
+      "sha256": "cb994467c62fe0c0594bd544b5fe4ad0413db695eb582377e9ea46ebe60088d3"
+    },
+    {
+      "path": "epson_v16_pilot/epson_v16_vlm_vs_v15_vs_jshred_dark.png",
+      "bytes": 1930488,
+      "sha256": "f018747e43c8321deb0a91c68368a411130ce39be3355cb4c4fa21246ba66cb2"
+    },
+    {
+      "path": "epson_v16_pilot/posthoc_audit_v16_repack.json",
+      "bytes": 3389,
+      "sha256": "dae65f00f16399cfd98e7a48ae864a4f4e9a51dbc85412e14960bdea1f76fc05"
+    },
+    {
+      "path": "epson_v16_pilot/posthoc_audit_v16_vlm.json",
+      "bytes": 5046,
+      "sha256": "c2fa7c5981d2c680307351a35e5d0c990166c068455aeb51250cd614d2e3b2ea"
+    },
+    {
+      "path": "fbi_98_panels/fbi_full_anchor_map_v16.json",
+      "bytes": 30311,
+      "sha256": "f25fe89200bb07fb5e34281874aafade4aff1fdd9c45ac9a64701cd89b7c3dc2"
+    },
+    {
+      "path": "fbi_98_panels/fbi_full_panels_v16.json",
+      "bytes": 507137,
+      "sha256": "cd1c94547e14d217b5ae148b2cb3dae25085b99837f1eae782100a9c3e7902d4"
+    },
+    {
+      "path": "forensics/seamnet_v11_forensics.json",
+      "bytes": 40337,
+      "sha256": "44161821f40cb8e27ebae869b575886aa6e3a5d072c5e53e2a8963fac750fe1c"
+    },
+    {
+      "path": "forensics/seamnet_v11_physics_verified.json",
+      "bytes": 17101,
+      "sha256": "1c9cd84facca52c9ad3d679c46d5fb28962b432cd004e9a8c8c27103711bbe51"
+    },
+    {
+      "path": "v17_epson_pilot/epson_v17_vs_v16repack_vs_jshred_dark.png",
+      "bytes": 1825241,
+      "sha256": "4518c74864fde28315e3f50191c138bfb671e7b4cfab8bb7dcb3e74cc55d6165"
+    },
+    {
+      "path": "v17_epson_pilot/posthoc_audit_v17.json",
+      "bytes": 3710,
+      "sha256": "35b5d6e6d42c957638d8c33a41cd66028db392bfa413de570fd8719a9bfa3224"
+    },
+    {
+      "path": "v17_epson_pilot/v17_cost_log.json",
+      "bytes": 4060,
+      "sha256": "f76a2a8c8720e0a2edc62f52d02212aa59834489905172df242b6e54d8ee6691"
+    },
+    {
+      "path": "v17_epson_pilot/v17_v2_cost_log.json",
+      "bytes": 3687,
+      "sha256": "e46213844ec472831493fc2ce84f19e6e0226f29e583c7e9527f3f15beb40124"
+    }
+  ],
+  "v17_pilot_summary": {
+    "model": "gemini-helium",
+    "tariff_usd_per_1m": {
+      "input": 1.95,
+      "output": 9.75,
+      "cached": 0.0975
+    },
+    "v17_1_diagnostic": {
+      "calls": 15,
+      "prompt_tokens": 24657,
+      "completion_tokens": 32564,
+      "reasoning_tokens": 26851,
+      "total_tokens": 57221,
+      "usd": 0.365582,
+      "r1_parsed": 32,
+      "duplicates": 0,
+      "overlaps": 0,
+      "note": "r1_montage row-height bug clipped half the strips (32/61 parsed); 0 verified chains"
+    },
+    "v17_2_clean": {
+      "calls": 15,
+      "wall_seconds": 68.0,
+      "prompt_tokens": 26474,
+      "completion_tokens": 51420,
+      "reasoning_tokens": 47964,
+      "reasoning_share_of_completion": 0.9328,
+      "total_tokens": 77894,
+      "usd": 0.552968,
+      "rounds": {
+        "R1": {
+          "calls": 8,
+          "usd": 0.1526,
+          "parsed": "61/61"
+        },
+        "R2": {
+          "calls": 5,
+          "usd": 0.3836,
+          "reasoning_tokens": 37069,
+          "proposed_pairs": 6
+        },
+        "R3": {
+          "calls": 1,
+          "usd": 0.0136,
+          "keep": 0,
+          "split": 6
+        },
+        "R4": {
+          "calls": 1,
+          "usd": 0.0032,
+          "fixes": 0
+        }
+      }
+    },
+    "combined_pilot_usd": 0.91855,
+    "posthoc_vs_jshred_356": {
+      "p1_precision": 1.0,
+      "p1_recall": 0.646,
+      "combined_103_precision": 0.973,
+      "combined_103_recall": 0.75,
+      "corr_x_pearson": 0.141,
+      "corr_y_pearson": 0.0,
+      "median_abs_dx_px": 444.8,
+      "median_abs_dy_px": 152.6
+    },
+    "scale_171_panels_est_usd": {
+      "helium_single_pass": 95,
+      "neon_agentic_range": "400-1000",
+      "gpt63_astra_agentic_range": "1500-4000+"
+    },
+    "decision": "STOP locked on v15 + v16; do not scale batch-VLM v17 on 96 DPI"
+  },
+  "file_count": 18
+}

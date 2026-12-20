@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orqanix v15 vs JShred — EFTA00259587 · 282 двусторонних листа · тёмный #26282B</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23161513'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23F4F1EA'%3EO%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Честное сравнение Orqanix v15 и JShred на всех 282 двусторонних листах корпуса EFTA00259587." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- ============ TOP NAV ============ -->
+  <header class="topbar" role="banner">
+    <a class="brand" href="#metrics">
+      <span class="brand-mark">ORQANIX&nbsp;v15</span>
+      <span class="brand-sub">EFTA00259587</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#metrics">Сводка метрик</a>
+      <a href="#flagships">Шторка JShred</a>
+      <a href="#horiz-v15">Гориз. листы v15</a>
+      <a href="#v81-dark">v8.1 тёмный контраст</a>
+      <a href="#dpi-barrier">96 vs 300 DPI</a>
+      <a href="#gallery">Все 282 листа</a>
+      <a href="#audit">Аудит честности</a>
+      <a href="../">220× Whitepaper Hub</a>
+      <a href="../orqanix-220x-ai-efficiency-whitepaper-en.pdf">PDF (EN)</a>
+    </nav>
+    <span class="nav-badge" id="navBadge" aria-live="polite">282 листа · 0 дублей</span>
+  </header>
+
+  <main id="app" aria-busy="true">
+
+    <!-- ============ LOADING / ERROR STATE ============ -->
+    <section class="boot" id="bootState" hidden>
+      <p class="boot-msg" id="bootMsg">Загрузка корпуса…</p>
+    </section>
+
+    <!-- ============ HERO / METRICS ============ -->
+    <section class="hero" id="metrics" aria-labelledby="heroTitle">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <p class="kicker">Архивный forensic-отчёт · двойная сторона</p>
+          <h1 id="heroTitle">282 двусторонних листа.<br /><em>Ни одного дубля.</em></h1>
+          <p class="hero-brief">
+            Четыре позы F/B&nbsp;×&nbsp;0°/180° · Global 2D Brickwork + Tarjan Bridge Cutter ·
+            слепой триаж на потоке <span class="mono">gemini-helium</span> по 9&nbsp;975 полоскам.
+            Orqanix v14.2 против JShred на одном и том же корпусе EFTA00259587.
+          </p>
+        </div>
+        <div class="kpi-grid" id="kpiGrid" aria-label="Ключевые метрики">
+          <div class="kpi"><span class="kpi-v" id="kpiSheets">—</span><span class="kpi-l">листа vs <strong>182</strong> JShred</span></div>
+          <div class="kpi kpi-ok"><span class="kpi-v" id="kpiDups">—</span><span class="kpi-l">дублей vs <strong>1&nbsp;244</strong> у JShred</span></div>
+          <div class="kpi"><span class="kpi-v" id="kpiDuplex">—</span><span class="kpi-l">дуплекс <span class="mono" id="kpiDuplexAbs">—</span> vs <strong>14.3%</strong></span></div>
+          <div class="kpi"><span class="kpi-v" id="kpiHelium">—</span><span class="kpi-l">Helium-каталог · <span class="mono" id="kpiRot">—</span> автоповоротов · <span class="mono" id="kpiRed">—</span> цензур FBI</span></div>
+        </div>
+      </div>
+
+      <!-- Honest quality tier bar -->
+      <div class="tier-block" aria-label="Честный тир качества">
+        <h2 class="block-title">Честный тир качества</h2>
+        <div class="tier-stack" id="tierStack" role="img" aria-label="Распределение тиров качества A, B, C"></div>
+        <div class="tier-cards">
+          <button type="button" class="tier-card tier-a" data-tier-jump="A">
+            <span class="tier-n mono" id="tierAN">—</span><span class="tier-t">Tier&nbsp;A · цельный лист</span>
+          </button>
+          <button type="button" class="tier-card tier-b" data-tier-jump="B">
+            <span class="tier-n mono" id="tierBN">—</span><span class="tier-t">Tier&nbsp;B · плотный блок</span>
+          </button>
+          <button type="button" class="tier-card tier-c" data-tier-jump="C">
+            <span class="tier-n mono" id="tierCN">—</span><span class="tier-t">Tier&nbsp;C · фрагмент ≥10 полосок</span>
+          </button>
+        </div>
+        <p class="honest-callout" id="honestCallout">
+          Честность: одиночки без пары вынесены в <span class="mono">unassigned_orphans</span> — без натяжки дублями ради красивых цифр.
+        </p>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="cmp-block">
+        <h2 class="block-title">Orqanix v14.2 vs JShred (Astra)</h2>
+        <div class="table-well">
+          <table class="cmp-table" id="cmpTable">
+            <thead><tr><th scope="col">Метрика</th><th scope="col">Orqanix v14.2</th><th scope="col">JShred (Astra)</th></tr></thead>
+            <tbody>
+              <tr><td>Листы</td><td class="num" id="cmpSheets">—</td><td class="num">182</td></tr>
+              <tr><td>Дубликаты</td><td class="num ok" id="cmpDups">—</td><td class="num bad">1&nbsp;244</td></tr>
+              <tr><td>Двусторонние пары</td><td class="num" id="cmpDuplex">—</td><td class="num">14.3%</td></tr>
+              <tr><td>Покрытие корпуса</td><td class="num" id="cmpCover">—</td><td class="num bad">9&nbsp;911 с дублями</td></tr>
+              <tr><td>Автоориентация</td><td class="num" id="cmpRotate">—</td><td class="num">нет</td></tr>
+              <tr><td>Честная оценка качества</td><td class="num" id="cmpTiers">—</td><td class="num">скрыта</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FLAGSHIP SLIDER ============ -->
+    <section class="flagships" id="flagships" aria-labelledby="flagTitle">
+      <h2 class="block-title" id="flagTitle">Флагманы · шторка Before / After</h2>
+      <div class="flag-tabs" id="flagTabs" role="tablist" aria-label="Флагманские листы"></div>
+
+      <div class="flag-controls">
+        <div class="seg" role="group" aria-label="Режим просмотра">
+          <button type="button" class="seg-btn is-active" data-fview="slider">Шторка (Before / After)</button>
+          <button type="button" class="seg-btn" data-fview="side">Рядом (Side-by-Side)</button>
+        </div>
+        <div class="seg" role="group" aria-label="Сторона листа">
+          <button type="button" class="seg-btn is-active" data-fface="front">Лицо (Front)</button>
+          <button type="button" class="seg-btn" data-fface="back">Оборот (Back)</button>
+        </div>
+        <div class="seg" role="group" aria-label="Зум">
+          <button type="button" class="seg-btn is-active" data-fzoom="1">1×</button>
+          <button type="button" class="seg-btn" data-fzoom="1.75">1.75×</button>
+        </div>
+        <button type="button" class="btn btn-ink" id="flagFlipBtn">Открыть в 3D Flip</button>
+      </div>
+
+      <div class="darkroom" id="stageWrap">
+        <div class="stage" id="stage">
+          <div class="stage-layer layer-orq" id="layerOrq" aria-hidden="true">
+            <img id="imgOrq" alt="" draggable="false" />
+          </div>
+          <div class="stage-layer layer-jsh clipper" id="layerJsh" aria-hidden="true">
+            <img id="imgJsh" alt="" draggable="false" />
+          </div>
+          <div class="side-grid" id="sideGrid" hidden>
+            <figure class="side-cell"><img id="sideJsh" alt="JShred" draggable="false" /><figcaption>JShred (Astra)</figcaption></figure>
+            <figure class="side-cell"><img id="sideOrq" alt="Orqanix v14.2" draggable="false" /><figcaption>Orqanix v15 (слепая сборка · #26282B)</figcaption></figure>
+          </div>
+          <div class="divider" id="divider" role="slider" tabindex="0"
+               aria-label="Ручка шторки сравнения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+            <span class="grip" aria-hidden="true"></span>
+          </div>
+          <span class="stage-tag tag-l">JShred (Astra)</span>
+          <span class="stage-tag tag-r">Orqanix v15 (слепая сборка · #26282B)</span>
+          <p class="stage-note" id="stageNote" hidden>У JShred оборот отсутствует — показан только Orqanix Back.</p>
+        </div>
+        <label class="sr-only" for="sliderRange">Положение шторки</label>
+        <input type="range" class="slider-range" id="sliderRange" min="0" max="100" value="50" step="1" />
+      </div>
+
+      <div class="flag-telemetry" id="flagTelemetry"></div>
+    </section>
+
+    <!-- ============ V15 HORIZONTAL SHEETS ============ -->
+    <section class="v15sec" id="horiz-v15" aria-labelledby="horizTitle">
+      <h2 class="block-title" id="horizTitle">Горизонтальные листы v15 (96&nbsp;DPI · слова читаются целиком)</h2>
+      <p class="honest-callout" id="horizBadge">—</p>
+      <div class="v15-grid" id="horizGrid"></div>
+    </section>
+
+    <!-- ============ V8.1 DARK PAIRS ============ -->
+    <section class="v15sec" id="v81-dark" aria-labelledby="v81Title">
+      <h2 class="block-title" id="v81Title">Цельные листы v8.1 на тёмном контрасте #26282B против JShred</h2>
+      <div class="seg v81-tabs" id="v81Tabs" role="tablist" aria-label="Панели v8.1"></div>
+      <div class="v81-view" id="v81View"></div>
+    </section>
+
+    <!-- ============ DPI BARRIER ============ -->
+    <section class="v15sec" id="dpi-barrier" aria-labelledby="dpiTitle">
+      <h2 class="block-title" id="dpiTitle">Честный разбор барьера разрешения: 96&nbsp;DPI vs 300&nbsp;DPI</h2>
+      <div class="table-well"><table class="cmp-table" id="dpiTable"></table></div>
+      <div class="dpi-callouts">
+        <div class="dpi-callout"><h3>Почему вертикальная нарезка Epson #356 упёрлась в потолок</h3><p id="dpiCalloutA"></p></div>
+        <div class="dpi-callout"><h3>Почему горизонтальная нарезка Win #240 и H1–H4 читается целиком</h3><p id="dpiCalloutB"></p></div>
+      </div>
+      <div class="dpi-grid">
+        <figure class="dpi-fig"><img id="dpiEpsonImg" alt="Epson v15.4 сплит" loading="lazy" draggable="false" /><figcaption>Epson v15.4 сплит · 76 полосок Page&nbsp;1/4 + 56 полосок Pages&nbsp;2/4–4/4 · 0 дублей</figcaption></figure>
+        <figure class="dpi-fig"><img id="dpiWinImg" alt="Win 240 v15 против JShred" loading="lazy" draggable="false" /><figcaption>Win&nbsp;#240 v15 (тёмный #26282B) против JShred · 111 против 138 полосок</figcaption></figure>
+      </div>
+      <h3 class="block-title">DOJ &amp; публичные зеркала · проверка нативного 300-DPI скана (20.12.2026)</h3>
+      <div class="table-well"><table class="cmp-table" id="dojMirrorsTable"></table></div>
+      <p class="honest-callout" id="dojMirrorsVerdict"></p>
+      <h3 class="block-title">Контрольный тест 300-ppi растеризации и бинаризации (Epson #356)</h3>
+      <div class="dpi-callouts">
+        <div class="dpi-callout"><h3>PSNR против /Im0 внутри image_rect</h3><p id="dpiAbPsnr"></p></div>
+        <div class="dpi-callout"><h3>Ступенчатый шум контура (tooth std, 96-экв)</h3><p id="dpiAbTooth"></p></div>
+        <div class="dpi-callout"><h3>Зазор LR-матчера</h3><p id="dpiAbMargin"></p></div>
+        <div class="dpi-callout"><h3>Дополнительные OCR-токены Epson</h3><p id="dpiAbOcr"></p></div>
+      </div>
+      <p class="honest-callout" id="dpiAbVerdict"></p>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="gallery" id="gallery" aria-labelledby="galTitle">
+      <h2 class="block-title" id="galTitle">Все 282 двусторонних листа</h2>
+
+      <div class="gal-toolbar" id="galToolbar">
+        <div class="search-row">
+          <div class="search-well">
+            <input type="search" id="ocrSearch" class="ocr-input" placeholder="Поиск по OCR-тексту лица/оборота, названию, ID листа (например: EPSON, 83 Esters, Spirit, Irrigation, sheet_015)..." aria-label="OCR-поиск" />
+            <button type="button" class="clear-btn" id="clearSearch" hidden aria-label="Очистить поиск">✕</button>
+          </div>
+          <div class="chips" id="chips" aria-label="Быстрый поиск"></div>
+        </div>
+        <div class="pill-row" id="catPills" role="group" aria-label="Категории"></div>
+        <div class="row-2">
+          <div class="seg tier-seg" id="tierSeg" role="group" aria-label="Тир качества">
+            <button type="button" class="seg-btn is-active" data-tier="all">Все</button>
+            <button type="button" class="seg-btn" data-tier="A">A <span class="mono" id="segAN"></span></button>
+            <button type="button" class="seg-btn" data-tier="B">B <span class="mono" id="segBN"></span></button>
+            <button type="button" class="seg-btn" data-tier="AB">A+B <span class="mono" id="segABN"></span></button>
+            <button type="button" class="seg-btn" data-tier="C">C <span class="mono" id="segCN"></span></button>
+            <button type="button" class="seg-btn" data-tier="flag">Флагманы <span class="mono" id="segFN"></span></button>
+          </div>
+          <div class="bool-row" id="boolPills" role="group" aria-label="Переключатели"></div>
+        </div>
+        <div class="row-3">
+          <label class="sort-label" for="sortSel">Сортировка</label>
+          <select id="sortSel" class="sort-select">
+            <option value="id">По ID (флагманы сверху)</option>
+            <option value="strips">Полоски ↓</option>
+            <option value="readability">Читаемость ↓</option>
+            <option value="duplex">Дуплекс % ↓</option>
+            <option value="edge">Скор шва ↓</option>
+          </select>
+          <div class="seg preview-seg" role="group" aria-label="Режим карточек">
+            <button type="button" class="seg-btn is-active" data-preview="duo">Дуплекс-карточка [F|B]</button>
+            <button type="button" class="seg-btn" data-preview="flip">Лицо / 3D-Flip в карточке</button>
+          </div>
+          <button type="button" class="btn btn-ghost" id="resetFilters">Сбросить фильтры</button>
+          <span class="status-live mono" id="liveStatus" aria-live="polite">Показано — из — листов</span>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p>Ничего не найдено по текущим фильтрам.</p>
+        <button type="button" class="btn btn-ink" id="emptyReset">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <!-- ============ HONEST AUDIT ============ -->
+    <section class="audit" id="audit" aria-labelledby="auditTitle">
+      <h2 class="block-title" id="auditTitle">Аудит честности</h2>
+      <div class="audit-grid" id="auditGrid"></div>
+      <p class="honest-callout">
+        Открытый пост-аудит: GT-панели сверяются независимо от конвейера. Ошибка триажа
+        <span class="mono" id="auditErrors">—</span> · поворотов <span class="mono" id="auditRot">—</span> ·
+        цензур <span class="mono" id="auditRed">—</span> · всего триажировано <span class="mono" id="auditTotal">—</span>.
+      </p>
+    </section>
+  </main>
+
+  <!-- ============ V15 FULL-RES MODAL ============ -->
+  <div class="v15modal" id="v15Modal" hidden role="dialog" aria-modal="true" aria-label="Полноразмерный просмотр v15">
+    <div class="v15m-backdrop" data-v15m-close></div>
+    <div class="v15m-panel">
+      <div class="v15m-bar">
+        <span class="mono" id="v15mTitle"></span>
+        <button type="button" class="btn btn-ink" id="v15mFlip">Лицо / Оборот</button>
+        <a class="btn btn-ghost" id="v15mFull" target="_blank" rel="noopener">Full-res PNG ↗</a>
+        <button type="button" class="btn btn-ghost" data-v15m-close aria-label="Закрыть">✕ <span class="kbd">Esc</span></button>
+      </div>
+      <div class="v15m-stage"><img id="v15mImg" alt="" draggable="false" /></div>
+    </div>
+  </div>
+
+  <!-- ============ 3D FLIP LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="3D Flip Lightbox">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-panel">
+      <div class="lb-main">
+        <div class="lb-toolbar">
+          <button type="button" class="btn btn-ink" id="lbFlip">Перевернуть 3D (Лицо ↔ Оборот) <span class="kbd">Space/F</span></button>
+          <span class="face-pill mono" id="lbFacePill">ЛИЦО (FRONT)</span>
+          <div class="seg lb-mode" role="group" aria-label="Режим">
+            <button type="button" class="seg-btn is-active" data-lbmode="flip">3D Flip</button>
+            <button type="button" class="seg-btn" data-lbmode="both">Обе стороны рядом</button>
+          </div>
+          <div class="seg lb-zoom" role="group" aria-label="Зум">
+            <button type="button" class="seg-btn" data-lbzoom="1">100%</button>
+            <button type="button" class="seg-btn" data-lbzoom="1.5">150%</button>
+            <button type="button" class="seg-btn" data-lbzoom="2.5">250%</button>
+            <button type="button" class="seg-btn" data-lbzoom="0" aria-label="Сбросить зум">↺</button>
+          </div>
+          <div class="lb-nav">
+            <button type="button" class="btn btn-ghost" id="lbPrev" aria-label="Предыдущий лист">←</button>
+            <span class="mono" id="lbCount">#1 из 1</span>
+            <button type="button" class="btn btn-ghost" id="lbNext" aria-label="Следующий лист">→</button>
+          </div>
+          <button type="button" class="btn btn-ghost lb-close" id="lbClose" aria-label="Закрыть">✕ <span class="kbd">Esc</span></button>
+        </div>
+        <div class="lb-stage" id="lbStage">
+          <div class="lb-pan" id="lbPan">
+            <div class="flip-card" id="flipCard">
+              <div class="flip-card-inner" id="flipInner">
+                <div class="flip-face face-front"><img id="lbFront" alt="Лицо листа" draggable="false" /></div>
+                <div class="flip-face face-back"><img id="lbBack" alt="Оборот листа" draggable="false" /></div>
+              </div>
+            </div>
+          </div>
+          <div class="lb-both" id="lbBoth" hidden>
+            <figure class="side-cell"><img id="lbBothFront" alt="Лицо" draggable="false" /><figcaption>Лицо (Front)</figcaption></figure>
+            <figure class="side-cell"><img id="lbBothBack" alt="Оборот" draggable="false" /><figcaption>Оборот (Back)</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <aside class="lb-dossier" id="lbDossier" aria-label="Досье листа"></aside>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span class="mono">ORQANIX v15 · EFTA00259587 · 282 dual-sided sheets · слепая сборка #26282B vs JShred (Astra)</span>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
