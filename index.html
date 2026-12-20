@@ -64,6 +64,7 @@
     .kpi .val.sky { color: var(--sky); }
     .kpi .lbl { margin-top: 6px; font-weight: 700; font-size: 0.92rem; }
     .kpi .sub { margin-top: 4px; font-size: 0.82rem; color: var(--dim); }
+    .kpi.wide { grid-column: 1 / -1; }
     section { margin-top: 44px; }
     h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.015em; }
     .sec-sub { color: var(--muted); margin-bottom: 18px; max-width: 820px; font-size: 0.96rem; }
@@ -133,11 +134,38 @@
         </div>
         <div class="kpi">
           <div class="val sky">$0.92</div>
-          <div class="lbl">Bounded Pilot Spend</div>
-          <div class="sub">Measured the 96-DPI spatial ceiling before spending $4,000+ scaling.</div>
+          <div class="lbl">Isolated Single-Page VLM Pilot</div>
+          <div class="sub">30-call Epson #356 single-page verification test (v17.1 $0.37 + v17.2 $0.55) measuring the 96-DPI spatial ceiling.</div>
         </div>
       </div>
     </div>
+
+    <section>
+      <h2>Real Spend Audit: R&amp;D Exploration vs Production Run Rate</h2>
+      <p class="sec-sub">Every dollar of the 4-day project (v1 to v17), fully itemized at published retail API rates, plus the steady-state production run rate once the cascade is built.</p>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="val">~$573</div>
+          <div class="lbl">Full 4-Day R&amp;D + Publishing</div>
+          <div class="sub">17 versions end to end: $496.69 iterative agentic R&amp;D + $55.12 direct dataset AI inference + $20.84 whitepapers, carousel &amp; publishing (+ ~$0.88 Spot GPU for SeamNet training).</div>
+        </div>
+        <div class="kpi">
+          <div class="val">$55.12</div>
+          <div class="lbl">Direct Dataset AI Inference</div>
+          <div class="sub">4,914 direct calls: $39.19 VLM corpus &amp; pilot scripts + $8.92 vision zoom + $6.64 gemini-decision-2 across 22,008 dual-sided seam crops + $0.37 Qwen4 vision benches.</div>
+        </div>
+        <div class="kpi">
+          <div class="val sky">$0.92</div>
+          <div class="lbl">Isolated Single-Page VLM Pilot</div>
+          <div class="sub">Epson #356 verification test only (v17.1 $0.37 + v17.2 $0.55, 30 calls): $0.3836 R2 reasoning vs $0.0136 R3 visual check, 27x cheaper, 6/6 bad merges caught.</div>
+        </div>
+        <div class="kpi">
+          <div class="val">$16.29–$32.08</div>
+          <div class="lbl">Steady-State Production / 10k Docs</div>
+          <div class="sub">Once the cascade is built: vs $2,160 to $3,600+ multi-step frontier agent loops, up to 221x lower inference cost.</div>
+        </div>
+      </div>
+    </section>
 
     <section>
       <h2>Real Blind Reconstructions (Zero Templates, Zero FBI Hints)</h2>
@@ -201,7 +229,7 @@
           <a href="./orqanix-system1-system2-unshred-whitepaper-ru.pdf">Download RU Whitepaper (2.4 MB) →</a>
         </div>
         <div class="dl-card">
-          <div><strong>v16 Forensics &amp; 98-Panel FBI Anchor Map</strong><p>Full 98-panel index (91/98 strict, 96/98 extended), SeamNet 96-DPI forensics, and raw $0.92 pilot token logs.</p></div>
+          <div><strong>v16 Forensics &amp; 98-Panel FBI Anchor Map</strong><p>Full 98-panel index (91/98 strict, 96/98 extended), SeamNet 96-DPI forensics, and raw $0.92 isolated single-page VLM verification pilot token logs (Epson #356, 30 calls).</p></div>
           <a href="https://github.com/AxWise-GmbH/efta00259587-unshredded/releases/tag/v16">Download Frozen Bundles (Release v16) →</a>
         </div>
         <div class="dl-card">
